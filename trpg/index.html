@@ -31,13 +31,6 @@ body{
 }
 .wrap{max-width:920px;margin:0 auto}
 header{text-align:center;margin-bottom:38px}
-.brand{
-  width:46px;height:46px;margin:0 auto 14px;border-radius:14px;
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--font-title);font-size:18px;font-weight:700;
-  color:var(--accent-deep);background:var(--surface);
-  border:1.5px solid var(--border);box-shadow:var(--shadow);
-}
 h1{font-family:var(--font-title);font-size:29px;font-weight:700;letter-spacing:.16em}
 h1::after{content:"";display:block;width:46px;height:2px;margin:11px auto 0;background:var(--accent);border-radius:2px}
 .sub{margin-top:14px;font-size:12.5px;color:var(--ink-3);letter-spacing:.05em;line-height:1.9}
@@ -91,7 +84,6 @@ h1::after{content:"";display:block;width:46px;height:2px;margin:11px auto 0;back
 footer{margin-top:30px;text-align:center;font-size:11px;color:var(--ink-3);line-height:2}
 @media(max-width:640px){body{padding:34px 14px 50px}h1{font-size:24px}.grid{gap:12px}}
 
-.brand.mark-long{font-size:11px;letter-spacing:-.02em}
 .back{
   display:inline-block;margin-bottom:16px;font-size:11.5px;color:var(--ink-3);
   text-decoration:none;letter-spacing:.04em;
@@ -103,7 +95,6 @@ footer{margin-top:30px;text-align:center;font-size:11px;color:var(--ink-3);line-
 <div class="wrap">
   <a class="back" href="../">← 返回 Sunday的小屋</a>
   <header>
-    <div class="brand mark-long" aria-hidden="true">TRPG</div>
     <h1>TRPG小工具</h1>
   </header>
 
@@ -128,13 +119,6 @@ footer{margin-top:30px;text-align:center;font-size:11px;color:var(--ink-3);line-
       path:"ho/",
       live:true,
       tone:"#d9a6ae", toneBg:"#fdf1f3", toneDeep:"#9c5a68"
-    },
-    {
-      name:"更多工具",
-      mark:"+",
-      desc:"位置已留好。想到什么好玩的，建一个目录、在这里加一条记录就行。",
-      live:false,
-      tone:"#cdb49b", toneBg:"#faf4ec", toneDeep:"#83634a"
     }
   ];
   var grid = document.getElementById("grid");
