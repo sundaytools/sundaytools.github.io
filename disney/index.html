@@ -56,12 +56,6 @@ h1::after{content:"";display:block;width:46px;height:2px;margin:11px auto 0;back
   color:var(--tone-deep,#9c5a68);background:var(--tone-bg,#fdf1f3);
 }
 .card h2{font-family:var(--font-title);font-size:17px;letter-spacing:.06em;font-weight:700;line-height:1.5}
-.card .tag{
-  display:inline-block;margin-top:5px;font-size:10px;letter-spacing:.06em;
-  padding:2px 8px;border-radius:20px;
-  color:var(--ink-3);background:var(--surface-2);border:1px solid var(--border-soft);
-}
-.card .tag.live-tag{color:#4f8455;background:#f1f9f1;border-color:#d8ead8}
 .card p{font-size:12.5px;line-height:1.85;color:var(--ink-2);min-height:46px}
 .card-foot{
   margin-top:16px;padding-top:12px;border-top:1px dashed var(--border);
@@ -114,7 +108,7 @@ footer{margin-top:30px;text-align:center;font-size:11px;color:var(--ink-3);line-
     {
       name:"扭曲仙境称谓表",
       mark:"称谓",
-      desc:"29 位角色之间如何互相称呼：日文原文配英文翻译，按学院配色，可搜索、可点击角色聚焦整行整列。",
+      desc:"角色之间如何互相称呼，点击即可查看。",
       path:"title/",
       live:true,
       tone:"#a89bc4", toneBg:"#f2eef8", toneDeep:"#6b5b8c"
@@ -127,7 +121,6 @@ footer{margin-top:30px;text-align:center;font-size:11px;color:var(--ink-3);line-
       '<div class="card-top">' +
         '<div class="card-mark' + (t.mark.length > 2 ? ' mark-long' : '') + '">' + t.mark + '</div>' +
         '<div><h2>' + t.name + '</h2>' +
-          '<span class="tag ' + (t.live ? 'live-tag' : '') + '">' + (t.live ? "已上线" : "筹备中") + '</span>' +
         '</div>' +
       '</div>' +
       '<p>' + t.desc + '</p>' +
