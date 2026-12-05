@@ -257,7 +257,7 @@ var TWST_DATA={"headers":["リドル Riddle","エース Ace","デュース Deuce
       var thr = tbl.querySelector("tbody th.rowhead[data-row='"+focusRow+"']"); if(thr) thr.classList.add("on");
     }
 
-    stat.textContent = "共"+groups.length+"位角色";
+    stat.textContent = "共"+groups.length+"位角色"+(kw||legendFilter?(" · 显示"+shown+"位"):"");
   }
 
   // 事件：点击表头聚焦列
