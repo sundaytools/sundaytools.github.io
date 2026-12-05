@@ -110,21 +110,21 @@ tr.group-hidden{display:none}
   <a class="back" href="../">← 返回 迪士尼扭曲仙境</a>
   <header>
     <h1>扭曲仙境称谓表</h1>
-    <p class="subtitle">纵列是「称呼者」，横排是「被称呼者」——交叉格即为前者对后者的称呼。<br />日文原文在上，中文 / 英文翻译在下（灰色斜体）。</p>
+    <p class="subtitle">纵列是「称呼者」，横排是「被称呼者」<br />日文原文在上，中文/英文翻译在下（灰色斜体）。</p>
   </header>
 
   <div class="toolbar">
-    <label class="search"><span class="ico">⌕</span><input id="q" type="search" placeholder="搜索角色或称呼，如 Riddle / 先輩 / 寮長 …" autocomplete="off" /></label>
+    <label class="search"><span class="ico">⌕</span><input id="q" type="search" placeholder="搜索角色或称呼，如 Riddle/先輩/寮長 …" autocomplete="off" /></label>
     <button class="btn" id="clearBtn">清除筛选</button>
     <span class="hint" id="stat"></span>
   </div>
-  <p class="tip"><span class="sw"></span> 点击上方表头或左侧角色名，可聚焦整列 / 整行；再点一次取消。</p>
+  <p class="tip"><span class="sw"></span> 点击上方表头或左侧角色名，可聚焦整列/整行；再点一次取消。</p>
   <div class="legend" id="legend"></div>
 
   <div class="tablebox" id="box">
     <table id="tbl"></table>
   </div>
-  <p class="foot">表格可左右、上下滚动查看全部 29 位角色。<br />「—」表示该格无收录称呼；※ 为原表附注编号。</p>
+  <p class="foot">表格可左右、上下滚动查看全部角色。<br />「—」表示该格无收录称呼；※ 为原表附注编号。</p>
 </div>
 
 <script>
@@ -139,7 +139,7 @@ var TWST_DATA={"headers":["リドル Riddle","エース Ace","デュース Deuce
     pomefiore:{cn:"森之寮",en:"Pomefiore",c:"#8a5a9e",bg:"#f3eaf8",d:"#6a4279"},
     ignihyde:{cn:"冥府寮",en:"Ignihyde",c:"#4a6fa5",bg:"#eaf0f8",d:"#365382"},
     diasomnia:{cn:"月华寮",en:"Diasomnia",c:"#5b4a8a",bg:"#eeebf7",d:"#42346a"},
-    other:{cn:"其他 / 教职工",en:"Other",c:"#8c7b6c",bg:"#f2ede6",d:"#6b5b4c"}
+    other:{cn:"其他/教职工",en:"Other",c:"#8c7b6c",bg:"#f2ede6",d:"#6b5b4c"}
   };
   var D = TWST_DATA, headers = D.headers, groups = D.groups;
   var q = document.getElementById("q"), stat = document.getElementById("stat");
