@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f6f1e9" />
+<meta name="description" content="扭曲仙境 29 位角色称谓对照表：谁怎么称呼谁，日文原文配英文翻译，按学院配色。" />
+<title>扭曲仙境称谓表 · Sunday的小屋</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<style>
+:root{
+  --bg:#f6f1e9;--surface:#fffdf8;--surface-2:#faf5ed;
+  --border:#e9dfd1;--border-soft:#f1e9dd;
+  --ink:#3f342c;--ink-2:#8c7b6c;--ink-3:#b6a798;
+  --accent:#8a6fa8;--accent-deep:#6b5286;--accent-soft:#f0eaf6;
+  --shadow:0 2px 14px rgba(74,55,40,.055);
+  --font-title:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--font-body);color:var(--ink);min-height:100vh;
+  padding:40px 20px 70px;background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 6%,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 42%),
+    radial-gradient(circle at 88% 88%,rgba(226,210,190,.4) 0,rgba(226,210,190,0) 46%),
+    repeating-linear-gradient(0deg,rgba(120,95,70,.014) 0 1px,transparent 1px 4px);
+  background-attachment:fixed;
+}
+.wrap{max-width:1240px;margin:0 auto}
+.back{display:inline-block;margin-bottom:14px;font-size:11.5px;color:var(--ink-3);text-decoration:none;letter-spacing:.04em}
+.back:hover{color:var(--accent)}
+header{text-align:center;margin-bottom:26px}
+.brand{
+  width:48px;height:48px;margin:0 auto 13px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-title);font-size:19px;font-weight:700;color:var(--accent-deep);background:var(--surface);
+  border:1.5px solid var(--border);box-shadow:var(--shadow);
+}
+h1{font-family:var(--font-title);font-size:27px;font-weight:700;letter-spacing:.14em}
+h1::after{content:"";display:block;width:46px;height:2px;margin:10px auto 0;background:var(--accent);border-radius:2px}
+.subtitle{margin-top:12px;font-size:12px;color:var(--ink-3);letter-spacing:.03em;line-height:1.8}
+
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;
+  padding:12px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;box-shadow:var(--shadow);
+}
+.search{position:relative;flex:1;min-width:200px}
+.search input{
+  width:100%;padding:9px 12px 9px 34px;font-size:12.5px;font-family:var(--font-body);color:var(--ink);
+  background:var(--surface-2);border:1.5px solid var(--border);border-radius:10px;outline:none;transition:border-color .15s;
+}
+.search input:focus{border-color:var(--accent)}
+.search input::placeholder{color:var(--ink-3)}
+.search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--ink-3)}
+.btn{
+  padding:9px 14px;font-size:12px;font-family:var(--font-body);color:var(--ink-2);cursor:pointer;
+  background:var(--surface);border:1.5px solid var(--border);border-radius:10px;transition:.15s;white-space:nowrap;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent-deep)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep)}
+.hint{font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+.tip{font-size:11px;color:var(--ink-3);margin:0 2px 10px;display:flex;align-items:center;gap:6px}
+.tip .sw{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--accent-soft);border:1px solid var(--border)}
+
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.legend span{font-size:10.5px;padding:4px 9px;border-radius:20px;border:1px solid var(--border-soft);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
+.legend span:hover,.legend span.on{border-color:var(--lg-c);background:var(--lg-bg);color:var(--lg-d)}
+
+.tablebox{
+  overflow:auto;max-height:76vh;border:1.5px solid var(--border);border-radius:14px;
+  background:var(--surface);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;
+}
+table{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%;width:max-content}
+th,td{border-right:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);padding:0;text-align:left;vertical-align:middle}
+thead th{
+  position:sticky;top:0;z-index:3;background:var(--surface-2);color:var(--ink);
+  font-family:var(--font-title);font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;
+  padding:10px 8px;min-width:104px;max-width:150px;border-bottom:2px solid var(--border);transition:background .15s;
+}
+thead th:hover{background:var(--accent-soft)}
+thead th .en{display:block;font-family:var(--font-body);font-size:9px;font-weight:400;color:var(--ink-3);margin-top:2px}
+thead th .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.corner{left:0;z-index:5!important;min-width:132px!important;max-width:132px!important;background:var(--surface)!important;
+  font-size:10px!important;line-height:1.5;white-space:normal!important;color:var(--ink-3)!important;cursor:default}
+tbody th.rowhead{
+  position:sticky;left:0;z-index:2;background:var(--surface);min-width:132px;max-width:132px;
+  padding:8px 10px;cursor:pointer;transition:background .15s;border-right:2px solid var(--border);
+}
+tbody th.rowhead:hover{background:var(--surface-2)}
+tbody th.rowhead .nm{font-family:var(--font-title);font-size:11.5px;font-weight:600;line-height:1.4}
+tbody th.rowhead .en{display:block;font-family:var(--font-body);font-size:9px;color:var(--ink-3);margin-top:2px;font-weight:400}
+tbody th.rowhead .bar{display:block;width:4px;position:absolute;left:0;top:0;bottom:0;border-radius:2px 0 0 2px}
+td{
+  padding:7px 9px;min-width:104px;max-width:210px;line-height:1.55;word-break:break-word;
+  background:var(--surface);color:var(--ink);font-size:11px;transition:opacity .15s,background .15s;
+}
+tr.lang-en td,tr.lang-zh td{color:var(--ink-3);font-size:10px;font-style:italic;background:#fffdfa}
+td.dash{color:#d8cdbf}
+td.hit{background:#fbe9c9!important;color:#7a5410;font-style:normal;font-weight:600}
+tr.dim td,tr.dim th{opacity:.28}
+td.colhit{box-shadow:inset 0 0 0 9999px rgba(138,111,168,.10)}
+tr.rowhit td{background:var(--accent-soft)}
+tr.group-hidden{display:none}
+.empty{text-align:center;padding:40px;color:var(--ink-3);font-size:12.5px}
+.foot{margin-top:20px;text-align:center;font-size:10.5px;color:var(--ink-3);line-height:1.9}
+@media(max-width:640px){
+  body{padding:26px 10px 50px}h1{font-size:22px}
+  .corner,tbody th.rowhead{min-width:104px!important;max-width:104px!important}
+  thead th,td{min-width:96px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 返回 迪士尼扭曲仙境</a>
+  <header>
+    <div class="brand" aria-hidden="true">称</div>
+    <h1>扭曲仙境称谓表</h1>
+    <p class="subtitle">纵列是「称呼者」，横排是「被称呼者」——交叉格即为前者对后者的称呼。<br />日文原文在上，中文 / 英文翻译在下（灰色斜体）。</p>
+  </header>
+
+  <div class="toolbar">
+    <label class="search"><span class="ico">⌕</span><input id="q" type="search" placeholder="搜索角色或称呼，如 Riddle / 先輩 / 寮長 …" autocomplete="off" /></label>
+    <button class="btn" id="clearBtn">清除筛选</button>
+    <span class="hint" id="stat"></span>
+  </div>
+  <p class="tip"><span class="sw"></span> 点击上方表头或左侧角色名，可聚焦整列 / 整行；再点一次取消。</p>
+  <div class="legend" id="legend"></div>
+
+  <div class="tablebox" id="box">
+    <table id="tbl"></table>
+  </div>
+  <p class="foot">表格可左右、上下滚动查看全部 29 位角色。<br />「—」表示该格无收录称呼；※ 为原表附注编号。</p>
+</div>
+
+<script>
+var TWST_DATA={"headers":["リドル Riddle","エース Ace","デュース Deuce","ケイト Cater","トレイ Trey","レオナ Leona","ジャック Jack","ラギー Ruggie","アズール Azul","ジェイド Jade","フロイド Floyd","カリム Kalim","ジャミル Jamil","ヴィル Vil","エベル Epel","ルーク Rook","イデア Idia","オルト Ortho","マレウス Malleus","シルバー Silver","セベク Sebek","リリア Lilia","主人公 Yuu","クロウリー Crowley","グリム Grim","クルーウェル Crewel","トレイン Trein","バルガス Vargas","サム Sam"],"groups":[{"name":"リドル Riddle","dorm":"heartslabyul","lines":[{"lang":"ja","cells":["对自己的称呼：","エース / 赤 / あなた","デュース / 青 / あなた","ケイト / オレンジ / あなた","トレイ / 緑 / 君","レオナ先輩","ジャック","ラギー","アズール","ジェイド","フロイド","カリム","ジャミル","ヴィル先輩","エベル","ルーク先輩","イデア先輩","オルト","マレウスくん","シルバーくん","セベクくん","リリア先輩","監督生 / 学園長 / 先生","—","グリム","クルーウェル先生","トレイン先生","バルガス先生","—"]},{"lang":"en","cells":["","Ace / Red / You","Deuce / Blue / You","Cater / Orange / You","Trey / Green / You","Senior Leona","Jack","Ruggie","Azul","Jade","Floyd","Kalim","Jamil","Senior Vil","Epel","Senior Rook","Senior Idia","Ortho","Malleus-kun","Silver-kun","Sebek-kun","Senior Lilia","Prefect / Headmaster / Teacher","","Grim","Professor Crewel","Professor Trein","Professor Vargas",""]}]},{"name":"エース Ace","dorm":"heartslabyul","lines":[{"lang":"ja","cells":["リドル / 寮長 / 赤 / あんた","—","デュース / 真面目野郎","ケイト先輩","トレイ先輩","レオナ先輩","ジャック / ラギーの先輩","ラギー先輩","アズール","ジェイド","フロイド先輩","—","ジャミル先輩","—","エベル先輩","ルーク先輩","イデア先輩","—","トルトニア先輩","シルバー先輩","セベク","ヴァンルージュ先輩","監督生 / 学園長 / 先生","—","グリム","クルーウェル先生","—","バルガス先生","—"]},{"lang":"en","cells":["Riddle / Dorm Leader / Red / Hey you","","Deuce / Straight-laced guy","Senior Cater","Senior Trey","Senior Leona","Jack / Ruggie's senior","Senior Ruggie","Azul","Jade","Senior Floyd","","Senior Jamil","","Senior Epel","Senior Rook","Senior Idia","","Senior Torutonia","Senior Silver","Sebek","Senior Vanrouge","Prefect / Headmaster / Teacher","","Grim","Professor Crewel","","Professor Vargas",""]}]},{"name":"デュース Deuce","dorm":"heartslabyul","lines":[{"lang":"ja","cells":["リドル寮長 / 寮長 / 貴方","エース / 悪ガキ","—","ダイヤ先輩","クローバー先輩","シャワハナ先輩","ジャック先輩","ブッチ先輩","アッシェングロット先輩","—","リーチ先輩","アーシム先輩","バイパー先輩","シューンハイト先輩","エベル先輩","ルークくん","シュラウド先輩","オルト","—","—","—","—","監督生 / 学園長 / 先生","—","グリム","クルーウェル先生","—","バルガス先生","—"]},{"lang":"en","cells":["Dorm Leader Riddle / Dorm Leader / You","Ace / Brat","","Senior Diamond","Senior Clover","Senior Shishouhana","Senior Jack","Senior Butch","Senior Ashengrotto","","Senior Leech","Senior Al-Asim","Senior Viper","Senior Schoenheit","Senior Epel","Rook-kun","Senior Shroud","Ortho","","","","","Prefect / Headmaster / Teacher","","Grim","Professor Crewel","","Professor Vargas",""]}]},{"name":"ケイト Cater","dorm":"heartslabyul","lines":[{"lang":"ja","cells":["リドル / リリちゃん / リリ坊 / リリにゃん / 可愛い / 自分に身代わりになれる相手","エースちゃん","デュースちゃん","—","トレイくん","レオナちゃん","ジャックくん","ラギーくん","アズールくん","ジェイドくん","フロイドくん","カリムくん","ジャミルくん","ヴィルくん","エベルちゃん","ルークくん","イデア","オルト","マレウスくん","—","—","リリアちゃん / おばちゃん","監督生さん / 学園長 / セゼー","—","グリムちゃん / ぐりりんちゃん","クルーウェル先生","—","バルガス先生","—"]},{"lang":"en","cells":["Riddle / Riri-chan / Lil' Riddle / Riri-nyan / Cutie / Someone who can take my place","Ace-chan","Deuce-chan","","Trey-kun","Leona-chan","Jack-kun","Ruggie-kun","Azul-kun","Jade-kun","Floyd-kun","Kalim-kun","Jamil-kun","Vil-kun","Epel-chan","Rook-kun","Idia","Ortho","Malleus-kun","","","Lilia-chan / Granny","Prefect-san / Headmaster / Seze","","Grim-chan / Guririn-chan","Professor Crewel","","Professor Vargas",""]}]},{"name":"トレイ Trey","dorm":"heartslabyul","lines":[{"lang":"ja","cells":["リドル / 相手","エース","デュース","ケイト","—","レオナ","ジャック","ラギー","アズール","ジェイド","フロイド","カリム","ジャミル","ヴィルくん","—","ルーク","イデア","オルト","—","—","—","—","監督生 / 学園長 / 先生","—","—","クルーウェル先生","—","バルガス先生","—"]},{"lang":"en","cells":["Riddle / Partner","Ace","Deuce","Cater","","Leona","Jack","Ruggie","Azul","Jade","Floyd","Kalim","Jamil","Vil-kun","","Rook","Idia","Ortho","","","","","Prefect / Headmaster / Teacher","","","Professor Crewel","","Professor Vargas",""]}]},{"name":"レオナ Leona","dorm":"savanaclaw","lines":[{"lang":"ja","cells":["赤毛の坊ちゃん / 赤毛","赤毛の坊ちゃん※1","—","ケイト","—","—","ジャック","ラギー / タニ野郎※2","—","—","—","—","シャム猫","ヴィル","—","ルーク","ネズミ野郎 / デブ / ネズミの大塊","—","—","—","—","—","草食動物","—","毛玉 / 狸","—","—","—","—"]},{"lang":"en","cells":["Red-haired brat / Redhead","Red-haired brat※1","","Cater","","","Jack","Ruggie / Hyena bastard※2","","","","","Siamese cat","Vil","","Rook","Rat bastard / Fatty / Big lump of rat","","","","","","Herbivore","","Furball / Tanuki","","","",""]}]},{"name":"ジャック Jack","dorm":"savanaclaw","lines":[{"lang":"ja","cells":["リルル先輩","エース","デュース","—","—","レオナ先輩 / 寮長","—","ラギー先輩","アズール先輩","ジェイド先輩","フロイド先輩","—","—","ヴィル先輩 / ヴィル先輩 (※2)","—","ルーク","イデア先輩","オルト","—","セベク","リリア先輩","<名前> / 学園長","—","—","グリムくん","クルーウェル先生","—","—","—"]},{"lang":"en","cells":["Senior Riruru","Ace","Deuce","","","Senior Leona / Dorm Leader","","Senior Ruggie","Senior Azul","Senior Jade","Senior Floyd","","","Senior Vil / Senior Vil(※2)","","Rook","Senior Idia","Ortho","","Sebek","Senior Lilia","<Name> / Headmaster","","","Grim-kun","Professor Crewel","","",""]}]},{"name":"ラギー Ruggie","dorm":"savanaclaw","lines":[{"lang":"ja","cells":["リルル先輩","エースくん","デュースくん","トレイくん","—","レオナさん","ジャックくん","—","アズールくん","ジェイドくん","フロイドくん","カリムくん","ジャミルくん","ヴィル先輩","エベルくん","ルークさん","イデアさん","オルトくん","マレウスくん","—","—","—","<名前> / 学園長","—","グリムくん","クルーウェル先生","トレイン先生","バルガス先生","サムさん"]},{"lang":"en","cells":["Senior Riruru","Ace-kun","Deuce-kun","Trey-kun","","Leona-san","Jack-kun","","Azul-kun","Jade-kun","Floyd-kun","Kalim-kun","Jamil-kun","Senior Vil","Epel-kun","Rook-san","Idia-san","Ortho-kun","Malleus-kun","","","","<Name> / Headmaster","","Grim-kun","Professor Crewel","Professor Trein","Professor Vargas","Sam-san"]}]},{"name":"アズール Azul","dorm":"octavinelle","lines":[{"lang":"ja","cells":["リルル先輩","エース・トラッポラくん","デュース・スペードくん","ケイト先輩","—","レオナさん","ジャックくん","ラギーさん","—","ジェイド","フロイド","カリムさん","ジャミルさん","ヴィルさん","エベルさん","ルークさん","イデアさん","オルトさん","—","—","セベクさん","—","監督生さん / 学園長 / クローリー先生","—","グリムさん","クルーウェル先生","トレイン先生","バルガス先生","—"]},{"lang":"en","cells":["Senior Riruru","Ace Trappola-kun","Deuce Spade-kun","Senior Cater","","Leona-san","Jack-kun","Ruggie-san","","Jade","Floyd","Kalim-san","Jamil-san","Vil-san","Epel-san","Rook-san","Idia-san","Ortho-san","","","Sebek-san","","Prefect-san / Headmaster / Professor Crowley","","Grim-san","Professor Crewel","Professor Trein","Professor Vargas",""]}]},{"name":"ジェイド Jade","dorm":"octavinelle","lines":[{"lang":"ja","cells":["リルル先輩","—","—","ケイトさん","トレイさん","—","ジャックくん","ラギーさん","アズール","—","フロイド","カリムさん","ジャミルさん","ヴィルさん","エベルさん","ルークさん","イデアさん","オルトさん (※3)","—","—","セベクさん","—","<名前> さん / 監督生さん","—","グリムさん","クルーウェル先生","トレイン先生","バルガス先生","—"]},{"lang":"en","cells":["Senior Riruru","","","Cater-san","Trey-san","","Jack-kun","Ruggie-san","Azul","","Floyd","Kalim-san","Jamil-san","Vil-san","Epel-san","Rook-san","Idia-san","Ortho-san(※3)","","","Sebek-san","","<Name>-san / Prefect-san","","Grim-san","Professor Crewel","Professor Trein","Professor Vargas",""]}]},{"name":"フロイド Floyd","dorm":"octavinelle","lines":[{"lang":"ja","cells":["金魚ちゃん","かにちゃん","サメちゃん","ハナオさん","—","—","ウーチャン","アズール","アズール","ジェイド","—","うつぼちゃん","ウツボちゃん","ベタちゃん先輩","つららこくん / ポメちゃん","オオカミちゃん","オクトさん / ガラガラヘビ先輩","オクトちゃん","クラゲちゃん","—","—","—","<名前> / 監督生さん","—","アザラシちゃん","クルーウェル先生","トレイン先生","バルガス先生","クジラくん"]},{"lang":"zh","cells":["金鱼","螃蟹","青花鱼","花雕","海龟","海狮","海胆","长印鱼","","","","海獭","海蛇","斗鱼","孔雀鱼","海鸥","萤火鱿","海天使","海蛞蝓","水母","鳄鱼","扁面蛸","小虾米","","","","","",""]},{"lang":"en","cells":["Goldfish-chan","Crab-chan","Shark-chan","Hanao-san","","","Wu-chan","Azul","Azul","Jade","","Moray-chan","Moray-chan","Beta-chan senior","Tsurarakoku-kun / Pome-chan","Wolf-chan","Octo-san / Rattlesnake senior","Octo-chan","Jellyfish-chan","","","","<Name> / Prefect-san","","Seal-chan","Professor Crewel","Professor Trein","Professor Vargas","Whale-kun"]}]},{"name":"カリム Kalim","dorm":"scarabia","lines":[{"lang":"ja","cells":["リドル / アンタ / 小僧 (※4)","—","—","—","—","レオナ","ジャック","—","—","—","—","—","ジャミル","ヴィル","—","ルーク","イデア","オルト","マレウス","シルバー","セベク","リリア","ユウくん / 学園長","—","グリム","—","—","—","—"]},{"lang":"en","cells":["Riddle / You / Kid(※4)","","","","","Leona","Jack","","","","","","Jamil","Vil","","Rook","Idia","Ortho","Malleus","Silver","Sebek","Lilia","Yuu-kun / Headmaster","","Grim","","","",""]}]},{"name":"ジャミル Jamil","dorm":"scarabia","lines":[{"lang":"ja","cells":["リルル","エース","デュース","—","トレイ先輩","レオナ先輩","ラギー","アズール","アズール","ジェイド","フロイド","カリム","—","ヴィル先輩","エベル (※6)","ルーク","イデア","—","—","—","—","—","<名前> / 学園長","—","グリム","クルーウェル先生","—","バルガス先生","—"]},{"lang":"en","cells":["Riruru","Ace","Deuce","","Senior Trey","Senior Leona","Ruggie","Azul","Azul","Jade","Floyd","Kalim","","Senior Vil","Epel(※6)","Rook","Idia","","","","","","<Name> / Headmaster","","Grim","Professor Crewel","","Professor Vargas",""]}]},{"name":"ヴィル Vil","dorm":"pomefiore","lines":[{"lang":"ja","cells":["—","—","—","—","—","レオナ先輩※5","ジャック","アズール","アズール","ジェイド","リーチ兄弟 (※5)","—","ジャミル","—","エベル / ポムポム / 小さなサクランボ / 可愛いお菓子","ルーク","イデア","—","—","—","—","—","<名前> / 学園長","—","グリム","クルーウェル先生","—","バルガス先生","—"]},{"lang":"en","cells":["","","","","","Senior Leona※5","Jack","Azul","Azul","Jade","Leech brothers(※5)","","Jamil","","Epel / Pom-pom / Little cherry / Cute sweet","Rook","Idia","","","","","","<Name> / Headmaster","","Grim","Professor Crewel","","Professor Vargas",""]}]},{"name":"エベル Epel","dorm":"pomefiore","lines":[{"lang":"ja","cells":["リルル","エースくん","デュースくん","ケイトくん","—","レオナ先輩 (※6)","ジャックくん (※6)","ラギーくん","—","ジェイド先輩","—","—","—","—","—","ルーク","イデア","—","マレウス先輩","シルバー先輩","セベク先輩","リリア先輩","<名前> / 学園長","—","グリムくん","クルーウェル先生","トレイン先生","バルガス先生","—"]},{"lang":"en","cells":["Riruru","Ace-kun","Deuce-kun","Cater-kun","","Senior Leona(※6)","Jack-kun(※6)","Ruggie-kun","","Senior Jade","","","","","","Rook","Idia","","Senior Malleus","Senior Silver","Senior Sebek","Senior Lilia","<Name> / Headmaster","","Grim-kun","Professor Crewel","Professor Trein","Professor Vargas",""]}]},{"name":"ルーク Rook","dorm":"pomefiore","lines":[{"lang":"ja","cells":["薔薇の君 (ロア)","ハートのエース / ハートの一 / 愛の狩人","ハートのデュース / ハートの二 / 真実の戦士","ハートのスリー / ハートの三 / 愛の伝道師","薔薇の騎士","薔薇の獅子 (ロア)","—","ムンボ / 努力の君","ムンボ / アーティスト","画 / 泥沼","画 / 絶望 / 黄金の滝 (ロア)","—","—","薔薇の君 (ロア) / ポムフィオーレの女王 / 美の君","毒の林檎の君 (ロア) / ポムフィオーレ / 林檎 / アディナ・デ・ディアマンテ","—","自室の君 (ロア) / アンダーワールドの王","竜の君 (ロア) / 電の子 / ディアマンテ・ド・エレクトラ","闇の君 (ロア) / 眠れる森の王子","ムーン・ベ・好きな人","<名前> / 学園長","—","ムクムク / 毛","—","クルーウェル先生","トレイン先生","バルガス先生","—",""]},{"lang":"en","cells":["Lord of Roses","Ace of Hearts / One of Hearts / Hunter of Love","Deuce of Hearts / Two of Hearts / Warrior of Truth","Three of Hearts / Evangelist of Love","Knight of Roses","Lion of Roses","","Mumbo / Lord of Diligence","Mumbo / Artist","Art / Quagmire","Art / Despair / Golden Waterfall(LoR)","","","Queen of Pomefiore / Lord of Beauty","Lord of Poison Apple(LoR) / Pomefiore / Apple / Adina de Diamante","","Lord of the Underworld(LoR) / King of the Underworld","Lord of Dragons(LoR) / Child of Lightning / Diamante de Electra","Lord of Darkness(LoR) / Sleeping Prince","Moon Be / Beloved","<Name> / Headmaster","","Mukumuku / Fur","","Professor Crewel","Professor Trein","Professor Vargas","",""]}]},{"name":"イデア Idia","dorm":"ignihyde","lines":[{"lang":"ja","cells":["リルル兵","エース氏","デュース氏","ケイト兵","トレイ兵","レオナ氏","ジャック氏","ラギー氏","アズール氏","ジェイド氏","フロイド氏","カリム氏","ジャミル氏 / シャム猫の動き","ヴィル氏","エベル氏","ルーク氏","—","オルト","マレウス氏","シルバー氏","セベク氏","リリア氏","<名前> / 学園長","—","グリム氏","—","—","バルガス先生","—"]},{"lang":"en","cells":["Riruru soldier","Ace-shi","Deuce-shi","Cater soldier","Trey soldier","Leona-shi","Jack-shi","Ruggie-shi","Azul-shi","Jade-shi","Floyd-shi","Kalim-shi","Jamil-shi / Siamese cat movement","Vil-shi","Epel-shi","Rook-shi","","Ortho","Malleus-shi","Silver-shi","Sebek-shi","Lilia-shi","<Name> / Headmaster","","Grim-shi","","","Professor Vargas",""]}]},{"name":"オルト Ortho","dorm":"ignihyde","lines":[{"lang":"ja","cells":["—","エース・トラッポラさん","デュース・スペードさん","—","トレイ・クローバー / オルト・キャンオン","—","ジャッキー・ブー","アズール・アッシェングロットさん","ジェイド・リーチさん","フロイド・リーチさん","カリム・アル＝アシムさん","ジャミル・バイパーさん","—","ヴィル氏","エベル・フェルミエさん","ルーク・ハントさん","兄さん","—","マレウス・ドラコニアさん","シルバーさん","セベク・ゼグボルトさん","リリア・ヴァンルージュさん","<名前> さん / 学園長","—","グリムさん","クルーウェル先生","トレイン先生","アシュトン・バルガス先生","—"]},{"lang":"en","cells":["","Ace Trappola-san","Deuce Spade-san","","Trey Clover / Ortho Canon","","Jackie Boo","Azul Ashengrotto-san","Jade Leech-san","Floyd Leech-san","Kalim Al-Asim-san","Jamil Viper-san","","Vil-shi","Epel Felmier-san","Rook Hunt-san","Brother","","Malleus Draconia-san","Silver-san","Sebek Zigvolt-san","Lilia Vanrouge-san","<Name>-san / Headmaster","","Grim-san","Professor Crewel","Professor Trein","Ashton Vargas-sensei",""]}]},{"name":"マレウス Malleus","dorm":"diasomnia","lines":[{"lang":"ja","cells":["ローズハート","トラッポラ","スペード","ダイヤモンド","クローバー ","キングスカラー","ハウル","ブッチ","アッシェングロット","リーチ","リーチ","アーシム","バイパー","シューンハイト","フェルミエ","ハント","シュラウド","シュラウド","—","シルバ","セベク","ヴァンルージュ","<名前> / 学園長","—","グリム","—","—","—","—"]},{"lang":"en","cells":["Rosehearts","Trappola","Spade","Diamond","Clover","Kingscholar","Howl","Bucchi","Ashengrotto","Leech","Leech","Asim","Viper","Schoenheit","Felmier","Hunt","Shroud","shroud","","Silver","Sebek","Vanrouge","<Name> / Headmaster","","Grim","","","",""]}]},{"name":"シルバー Silver","dorm":"diasomnia","lines":[{"lang":"ja","cells":["リルル","—","—","—","—","レオナ先輩","—","ラギー","アズール","—","フロイド","カリム","ジャミル","ヴィル先輩","エベル先輩","ルーク先輩","イデア先輩","—","若様","—","セベク","リリア先輩","<名前> / 学園長","—","グリム","—","—","—","—"]},{"lang":"en","cells":["Riruru","","","","","Senior Leona","","Ruggie","Azul","","Floyd","Kalim","Jamil","Senior Vil","Senior Epel","Senior Rook","Senior Idia","","Young master","","Sebek","Senior Lilia","<Name> / Headmaster","","Grim","","","",""]}]},{"name":"セベク Sebek","dorm":"diasomnia","lines":[{"lang":"ja","cells":["リルル先輩","デュース","—","—","—","—","ジャック","—","—","—","—","—","ジャミル先輩","ヴィル先輩","—","ルーク","イデア先輩","—","若様","シルバー","—","リリア様","<名前> / 学園長","—","グリム","—","—","—","—"]},{"lang":"en","cells":["Senior Riruru","Deuce","","","","","Jack","","","","","","Senior Jamil","Senior Vil","","Rook","Senior Idia","","Young master","Silver","","Lord Lilia","<Name> / Headmaster","","Grim","","","",""]}]},{"name":"リリア Lilia","dorm":"diasomnia","lines":[{"lang":"ja","cells":["リルル","—","—","ケイト","トレイ","そこの眼鏡","—","—","—","—","—","カリム","—","ヴィルくん","エベルくん","ルーク","イデアくん","オルトくん","マレウスくん","シルバーくん","セベクくん","—","<名前> / 学園長","—","グリムくん","センニー / センニー先生","トレイン先生","サムさん","—"]},{"lang":"en","cells":["Riruru","","","Cater","Trey","Glasses over there","","","","","","Kalim","","Vil-kun","Epel-kun","Rook","Idia-kun","Ortho-kun","Malleus-kun","Silver-kun","Sebek-kun","","<Name> / Headmaster","","Grim-kun","Senny / Professor Senny","Professor Trein","Sam-san",""]}]},{"name":"主人公 Yuu","dorm":"other","lines":[{"lang":"en","cells":["—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—"]}]},{"name":"クロウリー Crowley","dorm":"other","lines":[{"lang":"ja","cells":["ローズハートくん / ボクの可愛い生徒たち","トラッポラくん / ボクの可愛い生徒たち","デュース・スペードくん / ボクの可愛い生徒たち","ダイヤモンドくん / ボクの可愛い生徒たち","トレイ・クローバーくん / ボクの可愛い生徒たち","キングスカラーくん / ボクの可愛い生徒たち","ハウルくん / ボクの可愛い生徒たち","ブッチくん / ボクの可愛い生徒たち","アッシェングロットくん / ボクの可愛い生徒たち","ジェイドくん / ボクの可愛い生徒たち","フロイドくん / ボクの可愛い生徒たち","アル＝アシムくん / ボクの可愛い生徒たち","バイパーくん / ボクの可愛い生徒たち","シューンハイトくん / ボクの可愛い生徒たち","フェルミエくん / ボクの可愛い生徒たち","ハントくん / ボクの可愛い生徒たち","シュラウドくん / ボクの可愛い生徒たち","シュラウドくん / ボクの可愛い生徒たち","ドラコニアくん / ボクの可愛い生徒たち","シルバーくん / ボクの可愛い生徒たち","ゼグボルトくん / ボクの可愛い生徒たち","ヴァンルージュくん / ボクの可愛い生徒たち","学園長","—","グリム / ボクの可愛い生徒たち","クルーウェル先生","トレイン先生","バルガス先生","サムさん"]},{"lang":"en","cells":["Rosehearts-kun / My dear students","Trappola-kun / My dear students","Deuce Spade-kun / My dear students","Diamond-kun / My dear students","Trey Clover-kun / My dear students","Kingscholar-kun / My dear students","Howl-kun / My dear students","Butch-kun / My dear students","Ashengrotto-kun / My dear students","Jade-kun / My dear students","Floyd-kun / My dear students","Al-Asim-kun / My dear students","Viper-kun / My dear students","Schoenheit-kun / My dear students","Felmier-kun / My dear students","Hunt-kun / My dear students","Shroud-kun / My dear students","Shroud-kun / My dear students","Draconia-kun / My dear students","Silver-kun / My dear students","Zigvolt-kun / My dear students","Vanrouge-kun / My dear students","Headmaster","","Grim / My dear students","Professor Crewel","Professor Trein","Professor Vargas","Sam-san"]}]},{"name":"グリム Grim","dorm":"other","lines":[{"lang":"ja","cells":["リルル","エース","デュース","ケイト","トレイ / 眼鏡","レオナ","ジャック","ラギー","アズール","ジェイド","フロイド","カリム","ジャミル","ヴィル","エベル","ルーク","イデア","オルト","マレウス","シルバー","セベク","リリア","<名前> / 学園長","—","—","クルーウェル先生","トレイン先生","バルガス先生","サムさん"]},{"lang":"en","cells":["Riruru","Ace","Deuce","Cater","Trey / Glasses","Leona","Jack","Ruggie","Azul","Jade","Floyd","Kalim","Jamil","Vil","Epel","Rook","Idia","Ortho","Malleus","Silver","Sebek","Lilia","<Name> / Headmaster","","","Professor Crewel","Professor Trein","Professor Vargas","Sam-san"]}]},{"name":"クルーウェル Crewel","dorm":"other","lines":[{"lang":"ja","cells":["トラボタ","スペード","ケイト・ダイヤ","—","キングスカラー・ジャック・ブッチ","—","—","—","アッシェングロット","—","フロイド・リーチ","—","—","シューンハイト","フェルミエ","ハント","シュラウド","シュラウド","—","—","—","—","学園長","—","—","—","トレイン先生","バルガス先生","—"]},{"lang":"en","cells":["Trabota","Spade","Cater Diamond","","Kingscholar Jack Butch","","","","Ashengrotto","","Floyd Leech","","","Schoenheit","Felmier","Hunt","Shroud","Shroud","","","","","Headmaster","","","","Professor Trein","Professor Vargas",""]}]},{"name":"トレイン Trein","dorm":"other","lines":[{"lang":"ja","cells":["—","—","—","—","—","キングスカラー","—","ブッチ","アッシェングロット","—","—","—","—","—","—","—","—","—","—","—","—","ヴァンルージュ","—","—","—","—","—","—","—"]},{"lang":"en","cells":["","","","","","Kingscholar","","Bucchi","Ashengrotto","","","","","","","","","","","","","Vanrouge","","","","","","",""]}]},{"name":"バルガス Vargas","dorm":"other","lines":[{"lang":"ja","cells":["ロースハート","—","—","—","クローバー","—","ハウル","—","アッシェングロット","—","—","アル＝アシム","バイパー","—","—","—","—","—","—","—","—","—","学園長","—","—","—","—","—","—"]},{"lang":"en","cells":["Roseheart","","","","Clover","","Howl","","Ashengrotto","","","Al-Asim","Viper","","","","","","","","","","Headmaster","","","","","",""]}]},{"name":"サム Sam","dorm":"other","lines":[{"lang":"zh","cells":["—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","学園長","—","—","—","—","—","—"]},{"lang":"en","cells":["","","","","","","","","","","","","","","","","","","","","","","Headmaster","","","","","",""]}]}],"dorms":{"heartslabyul":["リドル Riddle","エース Ace","デュース Deuce","ケイト Cater","トレイ Trey"],"savanaclaw":["レオナ Leona","ジャック Jack","ラギー Ruggie"],"octavinelle":["アズール Azul","ジェイド Jade","フロイド Floyd"],"scarabia":["カリム Kalim","ジャミル Jamil"],"pomefiore":["ヴィル Vil","エベル Epel","ルーク Rook"],"ignihyde":["イデア Idia","オルト Ortho"],"diasomnia":["マレウス Malleus","シルバー Silver","セベク Sebek","リリア Lilia"]}};
+(function(){
+  "use strict";
+  var DORM = {
+    heartslabyul:{cn:"红心寮",en:"Heartslabyul",c:"#c0504d",bg:"#fbecec",d:"#9c3b37"},
+    savanaclaw:{cn:"狮鬃寮",en:"Savanaclaw",c:"#cf9433",bg:"#fbf2e1",d:"#9a6d20"},
+    octavinelle:{cn:"深海寮",en:"Octavinelle",c:"#3f8f9e",bg:"#e8f4f6",d:"#2e6b76"},
+    scarabia:{cn:"沙丘寮",en:"Scarabia",c:"#c08a2e",bg:"#faf1da",d:"#8d641b"},
+    pomefiore:{cn:"森之寮",en:"Pomefiore",c:"#8a5a9e",bg:"#f3eaf8",d:"#6a4279"},
+    ignihyde:{cn:"冥府寮",en:"Ignihyde",c:"#4a6fa5",bg:"#eaf0f8",d:"#365382"},
+    diasomnia:{cn:"月华寮",en:"Diasomnia",c:"#5b4a8a",bg:"#eeebf7",d:"#42346a"},
+    other:{cn:"其他 / 教职工",en:"Other",c:"#8c7b6c",bg:"#f2ede6",d:"#6b5b4c"}
+  };
+  var D = TWST_DATA, headers = D.headers, groups = D.groups;
+  var q = document.getElementById("q"), stat = document.getElementById("stat");
+  var tbl = document.getElementById("tbl"), legend = document.getElementById("legend");
+  var focusCol = -1, focusRow = -1, legendFilter = null;
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function shortName(s){ // "リドル Riddle" -> {jp:"リドル", en:"Riddle"}
+    var m = String(s).match(/^(.*?)\s+([A-Za-z][A-Za-z\s·\-'.]*)$/);
+    return m ? {jp:m[1].trim(), en:m[2].trim()} : {jp:String(s), en:""};
+  }
+  function cellHtml(v){
+    if(!v) return "";
+    if(v === "—") return '<span class="dash">—</span>';
+    return esc(v);
+  }
+  function dormColor(n){var d=DORM[n]||DORM.other;return d;}
+
+  function build(){
+    // 表头
+    var h = '<thead><tr><th class="corner">称呼者 ↓<br />被称呼者 →</th>';
+    headers.forEach(function(name,ci){
+      var nm = shortName(name), colDorm = null;
+      // 找到该被称呼者所属学院
+      groups.forEach(function(g){ if(g.name===name) colDorm=g.dorm; });
+      var d = dormColor(colDorm);
+      h += '<th data-col="'+ci+'" title="'+esc(name)+'"><span class="dot" style="background:'+d.c+'"></span>'+esc(nm.jp)+
+           (nm.en?'<span class="en">'+esc(nm.en)+'</span>':'')+'</th>';
+    });
+    h += '</tr></thead><tbody>';
+
+    groups.forEach(function(g,gi){
+      var d = dormColor(g.dorm), nm = shortName(g.name);
+      g.lines.forEach(function(line,li){
+        h += '<tr data-g="'+gi+'" class="lang-'+line.lang+'">';
+        if(li===0){
+          h += '<th class="rowhead" data-row="'+gi+'" rowspan="'+g.lines.length+'">'+
+               '<span class="bar" style="background:'+d.c+'"></span>'+
+               '<span class="nm">'+esc(nm.jp)+'</span>'+
+               (nm.en?'<span class="en">'+esc(nm.en)+'</span>':'')+'</th>';
+        }
+        for(var ci=0;ci<headers.length;ci++){
+          h += '<td data-col="'+ci+'">'+cellHtml(line.cells[ci])+'</td>';
+        }
+        h += '</tr>';
+      });
+    });
+    h += '</tbody>';
+    tbl.innerHTML = h;
+  }
+
+  function buildLegend(){
+    var order = ["heartslabyul","savanaclaw","octavinelle","scarabia","pomefiore","ignihyde","diasomnia","other"];
+    legend.innerHTML = order.map(function(k){
+      var d = DORM[k];
+      return '<span data-dorm="'+k+'" style="--lg-c:'+d.c+';--lg-bg:'+d.bg+';--lg-d:'+d.d+'">'+
+             '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+d.c+';margin-right:5px"></span>'+
+             esc(d.cn)+'</span>';
+    }).join("");
+  }
+
+  function apply(){
+    var kw = q.value.trim().toLowerCase();
+    var rows = tbl.querySelectorAll("tbody tr");
+    var shown = 0;
+
+    // 先清状态
+    rows.forEach(function(tr){tr.classList.remove("dim","rowhit","group-hidden");});
+    tbl.querySelectorAll("td").forEach(function(td){td.classList.remove("hit","colhit");});
+    tbl.querySelectorAll("thead th[data-col]").forEach(function(th){th.classList.remove("on");});
+    tbl.querySelectorAll("tbody th.rowhead").forEach(function(th){th.classList.remove("on");});
+
+    // 搜索：高亮命中单元格，隐藏完全无命中的角色组
+    if(kw){
+      groups.forEach(function(g,gi){
+        var groupHit = false;
+        g.lines.forEach(function(line){
+          line.cells.forEach(function(v){
+            if(v && v.toLowerCase().indexOf(kw)>=0) groupHit = true;
+          });
+        });
+        if(shortName(g.name).en.toLowerCase().indexOf(kw)>=0 || g.name.toLowerCase().indexOf(kw)>=0) groupHit=true;
+        if(!groupHit){ rows.forEach(function(tr){ if(tr.getAttribute("data-g")==gi) tr.classList.add("group-hidden"); }); }
+        else shown++;
+      });
+      tbl.querySelectorAll("td").forEach(function(td){
+        var t = td.textContent.toLowerCase();
+        if(kw && t.indexOf(kw)>=0) td.classList.add("hit");
+      });
+      // 表头/行名命中
+      tbl.querySelectorAll("thead th[data-col]").forEach(function(th){
+        if(th.textContent.toLowerCase().indexOf(kw)>=0) th.classList.add("on");
+      });
+    } else { shown = groups.length; }
+
+    // 学院图例筛选
+    if(legendFilter){
+      groups.forEach(function(g,gi){
+        if(g.dorm!==legendFilter){ rows.forEach(function(tr){if(tr.getAttribute("data-g")==gi) tr.classList.add("group-hidden");}); }
+      });
+    }
+
+    // 聚焦列
+    if(focusCol>=0){
+      tbl.querySelectorAll("td[data-col='"+focusCol+"']").forEach(function(td){td.classList.add("colhit");});
+      var thc = tbl.querySelector("thead th[data-col='"+focusCol+"']"); if(thc) thc.classList.add("on");
+      rows.forEach(function(tr){
+        var hasHit = tr.querySelector("td[data-col='"+focusCol+"']");
+        if(hasHit){ var any=false; hasHit.parentElement.querySelectorAll("td").forEach(function(td){if(td.textContent.trim()&&td.textContent.trim()!=="—")any=true;}); }
+      });
+    }
+    // 聚焦行
+    if(focusRow>=0){
+      rows.forEach(function(tr){ if(tr.getAttribute("data-g")==focusRow) tr.classList.add("rowhit"); });
+      var thr = tbl.querySelector("tbody th.rowhead[data-row='"+focusRow+"']"); if(thr) thr.classList.add("on");
+    }
+
+    stat.textContent = "共 "+groups.length+" 位角色"+(kw||legendFilter?(" · 显示 "+shown+" 位"):"");
+  }
+
+  // 事件：点击表头聚焦列
+  tbl.addEventListener("click",function(e){
+    var th = e.target.closest("thead th[data-col]");
+    if(th){ focusCol = (focusCol===+th.getAttribute("data-col")?-1:+th.getAttribute("data-col")); focusRow=-1; apply(); return; }
+    var rh = e.target.closest("tbody th.rowhead[data-row]");
+    if(rh){ focusRow = (focusRow===+rh.getAttribute("data-row")?-1:+rh.getAttribute("data-row")); focusCol=-1; apply(); }
+  });
+
+  q.addEventListener("input",apply);
+  document.getElementById("clearBtn").addEventListener("click",function(){
+    q.value=""; focusCol=-1; focusRow=-1; legendFilter=null;
+    legend.querySelectorAll("span").forEach(function(s){s.classList.remove("on");});
+    apply();
+  });
+  legend.addEventListener("click",function(e){
+    var s=e.target.closest("span[data-dorm]"); if(!s) return;
+    var d=s.getAttribute("data-dorm");
+    legendFilter = legendFilter===d ? null : d;
+    legend.querySelectorAll("span").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-dorm")===legendFilter);});
+    apply();
+  });
+
+  build();
+  buildLegend();
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@ jobs:
         run: |
           rm -rf dist
           mkdir -p dist
-          cp -r index.html favicon.svg .nojekyll assets trpg ho ho-organizer dist/
+          cp -r index.html favicon.svg .nojekyll assets trpg disney ho ho-organizer dist/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,8 +1,8 @@
 # 小工具合集 · GitHub Pages 站点
 
-一个纯静态的个人工具合集：根目录是**合集首页**，工具按分类放进子目录、每个工具有独立地址，可以单独收藏和分享。当前已上线 [TRPG小工具](trpg/) → [HO位整理表](trpg/ho/)（整理跑团 HO位／Handout 位并导出图片）。
+一个纯静态的个人工具合集：根目录是**合集首页**，工具按分类放进子目录、每个工具有独立地址，可以单独收藏和分享。当前已上线 [TRPG小工具](trpg/) → [HO位整理表](trpg/ho/)（整理跑团 HO位／Handout 位并导出图片），以及 [迪士尼扭曲仙境](disney/) → [扭曲仙境称谓表](disney/title/)（29 位角色互相如何称呼的对照表）。
 
-**当前线上地址**：<https://sundaytools.github.io/>（Sunday的小屋） · <https://sundaytools.github.io/trpg/>（TRPG小工具） · <https://sundaytools.github.io/trpg/ho/>（HO位整理表）
+**当前线上地址**：<https://sundaytools.github.io/>（Sunday的小屋） · <https://sundaytools.github.io/trpg/>（TRPG小工具） · <https://sundaytools.github.io/trpg/ho/>（HO位整理表） · <https://sundaytools.github.io/disney/>（迪士尼扭曲仙境） · <https://sundaytools.github.io/disney/title/>（扭曲仙境称谓表）
 
 所有页面都不依赖后端、不依赖外部 CDN，资源全部用相对路径，放到子目录或换域名都不用改代码。
 
@@ -24,6 +24,10 @@
 │       ├── index.html
 │       ├── favicon.svg
 │       └── vendor/html2canvas.min.js
+├── disney/                       迪士尼扭曲仙境分类页
+│   ├── index.html
+│   └── title/                    扭曲仙境称谓表（29×29 矩阵）
+│       └── index.html
 ├── ho/index.html                 旧地址，自动跳转到 trpg/ho/（保留 #share 分享参数）
 ├── ho-organizer/index.html       更旧的地址，同样自动跳转到 trpg/ho/
 ├── .github/workflows/deploy.yml  GitHub Pages 自动部署（可选）
@@ -54,7 +58,7 @@ git push -u origin main
 开启 Pages（二选一）：
 
 - **方式 A · 分支部署（最简单）**：Settings → Pages → Source 选 `Deploy from a branch` → `main` / `(root)` → Save。不需要 workflow。
-- **方式 B · Actions 自动部署**：Source 改选 `GitHub Actions`。仓库自带的 workflow 会把 `index.html`、`assets/`、`trpg/` 等静态文件打包上传（不会把 `.git`、README 之类发布出去），之后每次 push 到 main 自动更新。
+- **方式 B · Actions 自动部署**：Source 改选 `GitHub Actions`。仓库自带的 workflow 会把 `index.html`、`assets/`、`trpg/`、`disney/` 等静态文件打包上传（不会把 `.git`、README 之类发布出去），之后每次 push 到 main 自动更新。
 
 **新增一个工具**：先在对应分类目录下建子目录（例如 TRPG 工具建 `trpg/dice-roller/index.html`），再到该分类的 `index.html` 里的 `TOOLS` 数组加一条记录；如果是一整个新分类，再在根目录 `index.html` 的 `TOOLS` 里加一张分类卡片。push 一次全部上线。
 
