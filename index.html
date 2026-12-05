@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f6f1e9" />
-<meta name="description" content="个人小工具合集：跑团 HO位整理表等静态网页工具。" />
-<title>sundaytools 的工具集</title>
+<meta name="description" content="Sunday的小屋：跑团 TRPG 小工具与个人静态网页合集。" />
+<title>Sunday的小屋</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <style>
 :root{
@@ -55,6 +55,7 @@ h1::after{content:"";display:block;width:46px;height:2px;margin:11px auto 0;back
 .card.live:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
 .card.soon{opacity:.72;cursor:default}
 .card-top{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+.card-mark.mark-long{font-size:11px;letter-spacing:-.02em}
 .card-mark{
   width:38px;height:38px;border-radius:11px;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
@@ -94,21 +95,19 @@ footer{margin-top:30px;text-align:center;font-size:11px;color:var(--ink-3);line-
 <body>
 <div class="wrap">
   <header>
-    <div class="brand" aria-hidden="true">HO</div>
-    <h1>sundaytools 的工具集</h1>
-    <p class="sub">一些自己用的小网页 · 纯静态、无需登录、打开即用<br />每个工具都有独立地址，可以单独收藏和分享</p>
+    <div class="brand" aria-hidden="true">Day</div>
+    <h1>Sunday的小屋</h1>
   </header>
 
   <main class="grid" id="grid"></main>
 
   <div class="notice">
     <b>关于这个站点</b><br />
-    这里每个入口都是仓库里的一个子目录，例如 <code>ho/</code> 对应
-    <code>sundaytools.github.io/ho/</code>。新增工具时，在下面列表里加一条、再建一个同名文件夹即可，一次 push 全部上线。<br />
+    这里按分类逐层收纳：例如 <code>trpg/ho/</code> 对应
+    <code>sundaytools.github.io/trpg/ho/</code>。新增工具时，在对应分类目录里建一个文件夹、再加一条记录即可，一次 push 全部上线。<br />
     数据默认只存在各自的浏览器里；HO位整理表可在「设置」里开启可选的云端同步。
   </div>
 
-  <footer>用 GitHub Pages 托管 · 数据不经过任何中间服务器</footer>
 </div>
 
 <script>
@@ -117,10 +116,10 @@ footer{margin-top:30px;text-align:center;font-size:11px;color:var(--ink-3);line-
   // 新增工具：往这个数组里加一项，并在仓库里建同名目录即可
   var TOOLS = [
     {
-      name:"HO位整理表",
-      mark:"HO",
-      desc:"整理跑团 HO位：按栏目记录模组、角色、状态与角色头像，可导出长图 / 宽图分享，支持备份与可选云同步。",
-      path:"ho/",
+      name:"TRPG小工具",
+      mark:"TRPG",
+      desc:"跑团相关的小工具都在这里：HO位整理表，以及后续会陆续加入的更多帮手。",
+      path:"trpg/",
       live:true,
       tone:"#d9a6ae", toneBg:"#fdf1f3", toneDeep:"#9c5a68"
     },
@@ -137,7 +136,7 @@ footer{margin-top:30px;text-align:center;font-size:11px;color:var(--ink-3);line-
     var tone = 'style="--tone:' + t.tone + ';--tone-bg:' + t.toneBg + ';--tone-deep:' + t.toneDeep + ';animation-delay:' + (i * 60) + 'ms"';
     var inner =
       '<div class="card-top">' +
-        '<div class="card-mark">' + t.mark + '</div>' +
+        '<div class="card-mark' + (t.mark.length > 2 ? ' mark-long' : '') + '">' + t.mark + '</div>' +
         '<div><h2>' + t.name + '</h2>' +
           '<span class="tag ' + (t.live ? 'live-tag' : '') + '">' + (t.live ? "已上线" : "筹备中") + '</span>' +
         '</div>' +
