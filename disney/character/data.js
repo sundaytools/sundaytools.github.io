@@ -326,7 +326,7 @@ window.CHARS = [
   "喜欢的食物":"番茄汁 / Tomato Juice","讨厌的食物":"棉花糖 / Marshmallows","讨厌的事":"东西不见了",
   "爱好":"独自旅行 / Traveling alone","特长":"照顾小孩 / Babysitting",
   "声优":"Hikaru Midorikawa（日）/ Crispin Freeman（英）","家人":"Silver（养子）",
-  "他人称呼":"海蛞蝓（Floyd）、好奇先生（Rook）、老爹（Silver）、Muscle Red（游戏ID）、实验体H"
+  "他人称呼":"扁面鞘（Floyd）、好奇先生（Rook）、老爹（Silver）、Muscle Red（游戏ID）、实验体H"
  }
 },
 {
