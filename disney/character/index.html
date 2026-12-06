@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f6f1e9" />
+<meta name="description" content="扭曲仙境角色人设资料：姓名、身高、生日、星座、爱好、擅长科目、声优等，来自 Twisted Wonderland Wiki。" />
+<title>扭曲仙境角色图鉴 · Sunday的小屋</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<style>
+:root{
+  --bg:#f6f1e9;--surface:#fffdf8;--surface-2:#faf5ed;
+  --border:#e9dfd1;--border-soft:#f1e9dd;
+  --ink:#3f342c;--ink-2:#8c7b6c;--ink-3:#b6a798;
+  --accent:#8a6fa8;--accent-deep:#6b5286;--accent-soft:#f0eaf6;
+  --shadow:0 2px 14px rgba(74,55,40,.055);
+  --font-title:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--font-body);color:var(--ink);min-height:100vh;
+  padding:40px 20px 70px;background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 6%,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 42%),
+    radial-gradient(circle at 88% 88%,rgba(226,210,190,.4) 0,rgba(226,210,190,0) 46%),
+    repeating-linear-gradient(0deg,rgba(120,95,70,.014) 0 1px,transparent 1px 4px);
+  background-attachment:fixed;
+}
+.wrap{max-width:1180px;margin:0 auto}
+.back{display:inline-block;margin-bottom:14px;font-size:11.5px;color:var(--ink-3);text-decoration:none;letter-spacing:.04em}
+.back:hover{color:var(--accent)}
+header{text-align:center;margin-bottom:24px}
+h1{font-family:var(--font-title);font-size:27px;font-weight:700;letter-spacing:.14em}
+h1::after{content:"";display:block;width:46px;height:2px;margin:10px auto 0;background:var(--accent);border-radius:2px}
+.subtitle{margin-top:12px;font-size:12px;color:var(--ink-3);letter-spacing:.03em;line-height:1.8}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;padding:12px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.search{position:relative;flex:1;min-width:200px}
+.search input{width:100%;padding:9px 12px 9px 34px;font-size:12.5px;font-family:var(--font-body);color:var(--ink);background:var(--surface-2);border:1.5px solid var(--border);border-radius:10px;outline:none;transition:border-color .15s}
+.search input:focus{border-color:var(--accent)}
+.search input::placeholder{color:var(--ink-3)}
+.search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--ink-3)}
+.btn{padding:9px 14px;font-size:12px;font-family:var(--font-body);color:var(--ink-2);cursor:pointer;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent-deep)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep)}
+.hint{font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.legend>span{font-size:10.5px;padding:4px 9px;border-radius:20px;border:1px solid var(--border-soft);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
+.legend>span:hover,.legend>span.on{border-color:var(--lg-c);background:var(--lg-bg);color:var(--lg-d)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.card{
+  position:relative;background:var(--surface);border:1.5px solid var(--border);border-radius:15px;
+  padding:18px 12px 14px;text-align:center;cursor:pointer;box-shadow:var(--shadow);
+  transition:transform .16s,box-shadow .16s,border-color .16s;overflow:hidden;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(74,55,40,.1);border-color:var(--dc)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--dc)}
+.card .av{width:82px;height:82px;object-fit:cover;border-radius:14px;border:2px solid var(--dbg);background:#eee;display:block;margin:0 auto 10px}
+.card .av-ph{width:82px;height:82px;border-radius:14px;border:2px dashed var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:var(--ink-3);font-size:24px}
+.card .nm{font-family:var(--font-title);font-size:14px;font-weight:700;line-height:1.3}
+.card .en{font-size:10px;color:var(--ink-3);margin-top:2px;word-break:break-word}
+.card .jp{font-size:9.5px;color:var(--ink-3);margin-top:3px}
+.card .dorm{display:inline-block;margin-top:9px;font-size:9.5px;padding:3px 9px;border-radius:20px;background:var(--dbg);color:var(--dd);border:1px solid var(--dc)}
+.card .meta{margin-top:9px;font-size:9.5px;color:var(--ink-2);line-height:1.6}
+.card .meta span{margin:0 4px}
+
+.empty{text-align:center;padding:50px;color:var(--ink-3);font-size:12.5px;grid-column:1/-1}
+.foot{margin-top:24px;text-align:center;font-size:10.5px;color:var(--ink-3);line-height:1.9}
+
+/* 详情弹窗 */
+.mask{position:fixed;inset:0;z-index:50;background:rgba(45,35,28,.42);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
+.mask.open{display:flex}
+.modal{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:26px 24px 24px;box-shadow:0 18px 60px rgba(0,0,0,.22)}
+.modal .close{position:absolute;right:16px;top:14px;font-size:20px;color:var(--ink-3);cursor:pointer;line-height:1}
+.modal .close:hover{color:var(--accent)}
+.m-head{display:flex;gap:16px;align-items:center;padding-bottom:16px;border-bottom:1.5px solid var(--border-soft);margin-bottom:16px}
+.m-head .av{width:88px;height:88px;object-fit:cover;border-radius:14px;border:2px solid var(--dbg);flex:0 0 88px;background:#eee}
+.m-head .av-ph{width:88px;height:88px;border-radius:14px;border:2px dashed var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:0 0 88px;font-size:26px;color:var(--ink-3)}
+.m-head .nm{font-family:var(--font-title);font-size:19px;font-weight:700}
+.m-head .en{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+.m-head .jp{font-size:10px;color:var(--ink-3);margin-top:2px}
+.m-head .dorm{display:inline-block;margin-top:8px;font-size:10px;padding:3px 10px;border-radius:20px;background:var(--dbg);color:var(--dd);border:1px solid var(--dc)}
+.m-quote{font-family:var(--font-title);font-size:12px;color:var(--accent-deep);background:var(--accent-soft);border-left:3px solid var(--accent);padding:9px 12px;border-radius:0 8px 8px 0;margin-bottom:12px;line-height:1.7}
+.m-intro{font-size:11.5px;color:var(--ink-2);line-height:1.85;margin-bottom:16px}
+.m-sec{font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:.1em;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border-soft)}
+.f-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.f-table tr{border-bottom:1px solid var(--border-soft)}
+.f-table tr:last-child{border-bottom:none}
+.f-table th{width:92px;text-align:left;padding:7px 8px 7px 0;color:var(--ink-3);font-weight:400;font-size:10.5px;vertical-align:top;white-space:nowrap}
+.f-table td{padding:7px 0;color:var(--ink);line-height:1.65;word-break:break-word}
+
+@media(max-width:640px){
+  body{padding:26px 10px 50px}h1{font-size:22px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .card{padding:14px 8px 12px}.card .av,.card .av-ph{width:68px;height:68px}
+  .modal{padding:22px 16px 18px}.m-head .av,.m-head .av-ph{width:72px;height:72px;flex-basis:72px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 返回 迪士尼扭曲仙境</a>
+  <header>
+    <h1>扭曲仙境角色图鉴</h1>
+    <p class="subtitle">姓名 · 身高 · 生日 · 爱好 · 擅长科目 · 声优 等详细人设资料<br />资料来自 Twisted Wonderland Wiki，点击卡片查看全部信息。</p>
+  </header>
+
+  <div class="toolbar">
+    <label class="search"><span class="ico">⌕</span><input id="q" type="search" placeholder="搜索姓名，如 Riddle / 里德尔 / リドル …" autocomplete="off" /></label>
+    <span class="hint" id="stat"></span>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="grid" id="grid"></div>
+  <p class="foot">资料整理自 <a href="https://twistedwonderland.wiki.gg" target="_blank" rel="noopener" style="color:var(--accent)">Twisted Wonderland Wiki</a>，部分设定含剧透已作模糊处理。<br />「? / 未公开」表示官方尚未公布该信息。</p>
+</div>
+
+<div class="mask" id="mask">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+var DORM={
+  heartslabyul:{cn:"红心寮",en:"Heartslabyul",c:"#c0504d",bg:"#fbecec",d:"#9c3b37"},
+  savanaclaw:{cn:"狮鬃寮",en:"Savanaclaw",c:"#cf9433",bg:"#fbf2e1",d:"#9a6d20"},
+  octavinelle:{cn:"深海寮",en:"Octavinelle",c:"#3f8f9e",bg:"#e8f4f6",d:"#2e6b76"},
+  scarabia:{cn:"沙丘寮",en:"Scarabia",c:"#c08a2e",bg:"#faf1da",d:"#8d641b"},
+  pomefiore:{cn:"森之寮",en:"Pomefiore",c:"#8a5a9e",bg:"#f3eaf8",d:"#6a4279"},
+  ignihyde:{cn:"冥府寮",en:"Ignihyde",c:"#4a6fa5",bg:"#eaf0f8",d:"#365382"},
+  diasomnia:{cn:"月华寮",en:"Diasomnia",c:"#4a7c59",bg:"#ebf3ed",d:"#365e44"},
+  ramshackle:{cn:"破旧寮",en:"Ramshackle",c:"#9c8d7d",bg:"#f2ede7",d:"#6f6459"},
+  staff:{cn:"教职员 / 其他",en:"Staff & Others",c:"#7d7f88",bg:"#f0f0f2",d:"#585a62"}
+};
+var ORDER=["heartslabyul","savanaclaw","octavinelle","scarabia","pomefiore","ignihyde","diasomnia","ramshackle","staff"];
+var CHARS=window.CHARS||[];
+var q="", filter="all";
+var grid=document.getElementById("grid"), stat=document.getElementById("stat"), legend=document.getElementById("legend");
+var mask=document.getElementById("mask"), modal=document.getElementById("modal");
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function vars(d){var o=DORM[d]||DORM.staff;return "--dc:"+o.c+";--dbg:"+o.bg+";--dd:"+o.d}
+function avatarHtml(c,cls){
+  return c.key
+    ? '<img class="'+cls+'" src="assets/avatars/'+esc(c.key)+'.jpg" alt="" />'
+    : '<div class="'+cls+'-ph">✦</div>';
+}
+
+function buildLegend(){
+  var html='<span class="'+(filter==="all"?"on":"")+'" data-d="all" style="--lg-c:#8a6fa8;--lg-bg:#f0eaf6;--lg-d:#6b5286">全部</span>';
+  ORDER.forEach(function(k){
+    var o=DORM[k];
+    html+='<span class="'+(filter===k?"on":"")+'" data-d="'+k+'" style="--lg-c:'+o.c+';--lg-bg:'+o.bg+';--lg-d:'+o.d+'">'+o.cn+'</span>';
+  });
+  legend.innerHTML=html;
+  legend.querySelectorAll("span").forEach(function(s){
+    s.onclick=function(){filter=s.dataset.d;render()};
+  });
+}
+
+function match(c){
+  var d=(filter==="all"||c.dorm===filter);
+  if(!d) return false;
+  if(!q) return true;
+  var hay=[c.name,c.jp,c.zh].join(" ").toLowerCase();
+  return hay.indexOf(q)>=0;
+}
+
+function render(){
+  buildLegend();
+  var list=CHARS.filter(match);
+  if(!list.length){grid.innerHTML='<div class="empty">没有找到匹配的角色</div>';stat.textContent="共"+CHARS.length+"位角色 · 显示0位";return}
+  // 按宿舍分组，组内保持数据原始顺序（寮长在前）
+  var rank={};
+  CHARS.forEach(function(c,i){rank[c.name]=i});
+  list.sort(function(a,b){var d=ORDER.indexOf(a.dorm)-ORDER.indexOf(b.dorm);return d?d:rank[a.name]-rank[b.name]});
+  var html="";
+  list.forEach(function(c){
+    var o=DORM[c.dorm]||DORM.staff;
+    var f=c.fields||{};
+    html+='<div class="card" data-k="'+esc(c.name)+'" style="'+vars(c.dorm)+'">'+
+      avatarHtml(c,"av")+
+      '<div class="nm">'+esc(c.zh)+'</div>'+
+      '<div class="en">'+esc(c.name)+'</div>'+
+      '<div class="jp">'+esc(c.jp)+'</div>'+
+      '<div class="dorm">'+esc(o.cn)+'</div>'+
+      '<div class="meta"><span>'+esc(f["身高"]||"—")+'</span>·<span>'+esc(f["生日"]||"—")+'</span></div>'+
+      '</div>';
+  });
+  grid.innerHTML=html;
+  stat.textContent="共"+CHARS.length+"位角色"+(q||filter!=="all"?(" · 显示"+list.length+"位"):"");
+  grid.querySelectorAll(".card").forEach(function(el){
+    el.onclick=function(){openDetail(el.dataset.k)};
+  });
+}
+
+function openDetail(name){
+  var c=CHARS.filter(function(x){return x.name===name})[0];
+  if(!c) return;
+  var o=DORM[c.dorm]||DORM.staff;
+  var f=c.fields||{};
+  var rows="";
+  Object.keys(f).forEach(function(k){rows+='<tr><th>'+esc(k)+'</th><td>'+esc(f[k])+'</td></tr>'});
+  modal.style.cssText=vars(c.dorm);
+  modal.innerHTML=
+    '<span class="close" id="mclose">×</span>'+
+    '<div class="m-head">'+avatarHtml(c,"av")+
+      '<div><div class="nm">'+esc(c.zh)+'</div><div class="en">'+esc(c.name)+'</div>'+
+      '<div class="jp">'+esc(c.jp)+'</div><div class="dorm">'+esc(o.cn)+' · '+esc(o.en)+'</div></div></div>'+
+    (c.quote?'<div class="m-quote">'+esc(c.quote)+'</div>':"")+
+    (c.intro?'<p class="m-intro">'+esc(c.intro)+'</p>':"")+
+    '<div class="m-sec">角色资料</div>'+
+    '<table class="f-table">'+rows+'</table>';
+  mask.classList.add("open");
+  document.getElementById("mclose").onclick=closeDetail;
+}
+function closeDetail(){mask.classList.remove("open")}
+mask.onclick=function(e){if(e.target===mask)closeDetail()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail()});
+document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();render()});
+
+render();
+</script>
+</body>
+</html>
