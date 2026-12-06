@@ -49,6 +49,7 @@ h1::after{content:"";display:block;width:46px;height:2px;margin:10px auto 0;back
 .legend{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
 .legend>span{font-size:10.5px;padding:4px 9px;border-radius:20px;border:1px solid var(--border-soft);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
 .legend>span:hover,.legend>span.on{border-color:var(--lg-c);background:var(--lg-bg);color:var(--lg-d)}
+.legend .lg-sep{display:block;width:100%;height:0;margin:2px 0;border-top:1px dashed var(--border)}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .card{
@@ -132,9 +133,16 @@ var DORM={
   ignihyde:{cn:"冥府寮",en:"Ignihyde",c:"#4a6fa5",bg:"#eaf0f8",d:"#365382"},
   diasomnia:{cn:"月华寮",en:"Diasomnia",c:"#4a7c59",bg:"#ebf3ed",d:"#365e44"},
   ramshackle:{cn:"破旧寮",en:"Ramshackle",c:"#9c8d7d",bg:"#f2ede7",d:"#6f6459"},
-  staff:{cn:"教职员 / 其他",en:"Staff & Others",c:"#7d7f88",bg:"#f0f0f2",d:"#585a62"}
+  staff:{cn:"教职员",en:"Staff",c:"#7d7f88",bg:"#f0f0f2",d:"#585a62"},
+  other:{cn:"活动角色",en:"Event",c:"#b5658a",bg:"#f8eaf0",d:"#8c4164"},
+  family:{cn:"角色家人",en:"Family",c:"#6a9a86",bg:"#eaf3ee",d:"#47705d"},
+  rsa:{cn:"皇家剑学院",en:"Royal Sword",c:"#4e86b8",bg:"#e9f1f9",d:"#35628c"},
+  disney:{cn:"迪士尼角色",en:"Disney",c:"#c99a3f",bg:"#f9f1de",d:"#977022"},
+  support:{cn:"其他配角",en:"Supporting",c:"#93857b",bg:"#f2ede8",d:"#6b5d53"}
 };
-var ORDER=["heartslabyul","savanaclaw","octavinelle","scarabia","pomefiore","ignihyde","diasomnia","ramshackle","staff"];
+var ORDER=["heartslabyul","savanaclaw","octavinelle","scarabia","pomefiore","ignihyde","diasomnia","ramshackle","staff","other","family","rsa","disney","support"];
+// 主要角色分组（用于分组标注）
+var MAIN_END=9;
 var CHARS=window.CHARS||[];
 var q="", filter="all";
 var grid=document.getElementById("grid"), stat=document.getElementById("stat"), legend=document.getElementById("legend");
@@ -145,17 +153,18 @@ function vars(d){var o=DORM[d]||DORM.staff;return "--dc:"+o.c+";--dbg:"+o.bg+";-
 function avatarHtml(c,cls){
   return c.key
     ? '<img class="'+cls+'" src="assets/avatars/'+esc(c.key)+'.jpg" alt="" />'
-    : '<div class="'+cls+'-ph">✦</div>';
+    : '<div class="'+cls+'-ph">'+(c.zh?esc(c.zh.charAt(0)):"✦")+'</div>';
 }
 
 function buildLegend(){
-  var html='<span class="'+(filter==="all"?"on":"")+'" data-d="all" style="--lg-c:#8a6fa8;--lg-bg:#f0eaf6;--lg-d:#6b5286">全部</span>';
-  ORDER.forEach(function(k){
+  var html='<span class="'+(filter==="all"?"on":"")+'" data-d="all" style="--lg-c:#8a6fa8;--lg-bg:#f0eaf6;--lg-d:#6b5286">All · 全部</span>';
+  ORDER.forEach(function(k,i){
     var o=DORM[k];
+    if(i===MAIN_END) html+='<i class="lg-sep" title="以下为次要角色"></i>';
     html+='<span class="'+(filter===k?"on":"")+'" data-d="'+k+'" style="--lg-c:'+o.c+';--lg-bg:'+o.bg+';--lg-d:'+o.d+'">'+o.en+'</span>';
   });
   legend.innerHTML=html;
-  legend.querySelectorAll("span").forEach(function(s){
+  legend.querySelectorAll("span[data-d]").forEach(function(s){
     s.onclick=function(){filter=s.dataset.d;render()};
   });
 }

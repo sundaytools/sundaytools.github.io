@@ -391,5 +391,572 @@ window.CHARS = [
   "声优":"Subaru Kimura（日）/ Corey Wilder（英）","家人":"高祖父（未具名）",
   "他人称呼":"海马（Floyd）"
  }
+},
+{
+ key:"",
+ name:"Rollo Flamme",
+ jp:"ロロ・フランム",
+ zh:"罗洛·弗拉姆",
+ dorm:"other",
+ quote:"「就让这口钟，为罪人们敲响救赎吧。」",
+ intro:"钟之学院 Noble Bell College 的学生会主席，出自活动「Glorious Masquerade」。",
+ fields:{
+  "年级":"三年级 / Third",
+  "年龄":"18 岁",
+  "生日":"2月2日",
+  "星座":"水瓶座 / Aquarius",
+  "身高":"178 cm",
+  "眼睛":"绿色 / Green",
+  "发色":"白色 / White",
+  "出身":"弗勒尔市 / Fleur City",
+  "职务":"学生、学生会主席",
+  "社团":"手铃合唱团 / Handbell Choir",
+  "擅长科目":"药剂学 / Potionology",
+  "惯用手":"右手",
+  "喜欢的食物":"葡萄 / Grapes",
+  "讨厌的食物":"萨瓦兰蛋糕 / Savarin",
+  "讨厌的事":"魔法 / Magic",
+  "爱好":"打扫 / Cleaning",
+  "特长":"园艺 / Gardening",
+  "声优":"Hiroshi Kamiya",
+  "家人":"父母（未具名）、弟弟（已故）",
+  "他人称呼":"Roi du Mouchoir（Rook）"
+ }
+},
+{
+ key:"",
+ name:"Fellow Honest",
+ jp:"フェロー・オネスト",
+ zh:"费洛·奥内斯特",
+ dorm:"other",
+ quote:"「这可是千载难逢的好买卖啊。」",
+ intro:"游乐园 Playful Land 的经理，狐狸兽人，出自活动「Stage in Playful Land」。",
+ fields:{
+  "年龄":"26 岁",
+  "生日":"5月17日",
+  "星座":"金牛座 / Taurus",
+  "身高":"181 cm",
+  "眼睛":"金橙色 / Golden Orange",
+  "发色":"赤褐色 / Russet Brown",
+  "出身":"未知",
+  "职务":"Playful Land 经理",
+  "社团":"无",
+  "擅长科目":"算术 / Arithmetic",
+  "惯用手":"右手",
+  "喜欢的食物":"苹果 / Apples",
+  "讨厌的食物":"土豆 / Potatoes",
+  "讨厌的事":"存钱 / Saving money",
+  "爱好":"看戏 / Theater-going",
+  "特长":"缝纫 / Sewing",
+  "声优":"Tomokazu Sugita",
+  "家人":"Gidel（义弟、弟子）",
+  "他人称呼":"Honest John、Foxfish（Floyd）"
+ }
+},
+{
+ key:"",
+ name:"Skully J. Graves",
+ jp:"スカリー・J・グレイブス",
+ zh:"斯库利·J·格雷夫斯",
+ dorm:"other",
+ quote:"「万圣节之夜，就是我的主场！」",
+ intro:"自称「万圣节之王」，夜鸦学院 former 学生，出自活动「The Nightmare Before Christmas」。",
+ fields:{
+  "年龄":"16 岁 / ???（含剧透）",
+  "生日":"???（剧透）",
+  "星座":"???（狮子座，剧透）",
+  "身高":"???（剧透）",
+  "眼睛":"万圣节橙 / Halloween Orange",
+  "发色":"白色带黑色挑染",
+  "职务":"前夜鸦学院学生",
+  "社团":"???（读书社，剧透）",
+  "擅长科目":"???（分析魔法，剧透）",
+  "惯用手":"???（右手，剧透）",
+  "喜欢的食物":"???（南瓜派，剧透）",
+  "讨厌的食物":"???（腌黄瓜，剧透）",
+  "讨厌的事":"???（与粗鲁的人交谈，剧透）",
+  "爱好":"???（万圣节研究，剧透）",
+  "特长":"???（歌剧，剧透）",
+  "声优":"Kappei Yamaguchi",
+  "他人称呼":"Badger（Leona）、Needlenose（Floyd）"
+ }
+},
+{
+ key:"",
+ name:"Dylla Spade",
+ jp:"ディラ・スペード",
+ zh:"迪拉·斯佩德",
+ dorm:"family",
+ quote:"「可别小看送快递的啊。」",
+ intro:"Deuce 的母亲，在白兔节活动中登场，任职于白兔之家快递。",
+ fields:{
+  "眼睛":"薄荷绿 / Peppermint Green",
+  "发色":"藏青（米灰挑染）",
+  "出身":"玫瑰女王国 / Queendom of Roses",
+  "职务":"快递员 / Delivery driver",
+  "家人":"Deuce Spade（儿子）"
+ }
+},
+{
+ key:"",
+ name:"Cheka Kingscholar",
+ jp:"チェカ・キングスカラー",
+ zh:"切卡·金斯科拉",
+ dorm:"family",
+ quote:"「叔叔，回来啦！」",
+ intro:"日落萨凡纳王子，Leona 的侄子，王位继承人，主线第2章登场。",
+ fields:{
+  "年龄":"5 岁",
+  "身高":"103 cm",
+  "眼睛":"可可棕 / Cocoa Brown",
+  "发色":"焦糖棕 / Caramel Brown",
+  "出身":"日落萨凡纳 / Sunset Savanna",
+  "家人":"Falena（父）、Leona Kingscholar（叔）",
+  "声优":"Mei Shibata"
+ }
+},
+{
+ key:"",
+ name:"Najma Viper",
+ jp:"ナジュマ・バイパー",
+ zh:"纳吉玛·维珀",
+ dorm:"family",
+ quote:"「哥哥总是把我一个人丢下。」",
+ intro:"Jamil 的妹妹，阿西姆家的仆人，出自活动「Al'ab Nariya」。",
+ fields:{
+  "眼睛":"炭灰 / Charcoal Gray",
+  "发色":"黑色 / Black",
+  "出身":"灼热沙地 / Scalding Sands",
+  "职务":"阿西姆家的仆人",
+  "喜欢的食物":"椰枣 / Dates",
+  "家人":"Jamil Viper（哥哥）"
+ }
+},
+{
+ key:"",
+ name:"Eric Venue",
+ jp:"エリック・ベニュー",
+ zh:"埃里克·贝纽",
+ dorm:"family",
+ quote:"「我可是史上最棒的坏蛋演员。」",
+ intro:"Vil 的父亲，著名电影演员，艺名 Eric Venue，出自活动「Tapis Rouge」。",
+ fields:{
+  "职务":"电影演员 / Movie actor",
+  "家人":"Vil Schoenheit（儿子）",
+  "声优":"Masashi Ebara"
+ }
+},
+{
+ key:"",
+ name:"Marja Felmier",
+ jp:"マルヤ・フェルミエ",
+ zh:"玛雅·费尔米耶",
+ dorm:"family",
+ quote:"「想当年奶奶我可是雪橇赛高手呢。」",
+ intro:"Epel 的祖母，魔法师，曾是雪橇赛选手，出自活动「Kelkkarotu」。",
+ fields:{
+  "眼睛":"水蓝 / Aqua Blue",
+  "发色":"淡紫 / Faded Lavender",
+  "出身":"哈维斯顿 / Harveston",
+  "职务":"魔法师、前雪橇赛选手",
+  "家人":"Epel Felmier（孙子）"
+ }
+},
+{
+ key:"",
+ name:"Mr. Shroud",
+ jp:"ミスター・シュラウド",
+ zh:"施劳德先生",
+ dorm:"family",
+ quote:"「一切都在 S.T.Y.X. 的掌控之中。」",
+ intro:"Idia 与 Ortho 的父亲，S.T.Y.X. 队长，主线第7章登场。",
+ fields:{
+  "出身":"悲叹之岛 / Island of Woe",
+  "职务":"S.T.Y.X. 队长 / Captain",
+  "家人":"Idia、Ortho Shroud（儿子）",
+  "声优":"Masaya Onozaka"
+ }
+},
+{
+ key:"",
+ name:"Mrs. Shroud",
+ jp:"ミセス・シュラウド",
+ zh:"施劳德夫人",
+ dorm:"family",
+ quote:"「男孩子们总是不懂得照顾自己。」",
+ intro:"Idia 与 Ortho 的母亲，S.T.Y.X. 工程部长，主线第7章登场。",
+ fields:{
+  "出身":"悲叹之岛 / Island of Woe",
+  "职务":"S.T.Y.X. 工程部长",
+  "家人":"Idia、Ortho Shroud（儿子）",
+  "声优":"Sakura Tange"
+ }
+},
+{
+ key:"",
+ name:"Meleanor Draconia",
+ jp:"マレノア・ドラコニア",
+ zh:"梅莉诺亚·德拉科尼亚",
+ dorm:"family",
+ quote:"「我乃荆棘谷的公主！」",
+ intro:"Malleus 的母亲，荆棘谷公主（英文名 Maleanor），主线第7章登场。",
+ fields:{
+  "出身":"荆棘谷 / Briar Valley",
+  "职务":"荆棘谷公主 / Princess",
+  "家人":"Malleus Draconia（儿子）、Malleficia（母）",
+  "声优":"Rika Fukami"
+ }
+},
+{
+ key:"",
+ name:"Baur Zigvolt",
+ jp:"バウル・ジグボルト",
+ zh:"鲍尔·齐格沃尔特",
+ dorm:"family",
+ quote:"「我们齐格沃尔特家的人，骨头可是很硬的。」",
+ intro:"Sebek 的外祖父，荆棘谷的夜行妖精，主线第7章登场。",
+ fields:{
+  "出身":"荆棘谷 / Briar Valley",
+  "家人":"Sebek Zigvolt（孙子）",
+  "声优":"Takehito Koyasu"
+ }
+},
+{
+ key:"",
+ name:"Dawn Knight",
+ jp:"夜明けの騎士",
+ zh:"黎明骑士",
+ dorm:"family",
+ quote:"「我的剑，只为守护而挥。」",
+ intro:"数百年前效力于 Henrick 的骑士，Silver 的生父（剧透），主线第7章登场。",
+ fields:{
+  "眼睛":"极光银 / Aurora Silver",
+  "发色":"金色 / Blonde",
+  "职务":"黎明骑士、Silver Owls 首领",
+  "家人":"Silver（儿子，剧透）、Leah（妻）",
+  "声优":"Nobunaga Shimazaki"
+ }
+},
+{
+ key:"",
+ name:"Henrick Istvan",
+ jp:"ヘンリク・イシュトヴァーン",
+ zh:"亨里克·伊什特万",
+ dorm:"family",
+ quote:"「这世上没有我得不到的东西。」",
+ intro:"数百年前某王国的统治者，Leah 之兄、Silver 的舅舅（剧透），主线第7章登场。",
+ fields:{
+  "眼睛":"蓝色 / Blue",
+  "发色":"光头 / Bald",
+  "职务":"王国统治者 / Ruler",
+  "家人":"Leah（妹）、Silver（侄，剧透）",
+  "声优":"Satoshi Tsuruoka"
+ }
+},
+{
+ key:"",
+ name:"Queen Leah",
+ jp:"レイア女王",
+ zh:"莉亚女王",
+ dorm:"family",
+ quote:"「为了我的孩子，我愿意献出一切。」",
+ intro:"黎明骑士之妻、Henrick 之妹，Silver 的生母（剧透），主线第7章登场。",
+ fields:{
+  "眼睛":"蓝色 / Blue",
+  "发色":"棕金 / Brownish-Gold",
+  "职务":"女王 / Queen",
+  "家人":"Silver（儿子，剧透）、Dawn Knight（夫）、Henrick（兄）"
+ }
+},
+{
+ key:"",
+ name:"Georgina Leech",
+ jp:"ジョルジーナ・リーチ",
+ zh:"乔琪娜·利奇",
+ dorm:"family",
+ quote:"「我的两个宝贝儿子啊……」",
+ intro:"Jade 与 Floyd 的母亲，出自活动「Eternity Float」。",
+ fields:{
+  "眼睛":"橄榄绿 / Olive",
+  "发色":"绿松石带黑尖 / Turquoise, Black Tip",
+  "出身":"珊瑚海 / Coral Sea",
+  "家人":"Jade、Floyd Leech（双胞胎儿子）"
+ }
+},
+{
+ key:"",
+ name:"Chenya",
+ jp:"チェーニャ / アルチェーミ・アルチェーミエヴィチ・ピンカー",
+ zh:"切尼亚",
+ dorm:"rsa",
+ quote:"「你能倒立着站起来吗？」",
+ intro:"本名 Artemiy Artemiyevich Pinker，皇家剑学院三年级，Riddle 与 Trey 的儿时玩伴。",
+ fields:{
+  "年级":"三年级 / Third",
+  "眼睛":"金色 / Gold",
+  "发色":"淡紫带浅紫挑染",
+  "身高":"178 cm",
+  "职务":"学生",
+  "家人":"祖父母（未具名）",
+  "他人称呼":"Chenyan（Cater）",
+  "声优":"Kento Hama"
+ }
+},
+{
+ key:"",
+ name:"Neige LeBlanche",
+ jp:"ネージュ・リュバンシェ",
+ zh:"内日·勒布朗",
+ dorm:"rsa",
+ quote:"「总有一天，我的王子会来的。」",
+ intro:"皇家剑学院二年级、Charblanche 寮长，人气演员与网红，Vil 的对手。",
+ fields:{
+  "年级":"二年级 / Second",
+  "年龄":"17 岁",
+  "眼睛":"深棕 / Burnt Umber",
+  "发色":"漆黑 / Lamp Black",
+  "职务":"学生、寮长、演员、网红",
+  "他人称呼":"Roi du Neige（Rook）",
+  "声优":"Takuma Nagatsuka"
+ }
+},
+{
+ key:"",
+ name:"Dominic",
+ jp:"ドミニク",
+ zh:"多米尼克",
+ dorm:"rsa",
+ quote:"「我们七个可是一个团队！」",
+ intro:"皇家剑学院二年级，七个小矮人学生中的队长，主线第5章登场。",
+ fields:{
+  "年级":"二年级 / Second",
+  "职务":"学生、侏儒学生队长"
+ }
+},
+{
+ key:"",
+ name:"Grum",
+ jp:"グラン",
+ zh:"格鲁姆",
+ dorm:"rsa",
+ quote:"「别把我们当小孩子！」",
+ intro:"皇家剑学院二年级，脾气火爆、说话粗鲁的侏儒学生。",
+ fields:{
+  "年级":"二年级 / Second",
+  "眼睛":"蓝鹅色 / Blue Goose",
+  "发色":"红宝石 / Ruby",
+  "出身":"莫尔山 / Moln Mountain",
+  "职务":"学生",
+  "声优":"Tomo Muranaka"
+ }
+},
+{
+ key:"",
+ name:"Shelpie",
+ jp:"シェルビー",
+ zh:"谢尔比",
+ dorm:"rsa",
+ quote:"「唔……好困啊……」",
+ intro:"皇家剑学院二年级，总是睡眼惺忪的侏儒学生（wiki 名 Shelpie）。",
+ fields:{
+  "年级":"二年级 / Second",
+  "职务":"学生（爱睡的侏儒）"
+ }
+},
+{
+ key:"",
+ name:"Hop",
+ jp:"ホップ",
+ zh:"霍普",
+ dorm:"rsa",
+ quote:"「嘿嘿，开心最重要！」",
+ intro:"皇家剑学院二年级，开朗无忧的侏儒学生。",
+ fields:{
+  "年级":"二年级 / Second",
+  "职务":"学生（开朗的侏儒）"
+ }
+},
+{
+ key:"",
+ name:"Timmy",
+ jp:"ティミー",
+ zh:"蒂米",
+ dorm:"rsa",
+ quote:"「那个……我、我有点紧张……」",
+ intro:"皇家剑学院二年级，胆小怕生的侏儒学生。",
+ fields:{
+  "年级":"二年级 / Second",
+  "眼睛":"未知（刘海遮挡）",
+  "发色":"淡蓝紫 / Lavender Blue",
+  "出身":"莫尔山 / Moln Mountain",
+  "职务":"学生",
+  "声优":"Madoka Asahina"
+ }
+},
+{
+ key:"",
+ name:"Snick",
+ jp:"スニック",
+ zh:"斯尼克",
+ dorm:"rsa",
+ quote:"「哈啾！抱歉，我又感冒了……」",
+ intro:"皇家剑学院二年级，体弱多病、总在打喷嚏的侏儒学生。",
+ fields:{
+  "年级":"二年级 / Second",
+  "眼睛":"铜红 / Copper Red",
+  "发色":"砖红 / Brick Red",
+  "出身":"莫尔山 / Moln Mountain",
+  "职务":"学生",
+  "声优":"Saki Nitta"
+ }
+},
+{
+ key:"",
+ name:"Toby",
+ jp:"トビー",
+ zh:"托比",
+ dorm:"rsa",
+ quote:"「等等，我好像把什么忘了……」",
+ intro:"皇家剑学院二年级，迷糊搞笑的侏儒学生。",
+ fields:{
+  "年级":"二年级 / Second",
+  "职务":"学生（糊涂的侏儒）"
+ }
+},
+{
+ key:"",
+ name:"Ambrose the 63rd",
+ jp:"アンブローズ63世",
+ zh:"安布罗斯63世",
+ dorm:"rsa",
+ quote:"「我们两校的切磋，向来是友好的。」",
+ intro:"皇家剑学院校长，与 Crowley 是老相识，主线第5章登场。",
+ fields:{
+  "眼睛":"银灰 / Silver Gray",
+  "发色":"银白 / Silver White",
+  "职务":"校长 / Headmaster",
+  "声优":"Kazuhiko Inoue"
+ }
+},
+{
+ key:"",
+ name:"Mickey Mouse",
+ jp:"ミッキーマウス",
+ zh:"米奇老鼠",
+ dorm:"disney",
+ quote:"「你好呀，我一直想和你说话。」",
+ intro:"住在破旧寮镜子另一端的迪士尼角色，一直试图与 Yuu 沟通。",
+ fields:{
+  "眼睛":"黑色 / Black",
+  "发色":"黑色 / Black",
+  "声优":"Takanori Hoshino"
+ }
+},
+{
+ key:"",
+ name:"Stitch",
+ jp:"スティッチ / 626号",
+ zh:"史迪奇",
+ dorm:"disney",
+ quote:"「欧哈纳！」",
+ intro:"即实验体 626，出自活动「Lost in the Book with Stitch」。",
+ fields:{
+  "眼睛":"黑色 / Black",
+  "发色":"蓝色 / Blue",
+  "他人称呼":"Experiment 626（Gantu）",
+  "声优":"Koichi Yamadera"
+ }
+},
+{
+ key:"",
+ name:"Jack Skellington",
+ jp:"ジャック・スケリントン",
+ zh:"杰克·斯凯灵顿",
+ dorm:"disney",
+ quote:"「万圣节，就该有万圣节的样子！」",
+ intro:"万圣节之王，出自活动「The Nightmare Before Christmas」。",
+ fields:{
+  "职务":"万圣节之王 / King of Halloween"
+ }
+},
+{
+ key:"",
+ name:"Sally",
+ jp:"サリー",
+ zh:"莎莉",
+ dorm:"disney",
+ quote:"「我能看到别人看不到的东西。」",
+ intro:"出自活动「The Nightmare Before Christmas」的迪士尼角色。",
+ fields:{}
+},
+{
+ key:"",
+ name:"Gantu",
+ jp:"ガントゥ",
+ zh:"甘图",
+ dorm:"disney",
+ quote:"「实验体 626，必须回收。」",
+ intro:"出自活动「Lost in the Book with Stitch」的反派角色。",
+ fields:{}
+},
+{
+ key:"",
+ name:"Dark Mirror",
+ jp:"ダークミラー",
+ zh:"暗之镜",
+ dorm:"support",
+ quote:"「告诉我，谁是最美丽的？」",
+ intro:"夜鸦学院镜之之间里的魔镜，负责甄别新生。",
+ fields:{
+  "职务":"魔镜 / Magical mirror"
+ }
+},
+{
+ key:"",
+ name:"Eliza",
+ jp:"エリザ",
+ zh:"伊莉莎",
+ dorm:"support",
+ quote:"「谁能与我共结连理？」",
+ intro:"又称幽灵新娘，出自活动「Ghost Marriage」。",
+ fields:{
+  "职务":"幽灵新娘 / Ghost Bride"
+ }
+},
+{
+ key:"",
+ name:"Kifaji",
+ jp:"キファージ",
+ zh:"基法吉",
+ dorm:"support",
+ quote:"「少爷，请务必保重身体。」",
+ intro:"Kingscholar 家的首席侍从，出自活动「Tamashina-Mina」。",
+ fields:{
+  "职务":"首席侍从 / Chief chamberlain",
+  "出身":"日落萨凡纳 / Sunset Savanna"
+ }
+},
+{
+ key:"",
+ name:"Gidel",
+ jp:"ジデル",
+ zh:"吉德尔",
+ dorm:"support",
+ quote:"「哥哥！等等我！」",
+ intro:"Fellow Honest 的弟弟，出自活动「Stage in Playful Land」。",
+ fields:{
+  "职务":"Fellow 的义弟",
+  "家人":"Fellow Honest（哥哥）"
+ }
+},
+{
+ key:"",
+ name:"Nougat",
+ jp:"ヌガー",
+ zh:"牛轧糖",
+ dorm:"support",
+ quote:"「甜蜜的胜利，属于我！」",
+ intro:"出自活动「Sugar Race: A Strange World and a Twisted Crown」的角色。",
+ fields:{}
 }
 ];
