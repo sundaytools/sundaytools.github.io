@@ -58,8 +58,8 @@ h1::after{content:"";display:block;width:46px;height:2px;margin:10px auto 0;back
 .tip .sw{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--accent-soft);border:1px solid var(--border)}
 
 .legend{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
-.legend span{font-size:10.5px;padding:4px 9px;border-radius:20px;border:1px solid var(--border-soft);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
-.legend span:hover,.legend span.on{border-color:var(--lg-c);background:var(--lg-bg);color:var(--lg-d)}
+.legend>span{font-size:10.5px;padding:4px 9px;border-radius:20px;border:1px solid var(--border-soft);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
+.legend>span:hover,.legend>span.on{border-color:var(--lg-c);background:var(--lg-bg);color:var(--lg-d)}
 
 .tablebox{
   overflow:auto;max-height:76vh;border:1.5px solid var(--border);border-radius:14px;
@@ -138,7 +138,7 @@ var TWST_DATA={"headers":["リドル Riddle","エース Ace","デュース Deuce
     scarabia:{cn:"沙丘寮",en:"Scarabia",c:"#c08a2e",bg:"#faf1da",d:"#8d641b"},
     pomefiore:{cn:"森之寮",en:"Pomefiore",c:"#8a5a9e",bg:"#f3eaf8",d:"#6a4279"},
     ignihyde:{cn:"冥府寮",en:"Ignihyde",c:"#4a6fa5",bg:"#eaf0f8",d:"#365382"},
-    diasomnia:{cn:"月华寮",en:"Diasomnia",c:"#5b4a8a",bg:"#eeebf7",d:"#42346a"},
+    diasomnia:{cn:"月华寮",en:"Diasomnia",c:"#4a7c59",bg:"#ebf3ed",d:"#365e44"},
     other:{cn:"其他/教职工",en:"Other",c:"#8c7b6c",bg:"#f2ede6",d:"#6b5b4c"}
   };
   var D = TWST_DATA, headers = D.headers, groups = D.groups;
@@ -196,7 +196,7 @@ var TWST_DATA={"headers":["リドル Riddle","エース Ace","デュース Deuce
     legend.innerHTML = order.map(function(k){
       var d = DORM[k];
       return '<span data-dorm="'+k+'" style="--lg-c:'+d.c+';--lg-bg:'+d.bg+';--lg-d:'+d.d+'">'+
-             '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+d.c+';margin-right:5px"></span>'+
+             '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+d.c+';margin-right:5px;vertical-align:middle"></span>'+
              esc(d.en)+'</span>';
     }).join("");
   }
