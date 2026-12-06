@@ -148,6 +148,9 @@ var DORM={
   disney:{cn:"迪士尼角色",en:"Disney",c:"#c99a3f",bg:"#f9f1de",d:"#977022"},
   support:{cn:"其他配角",en:"Supporting",c:"#93857b",bg:"#f2ede8",d:"#6b5d53"}
 };
+// 8个寮用英文原名（中文译名不准确），其余分组保留中文
+var DORM_EN={heartslabyul:1,savanaclaw:1,octavinelle:1,scarabia:1,pomefiore:1,ignihyde:1,diasomnia:1,ramshackle:1};
+function dormLabel(k){var o=DORM[k]||DORM.staff;return DORM_EN[k]?o.en:o.cn;}
 var ORDER=["heartslabyul","savanaclaw","octavinelle","scarabia","pomefiore","ignihyde","diasomnia","ramshackle","staff","other","family","rsa","disney","support"];
 // 主要角色分组（用于分组标注）
 var MAIN_END=9;
@@ -201,7 +204,7 @@ function render(){
       avatarHtml(c,"av")+
       '<div class="nm">'+esc(c.name)+'</div>'+
       '<div class="jp">'+esc(c.jp)+'</div>'+
-      '<div class="dorm">'+esc(o.cn)+'</div>'+
+      '<div class="dorm">'+esc(dormLabel(c.dorm))+'</div>'+
       '<div class="meta"><span>'+esc(f["身高"]||"—")+'</span>·<span>'+esc(f["生日"]||"—")+'</span></div>'+
       '</div>';
   });
@@ -224,7 +227,7 @@ function openDetail(name){
     '<span class="close" id="mclose">×</span>'+
     '<div class="m-head">'+avatarHtml(c,"av")+
       '<div><div class="nm">'+esc(c.name)+'</div>'+
-      '<div class="jp">'+esc(c.jp)+'</div><div class="dorm">'+esc(o.cn)+' · '+esc(o.en)+'</div></div></div>'+
+      '<div class="jp">'+esc(c.jp)+'</div><div class="dorm">'+esc(dormLabel(c.dorm))+'</div></div></div>'+
     (c.quote?'<div class="m-quote">'+esc(c.quote)+'</div>':"")+
     (c.intro?'<p class="m-intro">'+esc(c.intro)+'</p>':"")+
     (c.spell?'<div class="m-spell"><div class="sp-hd">专属魔法 · SIGNATURE SPELL</div>'+
