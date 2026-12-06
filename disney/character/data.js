@@ -4,6 +4,7 @@ window.CHARS = [
  key:"riddle", name:"Riddle Rosehearts", jp:"リドル・ローズハート", zh:"里德尔·罗斯哈特", dorm:"heartslabyul",
  quote:"「你准备好了吗？砍掉你的头！」 / Are you ready? Off with your head!",
  intro:"红心寮寮长，二年级。严守红心女王定下的各种奇怪规则，因严峻的处罚而令全校学生畏惧。",
+ spell:{jp:"首をはねろ",en:"Off With Your Head",chant:"判決を聞かせてあげよう。評決は後だ。——覚悟はいいかい？"},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"8月24日","星座":"处女座 / Virgo","身高":"160 cm",
   "眼睛":"石板灰 / Slate Gray","发色":"酒红 / Wine Red","出身":"玫瑰女王国 / Queendom of Roses","班级":"2-E · 26号",
@@ -18,6 +19,7 @@ window.CHARS = [
  key:"ace", name:"Ace Trappola", jp:"エース・トラッポラ", zh:"艾斯·特拉波拉", dorm:"heartslabyul",
  quote:"「红心女王太酷了！没有哪个女王会一直都对大家好，对吧？」",
  intro:"红心寮一年级。性格开朗爱开玩笑，擅长用简单的魔术纸牌戏弄别人。",
+ spell:{jp:"切り札頂戴",en:"Joker Snatch",chant:"アンタのとっておき、いただくぜ"},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"9月23日","星座":"天秤座 / Libra","身高":"172 cm",
   "眼睛":"樱桃红 / Cherry Red","发色":"赤褐 / Terracotta (Auburn)","出身":"玫瑰女王国","班级":"1-A · 25号",
@@ -32,6 +34,7 @@ window.CHARS = [
  key:"deuce", name:"Deuce Spade", jp:"デュース・スペード", zh:"杜斯·斯佩德", dorm:"heartslabyul",
  quote:"「今天是『非生日派对』。迟到的话会被砍头的。」",
  intro:"红心寮一年级。外表看似不良，实则认真老实的乖学生，正在努力改掉过去的坏习惯。",
+ spell:{jp:"しっぺ返し",en:"DOUBLE DOWN",chant:"落とし前をつけてもらう！ 歯ぁ食いしばれ！"},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"6月3日","星座":"双子座 / Gemini","身高":"173 cm",
   "眼睛":"孔雀绿 / Peacock Green","发色":"藏青 / Navy","出身":"玫瑰女王国","班级":"1-A · 24号",
@@ -46,6 +49,7 @@ window.CHARS = [
  key:"cater", name:"Cater Diamond", jp:"ケイト・ダイヤモンド", zh:"凯特·戴蒙德", dorm:"heartslabyul",
  quote:"「欢迎来到红心寮，这座由严格的『女王』统治的宿舍！」",
  intro:"红心寮三年级。热爱社交网络「Magicam」的潮流青年，经常用分身Selfie活跃气氛。",
+ spell:{jp:"舞い散る手札",en:"Split Card",chant:"オレはコイツで、コイツはアイツ"},
  fields:{
   "年级":"三年级 / Third","年龄":"18 岁","生日":"2月4日","星座":"水瓶座 / Aquarius","身高":"176 cm",
   "眼睛":"叶绿 / Leaf Green","发色":"橙色 / Orange","出身":"沙夫特兰 / Shaftlands","班级":"3-B · 5号",
@@ -60,6 +64,7 @@ window.CHARS = [
  key:"trey", name:"Trey Clover", jp:"トレイ・クローバー", zh:"特雷·克洛弗", dorm:"heartslabyul",
  quote:"「不好意思，能帮我把这些玫瑰涂红吗？」",
  intro:"红心寮三年级、副寮长。温柔可靠的园艺担当，负责寮内的甜点与玫瑰染色。",
+ spell:{jp:"薔薇を塗ろう",en:"Paint the Roses",chant:"白を赤に、赤を白に"},
  fields:{
   "年级":"三年级 / Third","年龄":"18 岁","生日":"10月25日","星座":"天蝎座 / Scorpio","身高":"181 cm",
   "眼睛":"芥末黄 / Mustard","发色":"常春藤绿 / Ivy Green","出身":"玫瑰女王国","班级":"3-E · 4号",
@@ -74,6 +79,7 @@ window.CHARS = [
  key:"leona", name:"Leona Kingscholar", jp:"レオナ・キングスカラー", zh:"雷欧纳·金斯科拉", dorm:"savanaclaw",
  quote:"「我才是这片草原的王者。」",
  intro:"狮鬃寮寮长，三年级。狮子兽人，second prince。慵懒随性却拥有压倒性的实力与头脑。",
+ spell:{jp:"王者の咆哮",en:"King's Roar",chant:"俺こそが飢え。俺こそが乾き。お前から明日を奪うもの――平伏しろ！"},
  fields:{
   "年级":"三年级 / Third","年龄":"20 岁","生日":"7月27日","星座":"狮子座 / Leo","身高":"185 cm",
   "眼睛":"夏绿 / Summer Green","发色":"巧克力棕 / Chocolate Brown","出身":"落日大草原 / Sunset Savanna","班级":"3-A · 13号",
@@ -88,6 +94,7 @@ window.CHARS = [
  key:"jack", name:"Jack Howl", jp:"ジャック・ハウル", zh:"杰克·豪尔", dorm:"savanaclaw",
  quote:"「我不想做任何没有意义的事。」",
  intro:"狮鬃寮一年级。狼兽人，外表冷酷 tough，实际对朋友十分忠诚，严守自己的原则。",
+ spell:{jp:"月夜を破る速足え",en:"Unleash the Beast",chant:"もっと速く、もっと鋭く、もっと強く"},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"10月11日","星座":"天秤座 / Libra","身高":"192 cm",
   "眼睛":"金黄 / Yellow Gold","发色":"银白 / Silver White","出身":"沙夫特兰","班级":"1-B · 11号",
@@ -102,6 +109,7 @@ window.CHARS = [
  key:"ruggie", name:"Ruggie Bucchi", jp:"ラギー・ブッチ", zh:"拉基·布奇", dorm:"savanaclaw",
  quote:"「只要能赚到钱，什么事我都愿意做！」",
  intro:"狮鬃寮二年级。鬣狗兽人，贫穷但乐观，擅长精打细算和任何打工。",
+ spell:{jp:"愚者の行進",en:"Laugh With Me",chant:"王様も、ハイエナも、みんなでオレのオモチャだ！"},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"4月18日","星座":"白羊座 / Aries","身高":"171 cm",
   "眼睛":"蓝灰 / Blue Gray","发色":"饼干棕 / Biscuit Brown","出身":"落日大草原","班级":"2-B · 2号",
@@ -116,6 +124,7 @@ window.CHARS = [
  key:"azul", name:"Azul Ashengrotto", jp:"アズール・アーシェングロット", zh:"阿祖尔·阿申格罗托", dorm:"octavinelle",
  quote:"「所谓的契约，就是要把有利条件全部握在自己手里。」",
  intro:"深海寮寮长，二年级。Mostro Lounge 经理。头脑精明、擅长交涉的商人型角色，童年因肥胖与欺凌而自卑。",
+ spell:{jp:"黄金の契約書",en:"It's a Deal",chant:"歌は途絶え、日は落ちる。儚い魂に慈悲の手を。さあ取引だ！"},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"2月24日","星座":"双鱼座 / Pisces","身高":"176 cm",
   "眼睛":"天蓝 / Sky Blue","发色":"银 / Silver","出身":"珊瑚海 / Coral Sea","班级":"2-C · 3号",
@@ -130,6 +139,7 @@ window.CHARS = [
  key:"jade", name:"Jade Leech", jp:"ジェイド・リーチ", zh:"杰德·利奇", dorm:"octavinelle",
  quote:"「我最喜欢麻烦的事情了。」",
  intro:"深海寮二年级、副寮长。弗洛伊德的双胞胎哥哥。温和有礼的外表下藏着难以捉摸的腹黑面。",
+ spell:{jp:"かじりとる歯",en:"Shock the Heart",chant:"そんなに怖がらないで、力になりたいんです"},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"11月5日","星座":"天蝎座 / Scorpio","身高":"190 cm",
   "眼睛":"左金 / 右橄榄绿","发色":"绿松石配黑色挑染","出身":"珊瑚海","班级":"2-E · 13号",
@@ -144,6 +154,7 @@ window.CHARS = [
  key:"floyd", name:"Floyd Leech", jp:"フロイド・リーチ", zh:"弗洛伊德·利奇", dorm:"octavinelle",
  quote:"「因为很开心嘛——所以就做了。」",
  intro:"深海寮二年级。杰德的双胞胎弟弟。情绪起伏剧烈，随性而为，喜欢给别人起奇怪的绰号。",
+ spell:{jp:"巻きつく尾",en:"Bind the Heart",chant:"いいトコだけど、邪魔しちゃうかな？"},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"11月5日","星座":"天蝎座 / Scorpio","身高":"191 cm",
   "眼睛":"左橄榄绿 / 右金","发色":"绿松石配黑色挑染","出身":"珊瑚海","班级":"2-D · 17号",
@@ -158,6 +169,7 @@ window.CHARS = [
  key:"kalim", name:"Kalim Al-Asim", jp:"カリム・アルアジーム", zh:"卡利姆·阿尔阿西姆", dorm:"scarabia",
  quote:"「一起来开派对吧！」",
  intro:"沙丘寮寮长，二年级。大富豪之子，天真烂漫、待人热情，非常大方的乐天派。",
+ spell:{jp:"枯れない恵み",en:"Oasis Maker",chant:"熱砂の憩い、終わらぬ宴。歌え、踊れ！"},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"6月25日","星座":"巨蟹座 / Cancer","身高":"168 cm",
   "眼睛":"石榴红 / Garnet Red","发色":"珍珠灰 / Pearl Gray","出身":"灼热沙海 / Scalding Sands","班级":"2-A · 1号",
@@ -172,6 +184,7 @@ window.CHARS = [
  key:"jamil", name:"Jamil Viper", jp:"ジャミル・バイパー", zh:"贾米尔·维珀", dorm:"scarabia",
  quote:"「我讨厌这种事，可是我必须做。」",
  intro:"沙丘寮二年级、副寮长，也是卡利姆的侍从。全能优秀却内心复杂，背负着家族的咒术秘密。",
+ spell:{jp:"蛇のいざない",en:"Snake Charmer",chant:"瞳に映るはお前の主人(あるじ)。尋ねられば答えよ、命じられば頭を垂れよ"},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"9月12日","星座":"处女座 / Virgo","身高":"175 cm",
   "眼睛":"炭灰 / Charcoal Gray","发色":"黑色 / Black","出身":"灼热沙海","班级":"2-C · 31号",
@@ -186,6 +199,7 @@ window.CHARS = [
  key:"vil", name:"Vil Schoenheit", jp:"ヴィル・シェーンハイト", zh:"维尔·舍恩海特", dorm:"pomefiore",
  quote:"「美丽是需要付出代价的。」",
  intro:"森之寮寮长，三年级。顶尖模特，追求极致的美与自律，对「丑陋」绝不妥协。",
+ spell:{jp:"美しき華の毒",en:"Fairest One of All",chant:"何も失わず、何も恐れない。輝く王冠は私のためにある。"},
  fields:{
   "年级":"三年级 / Third","年龄":"18 岁","生日":"4月9日","星座":"白羊座 / Aries","身高":"183 cm",
   "眼睛":"紫水晶 / Amethyst","发色":"香槟金渐变薰衣草紫","出身":"沙夫特兰","班级":"3-C · 23号",
@@ -200,6 +214,7 @@ window.CHARS = [
  key:"epel", name:"Epel Felmier", jp:"エペル・フェルミエ", zh:"埃佩尔·费尔米耶", dorm:"pomefiore",
  quote:"「我可不是什么可爱的小家伙！」",
  intro:"森之寮一年级。来自苹果农家的少年，因可爱的外貌常被误认成女孩子而烦恼，向往成为硬汉。",
+ spell:{jp:"果てまで届く弓矢",en:"Arrow Afär",chant:"ほら、私から逃げきってみせて"},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"5月6日","星座":"金牛座 / Taurus","身高":"156 cm",
   "眼睛":"水蓝 / Aqua Blue","发色":"薰衣草紫 / Lavender","出身":"丰收镇 / Harveston","班级":"1-B · 7号",
@@ -214,6 +229,7 @@ window.CHARS = [
  key:"rook", name:"Rook Hunt", jp:"ルーク・ハント", zh:"鲁克·亨特", dorm:"pomefiore",
  quote:"「我最喜欢美丽的东西了！」",
  intro:"森之寮三年级、副寮长。法国风情的猎人，总是用诗意的称号称呼他人，热爱追踪与摄影。",
+ spell:{jp:"深紅の果実",en:"Crimson Slumber",chant:"目を閉じて、息を止めて……"},
  fields:{
   "年级":"三年级 / Third","年龄":"18 岁","生日":"12月2日","星座":"射手座 / Sagittarius","身高":"177 cm",
   "眼睛":"狩猎绿 / Hunter Green","发色":"金丝雀金 / Canary Gold","出身":"落日大草原","班级":"3-A · 10号",
@@ -228,6 +244,7 @@ window.CHARS = [
  key:"idia", name:"Idia Shroud", jp:"イデア・シュラウド", zh:"伊迪亚·施劳德", dorm:"ignihyde",
  quote:"「现实社交什么的，太麻烦了。」",
  intro:"冥府寮寮长，三年级。极度宅的编程天才，害羞内向，喜欢待在虚拟世界里。",
+ spell:{jp:"開かれた冥界の扉",en:"Gate to the Underworld",chant:"ゲーム・セット・マッチ……"},
  fields:{
   "年级":"三年级 / Third","年龄":"18 岁","生日":"12月18日","星座":"射手座 / Sagittarius","身高":"183 cm",
   "眼睛":"琥珀黄 / Amber Yellow","发色":"蓝宝石 / Sapphire Blue","出身":"哀伤之岛 / Island of Woe","班级":"3-B · 28号",
@@ -256,6 +273,7 @@ window.CHARS = [
  key:"malleus", name:"Malleus Draconia", jp:"マレウス・ドラコニア", zh:"马列乌斯·德拉科尼亚", dorm:"diasomnia",
  quote:"「你愿意和我跳一支舞吗？」",
  intro:"月华寮寮长，三年级。龙族后裔，拥有压倒性的强大魔力，被称作「叶之国的王子」，性格温和却孤独。",
+ spell:{jp:"祝福",en:"Fae Maleficence",chant:"運命の糸車よ、災いの糸を紡げ 深淵の王たる我が授けよう"},
  fields:{
   "年级":"三年级 / Third","年龄":"178 岁（外表17）","生日":"1月18日","星座":"摩羯座 / Capricorn","身高":"202 cm（含角）",
   "眼睛":"青柠绿 / Lime Green","发色":"黑色 / Black","出身":"荆棘谷 / Briar Valley","班级":"3-D · 6号",
@@ -270,6 +288,7 @@ window.CHARS = [
  key:"silver", name:"Silver", jp:"シルバー", zh:"希尔弗", dorm:"diasomnia",
  quote:"「马列乌斯少爷，够了，别再磨蹭了。」",
  intro:"月华寮二年级。莉莉亚的养子，骑士般守护着马列乌斯。极度嗜睡，剑术高超。",
+ spell:{jp:"同じ夢を見よう",en:"Meet in a Dream",chant:"いつか会った人に、いずれ会う人に……"},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁（实际400+）","生日":"5月15日","星座":"金牛座 / Taurus","身高":"176 cm",
   "眼睛":"极光色 / Aurora","发色":"银 / Silver","出身":"荆棘谷","班级":"2-A · 22号",
@@ -284,6 +303,7 @@ window.CHARS = [
  key:"sebek", name:"Sebek Zigvolt", jp:"セベク・ジグボルト", zh:"塞贝克·齐格沃尔特", dorm:"diasomnia",
  quote:"「因为我必须守护少爷！」",
  intro:"月华寮一年级。鳄鱼兽人，马列乌斯的忠实崇拜者，热血勤奋，嗓门极大。",
+ spell:{jp:"迅雷一閃",en:"LIVING BOLT",chant:"曇天を衝け、雷光よ"},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"3月17日","星座":"双鱼座 / Pisces","身高":"188 cm",
   "眼睛":"古金 / Antique Gold","发色":"雾绿 / Mist Green","出身":"荆棘谷","班级":"1-D · 33号",
@@ -298,6 +318,7 @@ window.CHARS = [
  key:"lilia", name:"Lilia Vanrouge", jp:"リリア・ヴァンルージュ", zh:"莉莉亚·万鲁兹", dorm:"diasomnia",
  quote:"「哎呀呀，年轻人就是要充满活力呢。」",
  intro:"月华寮三年级、副寮长。妖精族，实际年龄700岁，外表却是少年。银的养父，活泼爱捉弄人。",
+ spell:{jp:"遠くの揺りかごまで",en:"Far Cry Cradle",chant:"全ては過ぎ去る日のよう。どこへ向かうも瞬きの間よ"},
  fields:{
   "年级":"三年级 / Third","年龄":"700 岁（外表17）","生日":"1月1日","星座":"摩羯座 / Capricorn","身高":"158 cm",
   "眼睛":"树莓红 / Raspberry Red","发色":"黑色配树莓红","出身":"荆棘谷","班级":"3-E · 30号",
@@ -400,6 +421,7 @@ window.CHARS = [
  dorm:"other",
  quote:"「就让这口钟，为罪人们敲响救赎吧。」",
  intro:"钟之学院 Noble Bell College 的学生会主席，出自活动「Glorious Masquerade」。",
+ spell:{jp:"くすぶる欲望",en:"DARKFIRE",chant:"紅蓮よ この身を焦がし 私を導け"},
  fields:{
   "年级":"三年级 / Third",
   "年龄":"18 岁",
@@ -431,6 +453,7 @@ window.CHARS = [
  dorm:"other",
  quote:"「这可是千载难逢的好买卖啊。」",
  intro:"游乐园 Playful Land 的经理，狐狸兽人，出自活动「Stage in Playful Land」。",
+ spell:{jp:"薔薇色の夢",en:"Life Is Fun",chant:"カモン・トゥ・ザ・シアター"},
  fields:{
   "年龄":"26 岁",
   "生日":"5月17日",
@@ -461,6 +484,7 @@ window.CHARS = [
  dorm:"other",
  quote:"「万圣节之夜，就是我的主场！」",
  intro:"自称「万圣节之王」，夜鸦学院 former 学生，出自活动「The Nightmare Before Christmas」。",
+ spell:{jp:"10月31日",en:"Scary Night",chant:"ランタンに火を灯せ"},
  fields:{
   "年龄":"16 岁 / ???（含剧透）",
   "生日":"???（剧透）",
@@ -691,6 +715,7 @@ window.CHARS = [
  dorm:"rsa",
  quote:"「你能倒立着站起来吗？」",
  intro:"本名 Artemiy Artemiyevich Pinker，皇家剑学院三年级，Riddle 与 Trey 的儿时玩伴。",
+ spell:{jp:"笑う縞猫",en:"Not All My Head",chant:"ここじゃみんながへんてこなのさ。もう気づいてるだろ？"},
  fields:{
   "年级":"三年级 / Third",
   "眼睛":"金色 / Gold",
