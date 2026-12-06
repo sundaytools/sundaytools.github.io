@@ -393,7 +393,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"rollo",
  name:"Rollo Flamme",
  jp:"ロロ・フランム",
  zh:"罗洛·弗拉姆",
@@ -424,7 +424,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"fellow",
  name:"Fellow Honest",
  jp:"フェロー・オネスト",
  zh:"费洛·奥内斯特",
@@ -454,7 +454,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"skully",
  name:"Skully J. Graves",
  jp:"スカリー・J・グレイブス",
  zh:"斯库利·J·格雷夫斯",
@@ -482,7 +482,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"dylla",
  name:"Dylla Spade",
  jp:"ディラ・スペード",
  zh:"迪拉·斯佩德",
@@ -498,7 +498,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"cheka",
  name:"Cheka Kingscholar",
  jp:"チェカ・キングスカラー",
  zh:"切卡·金斯科拉",
@@ -516,7 +516,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"najma",
  name:"Najma Viper",
  jp:"ナジュマ・バイパー",
  zh:"纳吉玛·维珀",
@@ -533,7 +533,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"eric",
  name:"Eric Venue",
  jp:"エリック・ベニュー",
  zh:"埃里克·贝纽",
@@ -547,7 +547,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"marja",
  name:"Marja Felmier",
  jp:"マルヤ・フェルミエ",
  zh:"玛雅·费尔米耶",
@@ -563,7 +563,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"mrshroud",
  name:"Mr. Shroud",
  jp:"ミスター・シュラウド",
  zh:"施劳德先生",
@@ -578,7 +578,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"mrsshroud",
  name:"Mrs. Shroud",
  jp:"ミセス・シュラウド",
  zh:"施劳德夫人",
@@ -593,7 +593,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"meleanor",
  name:"Meleanor Draconia",
  jp:"マレノア・ドラコニア",
  zh:"梅莉诺亚·德拉科尼亚",
@@ -608,7 +608,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"baur",
  name:"Baur Zigvolt",
  jp:"バウル・ジグボルト",
  zh:"鲍尔·齐格沃尔特",
@@ -622,7 +622,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"dawn",
  name:"Dawn Knight",
  jp:"夜明けの騎士",
  zh:"黎明骑士",
@@ -638,7 +638,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"henrick",
  name:"Henrick Istvan",
  jp:"ヘンリク・イシュトヴァーン",
  zh:"亨里克·伊什特万",
@@ -654,7 +654,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"leah",
  name:"Queen Leah",
  jp:"レイア女王",
  zh:"莉亚女王",
@@ -669,7 +669,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"georgina",
  name:"Georgina Leech",
  jp:"ジョルジーナ・リーチ",
  zh:"乔琪娜·利奇",
@@ -684,7 +684,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"chenya",
  name:"Chenya",
  jp:"チェーニャ / アルチェーミ・アルチェーミエヴィチ・ピンカー",
  zh:"切尼亚",
@@ -703,7 +703,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"neige",
  name:"Neige LeBlanche",
  jp:"ネージュ・リュバンシェ",
  zh:"内日·勒布朗",
@@ -721,7 +721,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"dominic",
  name:"Dominic",
  jp:"ドミニク",
  zh:"多米尼克",
@@ -734,7 +734,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"grum",
  name:"Grum",
  jp:"グラン",
  zh:"格鲁姆",
@@ -751,7 +751,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"shelpie",
  name:"Shelpie",
  jp:"シェルビー",
  zh:"谢尔比",
@@ -764,7 +764,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"hop",
  name:"Hop",
  jp:"ホップ",
  zh:"霍普",
@@ -777,7 +777,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"timmy",
  name:"Timmy",
  jp:"ティミー",
  zh:"蒂米",
@@ -794,7 +794,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"snick",
  name:"Snick",
  jp:"スニック",
  zh:"斯尼克",
@@ -811,7 +811,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"toby",
  name:"Toby",
  jp:"トビー",
  zh:"托比",
@@ -824,7 +824,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"ambrose",
  name:"Ambrose the 63rd",
  jp:"アンブローズ63世",
  zh:"安布罗斯63世",
@@ -839,7 +839,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"mickey",
  name:"Mickey Mouse",
  jp:"ミッキーマウス",
  zh:"米奇老鼠",
@@ -853,7 +853,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"stitch",
  name:"Stitch",
  jp:"スティッチ / 626号",
  zh:"史迪奇",
@@ -868,7 +868,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"jack",
  name:"Jack Skellington",
  jp:"ジャック・スケリントン",
  zh:"杰克·斯凯灵顿",
@@ -880,7 +880,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"sally",
  name:"Sally",
  jp:"サリー",
  zh:"莎莉",
@@ -890,7 +890,7 @@ window.CHARS = [
  fields:{}
 },
 {
- key:"",
+ key:"gantu",
  name:"Gantu",
  jp:"ガントゥ",
  zh:"甘图",
@@ -900,7 +900,7 @@ window.CHARS = [
  fields:{}
 },
 {
- key:"",
+ key:"darkmirror",
  name:"Dark Mirror",
  jp:"ダークミラー",
  zh:"暗之镜",
@@ -912,7 +912,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"eliza",
  name:"Eliza",
  jp:"エリザ",
  zh:"伊莉莎",
@@ -924,7 +924,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"kifaji",
  name:"Kifaji",
  jp:"キファージ",
  zh:"基法吉",
@@ -937,7 +937,7 @@ window.CHARS = [
  }
 },
 {
- key:"",
+ key:"gidel",
  name:"Gidel",
  jp:"ジデル",
  zh:"吉德尔",
