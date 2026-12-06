@@ -110,7 +110,7 @@ h1::after{content:"";display:block;width:46px;height:2px;margin:10px auto 0;back
   </header>
 
   <div class="toolbar">
-    <label class="search"><span class="ico">⌕</span><input id="q" type="search" placeholder="搜索姓名，如 Riddle / 里德尔 / リドル …" autocomplete="off" /></label>
+    <label class="search"><span class="ico">⌕</span><input id="q" type="search" placeholder="搜索角色名，如 Riddle Rosehearts / リドル …" autocomplete="off" /></label>
     <span class="hint" id="stat"></span>
   </div>
   <div class="legend" id="legend"></div>
@@ -153,7 +153,7 @@ function vars(d){var o=DORM[d]||DORM.staff;return "--dc:"+o.c+";--dbg:"+o.bg+";-
 function avatarHtml(c,cls){
   return c.key
     ? '<img class="'+cls+'" src="assets/avatars/'+esc(c.key)+'.jpg" alt="" />'
-    : '<div class="'+cls+'-ph">'+(c.zh?esc(c.zh.charAt(0)):"✦")+'</div>';
+    : '<div class="'+cls+'-ph">'+(c.name?esc(c.name.charAt(0)):"✦")+'</div>';
 }
 
 function buildLegend(){
@@ -191,8 +191,7 @@ function render(){
     var f=c.fields||{};
     html+='<div class="card" data-k="'+esc(c.name)+'" style="'+vars(c.dorm)+'">'+
       avatarHtml(c,"av")+
-      '<div class="nm">'+esc(c.zh)+'</div>'+
-      '<div class="en">'+esc(c.name)+'</div>'+
+      '<div class="nm">'+esc(c.name)+'</div>'+
       '<div class="jp">'+esc(c.jp)+'</div>'+
       '<div class="dorm">'+esc(o.cn)+'</div>'+
       '<div class="meta"><span>'+esc(f["身高"]||"—")+'</span>·<span>'+esc(f["生日"]||"—")+'</span></div>'+
@@ -216,7 +215,7 @@ function openDetail(name){
   modal.innerHTML=
     '<span class="close" id="mclose">×</span>'+
     '<div class="m-head">'+avatarHtml(c,"av")+
-      '<div><div class="nm">'+esc(c.zh)+'</div><div class="en">'+esc(c.name)+'</div>'+
+      '<div><div class="nm">'+esc(c.name)+'</div>'+
       '<div class="jp">'+esc(c.jp)+'</div><div class="dorm">'+esc(o.cn)+' · '+esc(o.en)+'</div></div></div>'+
     (c.quote?'<div class="m-quote">'+esc(c.quote)+'</div>':"")+
     (c.intro?'<p class="m-intro">'+esc(c.intro)+'</p>':"")+
