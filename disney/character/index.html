@@ -152,7 +152,7 @@ function buildLegend(){
   var html='<span class="'+(filter==="all"?"on":"")+'" data-d="all" style="--lg-c:#8a6fa8;--lg-bg:#f0eaf6;--lg-d:#6b5286">全部</span>';
   ORDER.forEach(function(k){
     var o=DORM[k];
-    html+='<span class="'+(filter===k?"on":"")+'" data-d="'+k+'" style="--lg-c:'+o.c+';--lg-bg:'+o.bg+';--lg-d:'+o.d+'">'+o.cn+'</span>';
+    html+='<span class="'+(filter===k?"on":"")+'" data-d="'+k+'" style="--lg-c:'+o.c+';--lg-bg:'+o.bg+';--lg-d:'+o.d+'">'+o.en+'</span>';
   });
   legend.innerHTML=html;
   legend.querySelectorAll("span").forEach(function(s){
