@@ -4,7 +4,7 @@ window.CHARS = [
  key:"riddle", name:"Riddle Rosehearts", jp:"リドル・ローズハート", zh:"里德尔·罗斯哈特", dorm:"heartslabyul",
  quote:"「你准备好了吗？砍掉你的头！」 / Are you ready? Off with your head!",
  intro:"Heartslabyul寮长，二年级。严守红心女王定下的各种奇怪规则，因严峻的处罚而令全校学生畏惧。",
- spell:{jp:"首をはねろ",kana:"オフ・ウィズ・ユアヘッド",en:"Off With Your Head",cj:"判決を聞かせてあげよう。評決は後だ。——覚悟はいいかい？",ce:""},
+ spell:{jp:"首をはねろ",kana:"オフ・ウィズ・ユアヘッド",en:"Off With Your Head",cj:"判決を聞かせてあげよう。評決は後だ。——覚悟はいいかい？",ce:"I'll hand down my sentence. The verdict comes afterwards. Are you ready?"},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"8月24日","星座":"处女座 / Virgo","身高":"160 cm",
   "眼睛":"石板灰 / Slate Gray","发色":"酒红 / Wine Red","出身":"玫瑰女王国 / Queendom of Roses","班级":"2-E · 26号",
@@ -19,7 +19,7 @@ window.CHARS = [
  key:"ace", name:"Ace Trappola", jp:"エース・トラッポラ", zh:"艾斯·特拉波拉", dorm:"heartslabyul",
  quote:"「红心女王太酷了！没有哪个女王会一直都对大家好，对吧？」",
  intro:"Heartslabyul一年级。性格开朗爱开玩笑，擅长用简单的魔术纸牌戏弄别人。",
- spell:{jp:"切り札頂戴",kana:"ジョーカー・スナッチ",en:"Joker Snatch",cj:"アンタのとっておき、いただくぜ",ce:""},
+ spell:{jp:"切り札頂戴",kana:"ジョーカー・スナッチ",en:"Joker Snatch",cj:"アンタのとっておき、いただくぜ",ce:"Your best card is mine!!"},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"9月23日","星座":"天秤座 / Libra","身高":"172 cm",
   "眼睛":"樱桃红 / Cherry Red","发色":"赤褐 / Terracotta (Auburn)","出身":"玫瑰女王国","班级":"1-A · 25号",
@@ -34,7 +34,7 @@ window.CHARS = [
  key:"deuce", name:"Deuce Spade", jp:"デュース・スペード", zh:"杜斯·斯佩德", dorm:"heartslabyul",
  quote:"「今天是『非生日派对』。迟到的话会被砍头的。」",
  intro:"Heartslabyul一年级。外表看似不良，实则认真老实的乖学生，正在努力改掉过去的坏习惯。",
- spell:{jp:"しっぺ返し",kana:"ベット・ザ・リミット",en:"DOUBLE DOWN",cj:"落とし前をつけてもらう！ 歯ぁ食いしばれ！",ce:"It's payback time! Get a load of this!"},
+ spell:{jp:"しっぺ返し",kana:"ベット・ザ・リミット",en:"Double Down",cj:"落とし前をつけてもらう！ 歯ぁ食いしばれ！",ce:"It's payback time! Get a load of this!"},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"6月3日","星座":"双子座 / Gemini","身高":"173 cm",
   "眼睛":"孔雀绿 / Peacock Green","发色":"藏青 / Navy","出身":"玫瑰女王国","班级":"1-A · 24号",
@@ -42,7 +42,7 @@ window.CHARS = [
   "喜欢的食物":"蛋类料理 / Egg Dishes","讨厌的食物":"甜椒 / Bell Pepper","讨厌的事":"限时特卖 / Limited Time Sales",
   "爱好":"魔法轮滑 / Magical Wheels","特长":"机械维护 / Machinery Maintenance",
   "声优":"Chiaki Kobayashi（日）/ Hunter McCoy（英）","家人":"Dila Spade（母）、祖母",
-  "他人称呼":"青花鱼（Floyd）、黑桃先生（Rook）、土豆2号（Vil）、Juice（Ace）"
+  "他人称呼":"青花鱼（Floyd）、黑桃先生（Rook）、土豆2号（Vil）、Juice／Loosey-Deucey／Dead-eye Deuce（Ace）、Deucen（Yuuna）"
  }
 },
 {
@@ -64,7 +64,7 @@ window.CHARS = [
  key:"trey", name:"Trey Clover", jp:"トレイ・クローバー", zh:"特雷·克洛弗", dorm:"heartslabyul",
  quote:"「不好意思，能帮我把这些玫瑰涂红吗？」",
  intro:"Heartslabyul三年级、副寮长。温柔可靠的园艺担当，负责寮内的甜点与玫瑰染色。",
- spell:{jp:"薔薇を塗ろう",kana:"ドロードゥル・スート",en:"Paint the Roses",cj:"白を赤に、赤を白に",ce:""},
+ spell:{jp:"薔薇を塗ろう",kana:"ドゥードゥル・スート",en:"Paint the Roses",cj:"白を赤に、赤を白に",ce:"White to red, and red to white."},
  fields:{
   "年级":"三年级 / Third","年龄":"18 岁","生日":"10月25日","星座":"天蝎座 / Scorpio","身高":"181 cm",
   "眼睛":"芥末黄 / Mustard","发色":"常春藤绿 / Ivy Green","出身":"玫瑰女王国","班级":"3-E · 4号",
@@ -91,10 +91,10 @@ window.CHARS = [
  }
 },
 {
- key:"jack", name:"Jack Howl", jp:"ジャック・ハウル", zh:"杰克·豪尔", dorm:"savanaclaw",
+ key:"jackhowl", name:"Jack Howl", jp:"ジャック・ハウル", zh:"杰克·豪尔", dorm:"savanaclaw",
  quote:"「我不想做任何没有意义的事。」",
  intro:"Savanaclaw一年级。狼兽人，外表冷酷 tough，实际对朋友十分忠诚，严守自己的原则。",
- spell:{jp:"月夜を破る速足え",kana:"アンリッシュ・ビースト",en:"Unleash the Beast",cj:"もっと速く、もっと鋭く、もっと強く",ce:""},
+ spell:{jp:"月夜を破る遠吠え",kana:"アンリイッシュ・ビースト",en:"Unleash Beast",cj:"もっと速く、もっと鋭く、もっと強く",ce:"Faster, sharper, stronger!"},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"10月11日","星座":"天秤座 / Libra","身高":"192 cm",
   "眼睛":"金黄 / Yellow Gold","发色":"银白 / Silver White","出身":"沙夫特兰","班级":"1-B · 11号",
@@ -154,7 +154,7 @@ window.CHARS = [
  key:"floyd", name:"Floyd Leech", jp:"フロイド・リーチ", zh:"弗洛伊德·利奇", dorm:"octavinelle",
  quote:"「因为很开心嘛——所以就做了。」",
  intro:"Octavinelle二年级。Jade的双胞胎弟弟。情绪起伏剧烈，随性而为，喜欢给别人起奇怪的绰号。",
- spell:{jp:"巻きつく尾",kana:"バインド・ザ・ハート",en:"Bind the Heart",cj:"いいトコだけど、邪魔しちゃうかな？",ce:""},
+ spell:{jp:"巻きつく尾",kana:"バインド・ザ・ハート",en:"Bind the Heart",cj:"いいトコだけど、邪魔しちゃうかな？",ce:"It was just gettin' good, so how 'bout I butt in?"},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"11月5日","星座":"天蝎座 / Scorpio","身高":"191 cm",
   "眼睛":"左橄榄绿 / 右金","发色":"绿松石配黑色挑染","出身":"珊瑚海","班级":"2-D · 17号",
@@ -214,7 +214,7 @@ window.CHARS = [
  key:"epel", name:"Epel Felmier", jp:"エペル・フェルミエ", zh:"埃佩尔·费尔米耶", dorm:"pomefiore",
  quote:"「我可不是什么可爱的小家伙！」",
  intro:"Pomefiore一年级。来自苹果农家的少年，因可爱的外貌常被误认成女孩子而烦恼，向往成为硬汉。",
- spell:{jp:"果てまで届く弓矢",kana:"アイ・シー・ユー",en:"Arrow Afär",cj:"ほら、私から逃げきってみせて",ce:"Come, see if you can flee from me."},
+ spell:{jp:"深紅の果実",kana:"スリープ・キス",en:"Crimson Slumber",cj:"目を閉じて、息を止めて……",ce:"Close your eyes, still your breath."},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"5月6日","星座":"金牛座 / Taurus","身高":"156 cm",
   "眼睛":"水蓝 / Aqua Blue","发色":"薰衣草紫 / Lavender","出身":"丰收镇 / Harveston","班级":"1-B · 7号",
@@ -229,7 +229,7 @@ window.CHARS = [
  key:"rook", name:"Rook Hunt", jp:"ルーク・ハント", zh:"鲁克·亨特", dorm:"pomefiore",
  quote:"「我最喜欢美丽的东西了！」",
  intro:"Pomefiore三年级、副寮长。法国风情的猎人，总是用诗意的称号称呼他人，热爱追踪与摄影。",
- spell:{jp:"深紅の果実",kana:"スリープ・キス",en:"Crimson Slumber",cj:"目を閉じて、息を止めて……",ce:"Your eyes will close, your breath will still.."},
+ spell:{jp:"果てまで届く弓矢",kana:"アイ・シー・ユー",en:"Arrow Afar",cj:"ほら、私から逃げきってみせて",ce:"Come, let's see you try to outrun me."},
  fields:{
   "年级":"三年级 / Third","年龄":"18 岁","生日":"12月2日","星座":"射手座 / Sagittarius","身高":"177 cm",
   "眼睛":"狩猎绿 / Hunter Green","发色":"金丝雀金 / Canary Gold","出身":"落日大草原","班级":"3-A · 10号",
@@ -244,7 +244,7 @@ window.CHARS = [
  key:"idia", name:"Idia Shroud", jp:"イデア・シュラウド", zh:"伊迪亚·施劳德", dorm:"ignihyde",
  quote:"「现实社交什么的，太麻烦了。」",
  intro:"Ignihyde寮长，三年级。极度宅的编程天才，害羞内向，喜欢待在虚拟世界里。",
- spell:{jp:"開かれた冥界の扉",kana:"ゲート・トゥ・アンダーワールド",en:"Gate to the Underworld",cj:"ゲーム・セット・マッチ……",ce:"Game, set, match..."},
+ spell:{jp:"開かれた冥界の扉",kana:"ゲート・トゥ・アンダーワールド",en:"Gate to Underworld",cj:"ゲーム・セット・マッチ……",ce:"Game, set, match..."},
  fields:{
   "年级":"三年级 / Third","年龄":"18 岁","生日":"12月18日","星座":"射手座 / Sagittarius","身高":"183 cm",
   "眼睛":"琥珀黄 / Amber Yellow","发色":"蓝宝石 / Sapphire Blue","出身":"哀伤之岛 / Island of Woe","班级":"3-B · 28号",
@@ -252,7 +252,7 @@ window.CHARS = [
   "喜欢的食物":"糖果 / Candy","讨厌的食物":"生鱼 / Raw fish","讨厌的事":"面对面交谈",
   "爱好":"电脑游戏 / Computer games","特长":"编程 / Programming",
   "声优":"Kōki Uchiyama（日）/ Khoi Dao（英）","家人":"Ortho（弟弟）、父母、Aidne（祖母，已故）",
-  "他人称呼":"萝卜苗（Leona）、萤火鱿（Floyd）、Gloomurai（游戏ID）"
+  "他人称呼":"萝卜苗（Leona）、萤火鱿（Floyd）、房间之王 Roi de Ta Chambre（Rook）、Smith（化名）、Gloomurai（游戏ID）"
  }
 },
 {
@@ -273,7 +273,7 @@ window.CHARS = [
  key:"malleus", name:"Malleus Draconia", jp:"マレウス・ドラコニア", zh:"马列乌斯·德拉科尼亚", dorm:"diasomnia",
  quote:"「你愿意和我跳一支舞吗？」",
  intro:"Diasomnia寮长，三年级。龙族后裔，拥有压倒性的强大魔力，被称作「茨之谷的王子」，性格温和却孤独。",
- spell:{jp:"祝福",kana:"フェイ・オプ・マレフィセンス",en:"Fae Maleficence",cj:"運命の糸車よ、災いの糸を紡げ 深淵の王たる我が授けよう",ce:"Spinning wheel of fate, spin the threads of calamity. I, the Lord of Malevolence, offer this blessing."},
+ spell:{jp:"祝福",kana:"フェイ・オブ・マレフィセンス",en:"Fae of Maleficence",cj:"運命の糸車よ、災いの糸を紡げ 深淵の王たる我が授けよう",ce:"Spinning wheel of fate, spin the threads of calamity. I, the Lord of Malevolence, offer this blessing."},
  fields:{
   "年级":"三年级 / Third","年龄":"178 岁（外表17）","生日":"1月18日","星座":"摩羯座 / Capricorn","身高":"202 cm（含角）",
   "眼睛":"青柠绿 / Lime Green","发色":"黑色 / Black","出身":"荆棘谷 / Briar Valley","班级":"3-D · 6号",
@@ -281,7 +281,7 @@ window.CHARS = [
   "喜欢的食物":"冰淇淋 / Ice cream","讨厌的食物":"整个蛋糕 / Whole cakes","讨厌的事":"使用机器",
   "爱好":"探访废弃城堡 / Visiting abandoned castles","特长":"弦乐器 / String instruments",
   "声优":"Kazuki Kato（日）/ Jacob Carlson（英）","家人":"Lilia（监护人）、Maleficia（祖母）、Meleanor（母，已故）、Raverne（父）",
-  "他人称呼":"小龙 Tsunotarou（Yuu）、龙之王 Roi du Dragon（Rook）、少爷（Sebek）、实验体H"
+  "他人称呼":"小龙 Tsunotarou（Yuu）、龙之王 Roi du Dragon（Rook）、少爷（Sebek）、海蛞蝓（Floyd）、实验体H"
  }
 },
 {
@@ -303,7 +303,7 @@ window.CHARS = [
  key:"sebek", name:"Sebek Zigvolt", jp:"セベク・ジグボルト", zh:"塞贝克·齐格沃尔特", dorm:"diasomnia",
  quote:"「因为我必须守护少爷！」",
  intro:"Diasomnia一年级。鳄鱼兽人，Malleus的忠实崇拜者，热血勤奋，嗓门极大。",
- spell:{jp:"迅雷一閃",kana:"リビング・ボルト",en:"LIVING BOLT",cj:"曇天を衝け、雷光よ",ce:"Lightning, pierce the stormy skies!"},
+ spell:{jp:"迅雷一閃",kana:"リビング・ボルト",en:"Living Bolt",cj:"曇天を衝け、雷光よ",ce:"Lightning, pierce the stormy skies!"},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"3月17日","星座":"双鱼座 / Pisces","身高":"188 cm",
   "眼睛":"古金 / Antique Gold","发色":"雾绿 / Mist Green","出身":"荆棘谷","班级":"1-D · 33号",
@@ -421,7 +421,7 @@ window.CHARS = [
  dorm:"other",
  quote:"「就让这口钟，为罪人们敲响救赎吧。」",
  intro:"钟之学院 Noble Bell College 的学生会主席，出自活动「Glorious Masquerade」。",
- spell:{jp:"くすぶる欲望",kana:"ダーク・ファイア",en:"DARKFIRE",cj:"紅蓮よ この身を焦がし 私を導け",ce:"Crimson lotus flames, burn my body and guide me."},
+ spell:{jp:"くすぶる欲望",kana:"ダーク・ファイア",en:"Dark Fire",cj:"紅蓮よ この身を焦がし 私を導け",ce:"Crimson lotus flames, burn my body and guide me."},
  fields:{
   "年级":"三年级 / Third",
   "年龄":"18 岁",
@@ -484,7 +484,7 @@ window.CHARS = [
  dorm:"other",
  quote:"「万圣节之夜，就是我的主场！」",
  intro:"自称「万圣节之王」，夜鸦学院 former 学生，出自活动「The Nightmare Before Christmas」。",
- spell:{jp:"10月31日",kana:"スケアリーーナイト",en:"Scary Night",cj:"ランタンに火を灯せ",ce:""},
+ spell:{jp:"10月31日",kana:"スケアリーーナイト",en:"Scary Night",cj:"ランタンに火を灯せ",ce:"Set the lanterns alight."},
  fields:{
   "年龄":"16 岁 / ???（含剧透）",
   "生日":"???（剧透）",
@@ -893,7 +893,7 @@ window.CHARS = [
  }
 },
 {
- key:"jack",
+ key:"jacks",
  name:"Jack Skellington",
  jp:"ジャック・スケリントン",
  zh:"杰克·斯凯灵顿",
