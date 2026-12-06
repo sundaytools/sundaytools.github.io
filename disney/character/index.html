@@ -90,9 +90,11 @@ h1::after{content:"";display:block;width:46px;height:2px;margin:10px auto 0;back
 .m-spell{background:linear-gradient(135deg,var(--dbg),var(--surface));border:1px solid var(--dc);border-left:3px solid var(--dc);border-radius:0 10px 10px 0;padding:11px 13px;margin-bottom:14px}
 .m-spell .sp-hd{font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--dd);opacity:.75;margin-bottom:7px}
 .m-spell .sp-nm{font-family:var(--font-title);font-size:14px;font-weight:700;color:var(--dd);line-height:1.5}
+.m-spell .sp-kana{font-size:10px;color:var(--dd);opacity:.8;margin-top:2px;letter-spacing:.04em}
 .m-spell .sp-en{font-size:10.5px;color:var(--ink-2);margin-top:1px;letter-spacing:.02em}
 .m-spell .sp-ch{font-size:11px;color:var(--ink);line-height:1.7;margin-top:9px;padding-top:8px;border-top:1px dashed var(--border)}
 .m-spell .sp-ch b{color:var(--dd);font-weight:700;margin-right:4px}
+.m-spell .sp-ce{font-size:10.5px;color:var(--ink-2);line-height:1.6;margin-top:3px;font-style:italic}
 .f-table{width:100%;border-collapse:collapse;font-size:11.5px}
 .f-table tr{border-bottom:1px solid var(--border-soft)}
 .f-table tr:last-child{border-bottom:none}
@@ -227,8 +229,11 @@ function openDetail(name){
     (c.intro?'<p class="m-intro">'+esc(c.intro)+'</p>':"")+
     (c.spell?'<div class="m-spell"><div class="sp-hd">专属魔法 · SIGNATURE SPELL</div>'+
       '<div class="sp-nm">『'+esc(c.spell.jp)+'』</div>'+
-      '<div class="sp-en">'+esc(c.spell.en)+'</div>'+
-      '<div class="sp-ch"><b>咏唱</b>『'+esc(c.spell.chant)+'』</div></div>':"")+
+      (c.spell.kana?'<div class="sp-kana">'+esc(c.spell.kana)+'</div>':"")+
+      (c.spell.en?'<div class="sp-en">'+esc(c.spell.en)+'</div>':"")+
+      '<div class="sp-ch"><b>咏唱</b>『'+esc(c.spell.cj)+'』'+
+      (c.spell.ce?'<div class="sp-ce">'+esc(c.spell.ce)+'</div>':"")+
+      '</div></div>':"")+
     '<div class="m-sec">角色资料</div>'+
     '<table class="f-table">'+rows+'</table>';
   mask.classList.add("open");
