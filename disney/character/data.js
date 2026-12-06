@@ -138,7 +138,7 @@ window.CHARS = [
 {
  key:"jade", name:"Jade Leech", jp:"ジェイド・リーチ", zh:"杰德·利奇", dorm:"octavinelle",
  quote:"「我最喜欢麻烦的事情了。」",
- intro:"Octavinelle二年级、副寮长。弗洛伊德的双胞胎哥哥。温和有礼的外表下藏着难以捉摸的腹黑面。",
+ intro:"Octavinelle二年级、副寮长。Floyd的双胞胎哥哥。温和有礼的外表下藏着难以捉摸的腹黑面。",
  spell:{jp:"かじりとる歯",kana:"ショック・ザ・ハート",en:"Shock the Heart",cj:"そんなに怖がらないで、力になりたいんです",ce:"Don't be afraid. I want to help you."},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"11月5日","星座":"天蝎座 / Scorpio","身高":"190 cm",
@@ -147,13 +147,13 @@ window.CHARS = [
   "喜欢的食物":"章鱼卡帕乔 / Octopus Carpaccio","讨厌的食物":"星鳗 / Conger Eel","讨厌的事":"可预知、理所当然的事",
   "爱好":"生态缸 / Terrariums","特长":"泡茶 / Serving tea",
   "声优":"Wataru Komada（日）/ Jonah Scott（英）","家人":"Floyd（双胞胎弟弟）、Georgina（母）、父亲、祖母",
-  "他人称呼":"幕后先生（Rook）、阿祖尔心腹1号（Leona）、Jeicamu（Yuuna）"
+  "他人称呼":"幕后先生（Rook）、Azul心腹1号（Leona）、Jeicamu（Yuuna）"
  }
 },
 {
  key:"floyd", name:"Floyd Leech", jp:"フロイド・リーチ", zh:"弗洛伊德·利奇", dorm:"octavinelle",
  quote:"「因为很开心嘛——所以就做了。」",
- intro:"Octavinelle二年级。杰德的双胞胎弟弟。情绪起伏剧烈，随性而为，喜欢给别人起奇怪的绰号。",
+ intro:"Octavinelle二年级。Jade的双胞胎弟弟。情绪起伏剧烈，随性而为，喜欢给别人起奇怪的绰号。",
  spell:{jp:"巻きつく尾",kana:"バインド・ザ・ハート",en:"Bind the Heart",cj:"いいトコだけど、邪魔しちゃうかな？",ce:""},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"11月5日","星座":"天蝎座 / Scorpio","身高":"191 cm",
@@ -183,12 +183,12 @@ window.CHARS = [
 {
  key:"jamil", name:"Jamil Viper", jp:"ジャミル・バイパー", zh:"贾米尔·维珀", dorm:"scarabia",
  quote:"「我讨厌这种事，可是我必须做。」",
- intro:"Scarabia二年级、副寮长，也是卡利姆的侍从。全能优秀却内心复杂，背负着家族的咒术秘密。",
+ intro:"Scarabia二年级、副寮长，也是Kalim的侍从。全能优秀却内心复杂，背负着家族的咒术秘密。",
  spell:{jp:"蛇のいざない",kana:"スネーク・ウィスパー",en:"Snake Charmer",cj:"瞳に映るはお前の主人(あるじ)。尋ねられば答えよ、命じられば頭を垂れよ",ce:"The one you behold is your master. When I ask you a question, you will answer. When I give you a command, you will assent."},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁","生日":"9月12日","星座":"处女座 / Virgo","身高":"175 cm",
   "眼睛":"炭灰 / Charcoal Gray","发色":"黑色 / Black","出身":"灼热沙海","班级":"2-C · 31号",
-  "职务":"学生、副寮长、卡利姆的侍从","社团":"篮球社","擅长科目":"古代咒文 / Ancient incantations","惯用手":"右手",
+  "职务":"学生、副寮长、Kalim的侍从","社团":"篮球社","擅长科目":"古代咒文 / Ancient incantations","惯用手":"右手",
   "喜欢的食物":"咖喱 / Curry","讨厌的食物":"椰枣 / Dates","讨厌的事":"碰虫子",
   "爱好":"霹雳舞 / Breakdancing","特长":"烹饪 / Cooking",
   "声优":"Kaname Futaba（日）/ Nazeeh Tarsha（英）","家人":"父亲、母亲、Najma（妹妹）",
@@ -258,7 +258,7 @@ window.CHARS = [
 {
  key:"ortho", name:"Ortho Shroud", jp:"オルト・シュラウド", zh:"奥尔特·施劳德", dorm:"ignihyde",
  quote:"「哥哥大人的命令就是我的指令！」",
- intro:"Ignihyde一年级（第6章后）。伊迪亚制造的机器人「弟弟」，开朗懂事，好奇心旺盛。",
+ intro:"Ignihyde一年级（第6章后）。Idia制造的机器人「弟弟」，开朗懂事，好奇心旺盛。",
  fields:{
   "年级":"一年级（第6章后入学）","年龄":"?（机器人）","生日":"8月14日（制造日）","星座":"狮子座 / Leo","身高":"148 cm",
   "眼睛":"琥珀黄 / Amber Yellow","发色":"蓝宝石 / Sapphire Blue","出身":"哀伤之岛","班级":"1-C（第6章后）",
@@ -281,19 +281,19 @@ window.CHARS = [
   "喜欢的食物":"冰淇淋 / Ice cream","讨厌的食物":"整个蛋糕 / Whole cakes","讨厌的事":"使用机器",
   "爱好":"探访废弃城堡 / Visiting abandoned castles","特长":"弦乐器 / String instruments",
   "声优":"Kazuki Kato（日）/ Jacob Carlson（英）","家人":"Lilia（监护人）、Maleficia（祖母）、Meleanor（母，已故）、Raverne（父）",
-  "他人称呼":"小龙 Tsunotarou（主人公）、龙之王 Roi du Dragon（Rook）、少爷（Sebek）、实验体H"
+  "他人称呼":"小龙 Tsunotarou（Yuu）、龙之王 Roi du Dragon（Rook）、少爷（Sebek）、实验体H"
  }
 },
 {
  key:"silver", name:"Silver", jp:"シルバー", zh:"希尔弗", dorm:"diasomnia",
- quote:"「马列乌斯少爷，够了，别再磨蹭了。」",
- intro:"Diasomnia二年级。莉莉亚的养子，骑士般守护着马列乌斯。极度嗜睡，剑术高超。",
+ quote:"「Malleus少爷，够了，别再磨蹭了。」",
+ intro:"Diasomnia二年级。Lilia的养子，骑士般守护着Malleus。极度嗜睡，剑术高超。",
  spell:{jp:"同じ夢を見よう",kana:"ミート・イン・ア・ドリーム",en:"Meet in a Dream",cj:"いつか会った人に、いずれ会う人に……",ce:"Those I've met and will someday..."},
  fields:{
   "年级":"二年级 / Second","年龄":"17 岁（实际400+）","生日":"5月15日","星座":"金牛座 / Taurus","身高":"176 cm",
   "眼睛":"极光色 / Aurora","发色":"银 / Silver","出身":"荆棘谷","班级":"2-A · 22号",
   "职务":"学生","社团":"马术社","擅长科目":"体育 / PE","惯用手":"右手",
-  "喜欢的食物":"蘑菇烩饭 / Mushroom Risotto","讨厌的食物":"莉莉亚的手作料理","讨厌的事":"睡掉大好时光",
+  "喜欢的食物":"蘑菇烩饭 / Mushroom Risotto","讨厌的食物":"Lilia的手作料理","讨厌的事":"睡掉大好时光",
   "爱好":"训练 / Training","特长":"击剑 / Fencing",
   "声优":"Nobunaga Shimazaki（日）/ Aleks Le（英）","家人":"Lilia（养父）、Dawn Knight（生父，已故）、Leah（生母，已故）",
   "他人称呼":"Silver Vanrouge（第7章后）、水母（Floyd）、瞌睡先生（Rook）、梦之骑士"
@@ -302,7 +302,7 @@ window.CHARS = [
 {
  key:"sebek", name:"Sebek Zigvolt", jp:"セベク・ジグボルト", zh:"塞贝克·齐格沃尔特", dorm:"diasomnia",
  quote:"「因为我必须守护少爷！」",
- intro:"Diasomnia一年级。鳄鱼兽人，马列乌斯的忠实崇拜者，热血勤奋，嗓门极大。",
+ intro:"Diasomnia一年级。鳄鱼兽人，Malleus的忠实崇拜者，热血勤奋，嗓门极大。",
  spell:{jp:"迅雷一閃",kana:"リビング・ボルト",en:"LIVING BOLT",cj:"曇天を衝け、雷光よ",ce:"Lightning, pierce the stormy skies!"},
  fields:{
   "年级":"一年级 / First","年龄":"16 岁","生日":"3月17日","星座":"双鱼座 / Pisces","身高":"188 cm",
@@ -332,7 +332,7 @@ window.CHARS = [
 {
  key:"crowley", name:"Dire Crowley", jp:"ディア・クロウリー", zh:"迪亚·克劳利", dorm:"staff",
  quote:"「看看我这不就很清楚了吗，我是多么温柔的人。」",
- intro:"夜鸦学院校长。总是自我感觉良好、喜欢自卖自夸，把找学生的事情推给主人公和格里姆。",
+ intro:"夜鸦学院校长。总是自我感觉良好、喜欢自卖自夸，把找学生的事情推给Yuu和Grim。",
  fields:{
   "年龄":"??","生日":"??","星座":"??","身高":"185 cm",
   "眼睛":"??","发色":"黑色 / Black","出身":"??","职务":"校长 / Headmaster","社团":"??",
@@ -346,11 +346,11 @@ window.CHARS = [
 {
  key:"grim", name:"Grim", jp:"グリム", zh:"格里姆", dorm:"ramshackle",
  quote:"「高兴点吧，因为我要把你收作我的仆人啦！」",
- intro:"与主人公一同生活的猫型魔物。自称「伟大的格里姆」，贪吃又爱撒娇，是故事的核心伙伴。",
+ intro:"与Yuu一同生活的猫型魔物。自称「伟大的Grim」，贪吃又爱撒娇，是故事的核心伙伴。",
  fields:{
   "年级":"一年级 / First","年龄":"??","生日":"??","星座":"??","身高":"70 cm",
   "眼睛":"青 / Cyan","发色":"灰 / Gray","出身":"??","班级":"1-A · 9号",
-  "职务":"学生（与主人公合为1名学生）","社团":"美食社 / Gourmet Club","擅长科目":"动物语言 / Animal Language","惯用手":"前爪",
+  "职务":"学生（与Yuu合为1名学生）","社团":"美食社 / Gourmet Club","擅长科目":"动物语言 / Animal Language","惯用手":"前爪",
   "喜欢的食物":"金枪鱼罐头 / Canned Tuna","讨厌的食物":"无","讨厌的事":"做笔记",
   "爱好":"吃东西 / Eating","特长":"逃跑 / Escaping",
   "声优":"Noriaki Sugiyama（日）/ Ben Diskin（英）","家人":"无",
@@ -656,7 +656,7 @@ window.CHARS = [
  fields:{
   "眼睛":"极光银 / Aurora Silver",
   "发色":"金色 / Blonde",
-  "职务":"黎明骑士、Silver Owls 首领",
+  "职务":"Dawn Knight、Silver Owls 首领",
   "家人":"Silver（儿子，剧透）、Leah（妻）",
   "声优":"Nobunaga Shimazaki"
  }
@@ -684,7 +684,7 @@ window.CHARS = [
  zh:"莉亚女王",
  dorm:"family",
  quote:"「为了我的孩子，我愿意献出一切。」",
- intro:"黎明骑士之妻、Henrick 之妹，Silver 的生母（剧透），主线第7章登场。",
+ intro:"Dawn Knight之妻、Henrick 之妹，Silver 的生母（剧透），主线第7章登场。",
  fields:{
   "眼睛":"蓝色 / Blue",
   "发色":"棕金 / Brownish-Gold",
