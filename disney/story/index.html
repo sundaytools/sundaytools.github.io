@@ -396,26 +396,42 @@ async function loadCurrent(force){
 async function ensureAll(){
   if(ALL_LOADED)return;
   if(ALL_LOADING)return ALL_LOADING;
-  content.innerHTML='<div class="loading">正在加载全站剧情数据，首次全站搜索需要几秒…</div>';
+  content.innerHTML='<div class="loading">正在加载全站剧情数据（首次全站搜索需下载压缩数据包）…</div>';
   count.textContent='加载中…';
   nav.innerHTML='<div class="navnote">正在加载全站剧情数据…</div>';
   ALL_LOADING=(async()=>{
-    const jobs=[];
-    for(const s of SECTIONS){
-      for(const g of (DATA.sections[s.key]||[])){
-        if(g.rounds&&g.rounds.length){
-          for(const r of g.rounds)if(r.src)jobs.push({g,r,src:r.src});
-        }else if(g.src)jobs.push({g,r:null,src:g.src});
+    if(typeof DecompressionStream==='function'){
+      const r=await fetch('data/all.json.gz');
+      if(!r.ok)throw new Error('HTTP '+r.status+' data/all.json.gz');
+      const text=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
+      const bundle=JSON.parse(text);
+      for(const s of SECTIONS){
+        for(const g of (DATA.sections[s.key]||[])){
+          const eps=(bundle.sections[s.key]||{})[g.key]||[];
+          if(g.rounds&&g.rounds.length){
+            let p=0;
+            for(const rr of g.rounds){const n=rr.epCount||0;rr._episodes=eps.slice(p,p+n);p+=n}
+          }else g._episodes=eps;
+        }
       }
+    }else{
+      const jobs=[];
+      for(const s of SECTIONS){
+        for(const g of (DATA.sections[s.key]||[])){
+          if(g.rounds&&g.rounds.length){
+            for(const r of g.rounds)if(r.src)jobs.push({g,r,src:r.src});
+          }else if(g.src)jobs.push({g,r:null,src:g.src});
+        }
+      }
+      const pending=[];
+      for(const j of jobs){
+        pending.push(fetchSrc(j.src).then(eps=>{
+          if(j.r)j.r._episodes=eps;else j.g._episodes=eps;
+        }));
+        if(pending.length>=4){await Promise.all(pending.splice(0));}
+      }
+      if(pending.length)await Promise.all(pending);
     }
-    const pending=[];
-    for(const j of jobs){
-      pending.push(fetchSrc(j.src).then(eps=>{
-        if(j.r)j.r._episodes=eps;else j.g._episodes=eps;
-      }));
-      if(pending.length>=8){await Promise.all(pending.splice(0));}
-    }
-    if(pending.length)await Promise.all(pending);
     ALL_LOADED=true;
   })();
   try{await ALL_LOADING;reload();}
