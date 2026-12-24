@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#faf7ef" />
+<meta name="description" content="魔法使的约定相关页面合集 · Sunday的小屋" />
+<title>魔法使的约定 · Sunday的小屋</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<style>
+:root{
+  --bg:#faf7ef;--surface:#fffdf8;--surface-2:#f7f0df;
+  --border:#e8d9b0;--border-soft:#f1e9dd;
+  --ink:#3a3226;--ink-2:#7a705d;--ink-3:#b0a48d;
+  --accent:#a8802c;--accent-deep:#82621d;--accent-soft:#f5ecd6;
+  --shadow:0 2px 14px rgba(120,95,40,.06);
+  --shadow-hover:0 10px 30px rgba(120,95,40,.13);
+  --font-title:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--font-body);color:var(--ink);min-height:100vh;
+  padding:48px 20px 70px;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 6%,rgba(255,249,233,.95) 0,rgba(255,255,255,0) 46%),
+    radial-gradient(circle at 88% 88%,rgba(232,217,176,.38) 0,rgba(255,255,255,0) 50%),
+    repeating-linear-gradient(0deg,rgba(168,128,44,.014) 0 1px,transparent 1px 4px);
+  background-attachment:fixed;
+}
+.wrap{max-width:920px;margin:0 auto}
+.back{display:inline-block;margin-bottom:14px;font-size:11.5px;color:var(--ink-3);text-decoration:none;letter-spacing:.04em}
+.back:hover{color:var(--accent)}
+header{text-align:center;margin-bottom:38px}
+h1{font-family:var(--font-title);font-size:29px;font-weight:700;letter-spacing:.16em}
+h1::after{content:"";display:block;width:46px;height:2px;margin:11px auto 0;background:var(--accent);border-radius:2px}
+.sub{margin-top:14px;font-size:12.5px;color:var(--ink-3);letter-spacing:.05em;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{
+  position:relative;display:block;text-decoration:none;color:inherit;
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:18px;padding:22px 20px 20px;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  animation:pop .3s ease both;overflow:hidden;
+}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--tone,#c9a24a);opacity:.75}
+.card.live:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
+.card-top{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+.card-mark{
+  width:38px;height:38px;border-radius:11px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-title);font-size:15px;font-weight:700;
+  color:var(--tone-deep,#82621d);background:var(--tone-bg,#f5ecd6);
+}
+.card h2{font-family:var(--font-title);font-size:17px;letter-spacing:.06em;font-weight:700;line-height:1.5}
+.card p{font-size:12.5px;line-height:1.85;color:var(--ink-2);min-height:46px}
+.card-foot{
+  margin-top:16px;padding-top:12px;border-top:1px dashed var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11.5px;color:var(--ink-3);letter-spacing:.03em;
+}
+.card-foot .arrow{color:var(--accent);font-size:14px;transition:transform .2s}
+.card.live:hover .arrow{transform:translateX(4px)}
+.notice{
+  margin-top:30px;padding:14px 18px;border-radius:14px;
+  background:var(--surface);border:1.5px solid var(--border);
+  font-size:12px;line-height:1.9;color:var(--ink-2);box-shadow:var(--shadow);
+}
+.notice b{color:var(--accent-deep)}
+footer{margin-top:30px;text-align:center;font-size:11px;color:var(--ink-3);line-height:2}
+@media(max-width:640px){body{padding:34px 14px 50px}h1{font-size:24px}.grid{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 返回 Sunday的小屋</a>
+  <header>
+    <h1>魔法使的约定</h1>
+    <p class="sub">主线与周年剧情文字收藏</p>
+  </header>
+
+  <main class="grid">
+    <a class="card live" href="story/" style="--tone:#a8802c;--tone-bg:#f5ecd6;--tone-deep:#82621d">
+      <div class="card-top">
+        <div class="card-mark">剧情</div>
+        <h2>魔法使的约定剧情文字</h2>
+      </div>
+      <p>主线与周年剧情的文字典藏，支持章节浏览、角色筛选、关键词搜索与原文显示切换。</p>
+      <div class="card-foot"><span>点击进入</span><span class="arrow">→</span></div>
+    </a>
+  </main>
+
+  <div class="notice">
+    <b>关于这里</b><br />
+    魔法使的约定相关剧情文字为个人收集整理，仅供学习参考。
+  </div>
+  <footer>Sunday的小屋 · 魔法使的约定</footer>
+</div>
+</body>
+</html>
