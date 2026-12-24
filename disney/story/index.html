@@ -3,69 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>迪士尼扭曲仙境剧情</title>
+<title>迪士尼扭曲仙境 · 剧情典藏</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
 <style>
-:root{--bg:#f7f7f8;--card:#fff;--fg:#1f2328;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--accent2:#0f766e;--mark:#fff2a8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.75}
-header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
-.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 20px 8px}
-h1{font-size:17px;margin:0 8px 0 0;font-weight:600;white-space:nowrap}
-input,select,button{font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
-input{flex:1;min-width:200px}
-button{cursor:pointer}
-button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.toptabs{display:flex;gap:8px;padding:0 20px 10px;border-bottom:1px solid var(--line)}
-.toptabs button{border-radius:8px;padding:7px 20px;font-weight:700}
-.tabs{display:flex;gap:8px;padding:10px 20px 12px;flex-wrap:wrap}
-.tabs button{border-radius:999px;padding:7px 18px;font-weight:600}
-.subtabs{display:flex;gap:8px;padding:0 20px 12px;flex-wrap:wrap}
-.subtabs button{border-radius:999px;padding:6px 16px;font-weight:600;font-size:14px;background:var(--bg);border-color:var(--line)}
-/* 选中态必须放在 .tabs/.subtabs 之后并提高特异性：
-   否则 .subtabs button 的浅灰底会盖掉蓝色，白字落在浅底上几乎看不见 */
-.toptabs button.on,.tabs button.on,.subtabs button.on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 1px 3px rgba(37,99,235,.35)}
-.loading{padding:40px 10px;text-align:center;color:var(--muted)}
-main{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:20px;max-width:1200px;margin:0 auto}
-nav{position:sticky;top:172px;align-self:start;max-height:calc(100vh - 196px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.navtitle{font-weight:700;font-size:15px;margin-bottom:2px}
-.navnote{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-nav a{display:block;padding:6px 9px;color:var(--fg);text-decoration:none;border-radius:6px;font-size:13px}
-nav a:hover{background:var(--bg)}
-.episode{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:18px;scroll-margin-top:176px}
-.episode h2{font-size:17px;margin:0 0 12px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:10px}
-.line{padding:7px 10px;border-radius:8px;margin:2px 0}
-.line:nth-child(even){background:#fafafa}
-.name{font-weight:600;color:var(--accent2);margin-right:8px;white-space:nowrap}
-.ja{color:var(--muted);font-size:13px;margin-left:8px}
+:root{
+  --bg:#f3f7ff; --bg2:#e6eefc; --card:#ffffff;
+  --blue:#1e4fa3; --blue2:#3a7bd5; --blue-soft:#d6e6ff;
+  --ink:#1c2a44; --ink2:#62728f; --line:rgba(30,79,163,.22);
+  --shadow:0 6px 24px rgba(30,79,163,.12);
+  --mark:#cfe3ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  background:radial-gradient(1000px 500px at 12% -8%,#ffffff 0%,transparent 60%),
+             radial-gradient(900px 500px at 100% 0%,#dceaff 0%,transparent 55%),
+             linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  background-attachment:fixed; color:var(--ink); min-height:100vh; line-height:1.7;
+  font-size:15px;
+}
+button,input,select{font-family:inherit}
+.wrap{position:relative;max-width:1400px;margin:0 auto;padding:0 24px 80px}
+
+header{padding:34px 0 20px;text-align:center;position:relative}
+header .crest{font-size:28px;color:var(--blue);letter-spacing:8px}
+h1{font-size:clamp(26px,4vw,42px);font-weight:700;letter-spacing:5px;margin:6px 0 4px;color:var(--blue)}
+header .sub{color:var(--ink2);font-size:14px;letter-spacing:2px}
+header .stats{margin-top:12px;color:var(--blue);font-size:13px;letter-spacing:1px}
+header .stats span{display:inline-block;margin:0 6px;padding:3px 14px;border:1px solid var(--line);
+  border-radius:20px;background:rgba(30,79,163,.05)}
+header .stats span:empty{display:none}
+
+.top-tabs{display:flex;justify-content:center;gap:6px;margin:6px 0 0;flex-wrap:wrap}
+.top-tabs button{padding:11px 42px;border:1px solid var(--blue);border-bottom:none;border-radius:12px 12px 0 0;
+  color:#2c4e86;font-weight:700;font-size:17px;letter-spacing:3px;cursor:pointer;user-select:none;
+  background:linear-gradient(135deg,#dceafa,#c3d9f7);
+  transition:transform .1s ease,filter .1s ease,box-shadow .1s ease,background .2s,color .2s}
+.top-tabs button:hover{filter:brightness(1.04)}
+.top-tabs button:active{transform:scale(.96) translateY(1px);filter:brightness(.92);
+  box-shadow:inset 0 3px 10px rgba(0,0,0,.22)}
+.top-tabs button.on{color:#fff;background:linear-gradient(135deg,var(--blue2),var(--blue))}
+
+.tabs-row{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px;flex-wrap:wrap;
+  padding:12px 16px;border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;
+  background:#fbfdff}
+.tabs{display:flex;justify-content:flex-start;align-items:center;gap:8px 10px;flex-wrap:wrap;flex:1;min-width:0}
+.tabs button{padding:7px 18px;border:1px solid var(--line);border-radius:22px;cursor:pointer;user-select:none;
+  color:var(--ink2);font-size:14px;letter-spacing:1px;background:#fff;
+  transition:transform .1s ease,box-shadow .1s ease,filter .1s ease,color .2s,border-color .2s}
+.tabs button:hover{color:var(--blue);border-color:var(--blue)}
+.tabs button:active{transform:scale(.93);box-shadow:inset 0 3px 9px rgba(30,79,163,.28);filter:brightness(.96)}
+.tabs button.on{color:#fff;font-weight:700;border-color:var(--blue);
+  background:linear-gradient(135deg,var(--blue2),var(--blue))}
+.tabs button.on:active{filter:brightness(.88)}
+
+.ja-toggle{margin-left:auto;margin-top:7px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);cursor:pointer;user-select:none;white-space:nowrap}
+.ja-toggle input{display:none}
+.ja-toggle .sw{width:38px;height:20px;border-radius:20px;background:#cbd5e5;position:relative;transition:.2s;flex:none}
+.ja-toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.ja-toggle input:checked + .sw{background:var(--blue)}
+.ja-toggle input:checked + .sw::after{transform:translateX(18px)}
+
+.subtabs{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.subtabs button{padding:6px 20px;border:1px solid var(--line);border-radius:999px;cursor:pointer;user-select:none;
+  color:var(--ink2);font-size:13px;letter-spacing:1px;background:#fbfdff;
+  transition:color .2s,border-color .2s,background .2s}
+.subtabs button:hover{color:var(--blue);border-color:var(--blue)}
+.subtabs button.on{color:#fff;font-weight:700;border-color:var(--blue);
+  background:linear-gradient(135deg,var(--blue2),var(--blue))}
+
+.layout{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.side{position:sticky;top:20px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;overflow:hidden}
+.side .search{padding:16px;border-bottom:1px solid var(--line)}
+.search input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-size:14px;outline:none}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,163,.12)}
+.search select{margin-top:8px;width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--blue);font-size:14px;outline:none;cursor:pointer}
+.search select:focus{border-color:var(--blue)}
+
+.nav{overflow-y:auto;padding:8px}
+.navtitle{font-size:14px;color:var(--blue);font-weight:700;padding:8px 10px;letter-spacing:1px}
+.navnote{color:var(--ink2);font-size:12px;line-height:1.5;padding:0 10px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.nav a{display:block;padding:6px 12px 6px 20px;color:var(--ink2);text-decoration:none;
+  font-size:13px;border-left:2px solid transparent;transition:.18s;border-radius:0 6px 6px 0}
+.nav a:hover{color:var(--ink);background:rgba(30,79,163,.08)}
+.nav a.on{color:var(--blue);border-left-color:var(--blue);background:rgba(30,79,163,.1);font-weight:700}
+
+.content{padding:26px 30px;min-height:600px}
+.episode{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.episode:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.crumb{display:inline-block;color:var(--blue);font-size:12px;letter-spacing:1px;margin-bottom:8px;
+  padding:2px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(30,79,163,.05)}
+.episode h2{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:1px;color:var(--ink)}
+.meta{color:var(--ink2);font-size:12px;margin-bottom:14px}
+
+.line{display:block;margin:0 0 14px;animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.name{display:block;font-size:13px;font-weight:700;color:var(--blue);margin:0 0 5px;padding:0;white-space:normal}
+.line.narration .name{display:none}
+.bubble{display:block;background:linear-gradient(135deg,#eef5ff,#fbfdff);
+  border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.line.narration .bubble{background:#f6f9ff;border-color:rgba(0,0,0,.06)}
+.zh{font-size:16px;color:var(--ink);white-space:pre-wrap}
+.line.narration .zh{color:var(--ink2)}
+.ja{font-size:13px;color:var(--ink2);margin-top:5px;white-space:pre-wrap;opacity:.9;
+  border-top:1px dashed var(--line);padding-top:5px}
 .hidden-ja .ja{display:none}
-mark{background:var(--mark);padding:0 2px;border-radius:2px}
-.meta{color:var(--muted);font-size:13px;margin-bottom:12px}
-.count{color:var(--muted);font-size:13px;margin-left:4px;white-space:nowrap}
-@media(max-width:760px){main{grid-template-columns:1fr}nav{position:static;max-height:180px}}
+mark{background:var(--mark);padding:0 2px;border-radius:2px;color:inherit}
+
+.more-wrap{text-align:center;padding:18px 0 10px}
+.more-btn{padding:10px 34px;border:1px solid var(--blue);border-radius:24px;
+  background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;
+  font-size:14px;letter-spacing:2px;cursor:pointer;font-weight:700;
+  box-shadow:0 4px 14px rgba(30,79,163,.25)}
+.more-btn:hover{filter:brightness(1.06)}
+.more-btn:active{transform:scale(.97)}
+
+.backtop{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;border:none;
+  font-size:20px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:9}
+.backtop.show{opacity:1;pointer-events:auto}
+.side-toggle{display:none}
+.foot{text-align:center;color:var(--ink2);font-size:12px;margin-top:36px}
+
+@media(max-width:860px){
+  .wrap{padding:0 12px 60px}
+  header{padding:18px 0 12px}
+  header .crest{font-size:20px;letter-spacing:6px}
+  h1{font-size:24px;letter-spacing:3px}
+  header .sub{font-size:12px;letter-spacing:1px}
+  .top-tabs{flex-wrap:nowrap;gap:4px;margin-top:4px}
+  .top-tabs button{flex:1;padding:9px 4px;font-size:14px;letter-spacing:1px;white-space:nowrap}
+  .tabs-row{flex-wrap:nowrap;gap:8px;padding:8px 10px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;flex:1;min-width:0;
+    gap:8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;white-space:nowrap;padding:7px 14px;font-size:13px;letter-spacing:1px}
+  .ja-toggle{margin-left:0;margin-top:0;flex:none}
+  .subtabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 0 14px;
+    padding:0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .subtabs::-webkit-scrollbar{display:none}
+  .subtabs button{flex:none;white-space:nowrap;padding:6px 14px}
+  .layout{display:block}
+  .side{position:relative;top:0;max-height:none;margin-bottom:14px}
+  .side .search{padding:12px}
+  .side-toggle{display:block;width:100%;padding:9px 12px;border:none;border-top:1px solid var(--line);
+    background:#fbfdff;color:var(--blue);font-size:13px;font-weight:700;cursor:pointer;text-align:center}
+  .side.mobile-collapsed .nav{display:none}
+  .nav{max-height:240px}
+  .content{padding:16px 14px;min-height:0}
+  .episode h2{font-size:19px}
+  .line{margin-bottom:12px}
+  .bubble{padding:9px 12px}
+  .name{font-size:12px}
+  .zh{font-size:15px}
+}
+
+.loading{padding:40px 20px;text-align:center;color:var(--ink2)}
+.loading a{color:var(--blue);font-weight:700}
+.site-back{position:fixed;left:16px;top:14px;z-index:99;display:inline-flex;align-items:center;gap:5px;
+  padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.94);
+  color:var(--blue);font-size:12px;text-decoration:none;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+.site-back:hover{background:#fff;border-color:var(--blue)}
+@media(max-width:860px){.site-back{left:10px;top:10px;padding:6px 9px;font-size:11px}}
 </style>
 </head>
 <body>
-<div style="max-width:1200px;margin:12px auto 0;padding:0 20px"><a href="../" style="font-size:13px;color:#6b7280;text-decoration:none">← 返回 迪士尼扭曲仙境</a></div>
-<header>
-  <div class="bar">
-    <h1>迪士尼扭曲仙境剧情</h1>
-    <input id="q" type="search" placeholder="搜索当前分类的台词或角色…">
-    <select id="who"><option value="">全部角色</option></select>
-    <button id="toggleJa">显示日文原文</button>
-    <span class="count" id="count"></span>
+<a class="site-back" href="../">← 返回 迪士尼扭曲仙境</a>
+<div class="wrap">
+  <header>
+    <div class="crest">✦ ❈ ✦</div>
+    <h1>迪士尼扭曲仙境</h1>
+    <div class="sub">该网页仅供个人参考使用，不做任何其他用途。</div>
+    <div class="stats"><span id="count"></span></div>
+  </header>
+
+  <div class="top-tabs" id="toptabs"></div>
+  <div class="tabs-row">
+    <div class="tabs" id="tabs"></div>
+    <label class="ja-toggle"><input type="checkbox" id="jaChk"><span class="sw"></span>显示日语</label>
   </div>
-  <div class="toptabs" id="toptabs"></div>
-  <div class="tabs" id="tabs"></div>
   <div class="subtabs" id="subtabs"></div>
-</header>
-<main>
-<nav id="nav"></nav>
-<div>
-<div id="content"></div>
-<div id="moreWrap" style="display:none;text-align:center;padding:18px 0 40px"><button id="moreBtn">加载更多集数 ▼</button></div>
+
+  <div class="layout">
+    <aside class="panel side">
+      <div class="search">
+        <input id="q" type="search" placeholder="🔍 全站搜索台词或角色…" autocomplete="off">
+        <select id="who"><option value="">🎭 全部角色</option></select>
+      </div>
+      <button type="button" class="side-toggle" id="sideToggle">☰ 展开剧集目录</button>
+      <div class="nav" id="nav"></div>
+    </aside>
+    <main class="panel content" id="content"></main>
+  </div>
+  <div id="moreWrap" class="more-wrap" style="display:none"><button id="moreBtn" class="more-btn">加载更多集数 ▼</button></div>
+  <div class="foot">迪士尼扭曲仙境 · 剧情典藏</div>
 </div>
-</main>
-<script type="application/json" id="datablock">{"sections":{"activity":[{"key":"万圣节系列","label":"万圣节系列","note":"6 届万圣活动 · 2020 / 2022 / 2023 / 2024 / 2025 / 2026","rounds":[{"key":"2020年恐怖的怪物~惊魂尖叫万圣秀","label":"2020年恐怖的怪物~惊魂尖叫万圣秀","src":"data/a0r0.json","note":"万圣活动 · 76 集"},{"key":"2022年壮丽的假面舞会~红莲与救赎之钟","label":"2022年壮丽的假面舞会~红莲与救赎之钟","src":"data/a0r1.json","note":"万圣活动 · 89 集"},{"key":"2023年舞步人偶与梦幻乐园","label":"2023年舞步人偶与梦幻乐园","src":"data/a0r2.json","note":"万圣活动 · 82 集"},{"key":"2024年圣诞夜惊魂~初次万圣节","label":"2024年圣诞夜惊魂~初次万圣节","src":"data/a0r3.json","note":"活动 EP1–EP5"},{"key":"2025年圣诞夜惊魂~初次圣诞节","label":"2025年圣诞夜惊魂~初次圣诞节","src":"data/a0r4.json","note":"活动 EP1–EP5 · 监督生选项差分合集"},{"key":"2026年万圣节","label":"2026年万圣节","src":"data/a0r5.json","note":"万圣活动 EP1–EP5"}],"names":["%ヌNouがgat一","1+=;ou[gat-","???","???／???","Ace／エース","Ae","Azul／アズール","Barrel／バレル","Cater／ケイト","Chenya／チェーニャ","Cotton／コットシ","Crewel／クルーウェル","Crowley／クロウリィ","Crowley／クロウリー","Deuce／デュース","Diasomnia寮学生们","Epel／エペル","Fellow／フェロー","Finkelstein／ィンケルスタイン","Floyd／フロイド","Game Announcement／ームアナウンス","Gidel／ギデル","Grim／グリム","Halloween Town","Idia／イデア","Jack Skellington","Jack／ジャック","Jade／ジェイド","Jade／ジェイド&Azul／アズール","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Lock／ロック","Malleus／マレウス","Mayor／町長","Musician A／音楽家A","Musician B／音楽家B","Musician C／音楽家C","NPCの客A","NPCの客B","NPCの客C","NPCの客D","NPCの客E","NPCの客F","Neige／ネージュ","Nougat／又ガー","Oogie Boogie","Ortho／オルト","Passerby A／一般人A","Passerby B／一般人B","Riddle／リドル","Rollo／ロロ","Rook／ルーク","Ruggie／ラギー","Sally／サリー","Sam／サム","Santa Claus／ンタクロース","Sebek／セベク","Shock／ショック","Silver／シルバー","Skully／スカリー","Sweets／お菓子たち","Swing／スウィング","Trein／トレイン","Trey／トレイ","Vargas／バルガス","Vil／ヴィル","Witch A／魔女A","Witch B／魔女B","Wormlガー","Wガ-0&^rm","Zero／ゼロ","dガr-0p","n+=;ou[gat-","null$ガー","n□;ガー","sイガ001ー","□□","ぜロ","つる草","を持ったサンドク","アズール・マレウス","アナウンス","ィル・アズール","イグニハイド寮生A","イグニハイド寮生A・B","イグニハイド寮生B","イグニハイド寮生C","イト・リリア","ウサギ","エイリアン","エハースたち","エペル・デュース","エース・オルト","エース・カリム","オル卜","カラビア寮生","カリム・アズール","カリム・グリム","ガーゴイル","ガーゴイルB","ガーゴイルC","ガー・リリア","ガ鏈↓一","ギー・ジャック","ギー・リリア","クッキー","グyム","グミ","グミたち","ケイトA","ケイトB","ケイトC","ケイトたち","ケイト・ヴィル","コナッッサブレ","コープスババ","ゴースト","サイクロブス","サバナクロー寮生A","サバナクロー寮生A・B","サバナクロー寮生B","サバナクロー寮生C","シュマロたち","シルバー・セベク","ジェイド・アズール","ジャック」r.?","ジャック・レオナ","ジャブ?","ジュイド","ジロウリー","スウィングー","スケットたち","スターハイド","セベク・グリム","ディアソムニア寮生A","ディアソムニア寮生B","ディアソムニア寮生C","デジバグ","デュース・グリム","デューニャ","トレイン・サム","トレイン・ロロ","ドラゴン","ドル・ジャミル","ニキャラメル","ヌpがー","ヌz!ガー","ノーブルベルカレッジの生徒","ハウスメイドA","ハウスメイドB","ハーツラビュル寮生A・B","ハーツラビュル寮生たち","バベット","ビエロ","フェリ-NPC","フェリーNPC","フェーニャ","フォロー・エース","フトクッキー","ヘルラビア寮生A","ヘルラビア寮生B","ヘルラビア寮生C","ベク・ジャミル","ベル・セベク","ポムフィオーレ寮生A","ポムフィオーレ寮生A・B","ポムフィオーレ寮生B","ポムフィオーレ寮生C","ポンタヴィネル寮生A","ポンタヴィネル寮生A・B","ポンタヴィネル寮生B","マシュマロ","マ型クッキーたち","ムネ・チョコクッ","メガー","ャミル・セベク","ャミル・リリア・","ャンディたち","ャンディケーン","ュガー・レース運","ュース・ジャック","ョコクッキー","ョコクッキーたち","ョコケーキ犬","ョコサンド・マフ","ラムネ","ラムネたち","リア・トレイ","リム・エベル","リリア・イデア","リービーンズ","リー・サンタクロ","ルチウス","ルト・リリア","ルバー・デュース","ルーク・エペル","ルーム","レイ・リドル","レウス・レオナ","レオォナ","ロイヤルカードアカデミーの生徒A","ロイヤルカードアカデミーの生徒B","ロイヤルソードアカデミーの生徒","ロロ・マレウス","ントキャンディた","ンドクッキー","ーナッの警官A","ーナッの警官B","ーナッの警官たち","ーナッの警官Ｂ","ーナッ警官たち","ーナツの警官B","ーナツの警官Ｂ","ールケーキたち","ーンスナック","一一","万圣节运营委员","人偶","人形","人形たち","副会長","又$力””-","又=#ガー","又=#ガ一","又drガーp(","又dガr-0p","受付","同级生NPC","吸血鬼","園内アナウンス（フェロー）","圣钟学院学生","大ジャック？","女のゴースト","女性","女性A","女性A·B","女性A・B","女性A・男性B","女性B","女性C","娘","子どもA","子どもたち","子供","実況","審查員NPC","少ィル","幽灵A","幽灵B","幽灵C","店長","張りのシュークリ","性モデルNPC","性モデルNPCた","日コケーキ犬","村人","汉ガー","汉ガ一","父","狼男","男孩子","男性","男性A","男性A・B","男性A・女性B","男性B","男性B・C","男性C","男性たち","男性和女性","画アナゥンス","織越","般ブレイャーA","般ブレイャーC","般ブレイヤーA","般ブレイヤーB","般ブレイヤーたち","般ブレイヤーＢ","般プレイヤーA","街の人","補佐","踊り子","遊園地の客","遊園地の客A","遊園地の客B","遊園地の客たち","運化師","音楽家たち","魔女","魔法士養成学校の生徒A","魔法士養成学校の生徒B","魔術士養成学校の生徒","魔術士養成学校の生徒A","魔術士養成学校の生徒B","魔術士養成学校の生徒C","？??"]},{"key":"2024年辉石之国的红毯","label":"2024年辉石之国的红毯","note":"活动 EP1~2 / EP3 / EP4~5（完结）","src":"data/a1.json","names":["???／???","Ace／エース","Azul／アズール","Cater／ケイト","Designer A／デザイナーA","Designer B／デザイナーB","Designer C／デザイナーC","Designer D／デザイナーD","Designer／デザイナー","Deuce／デュース","Epel／エペル","Eric／エリック","Floyd／フロイド","Grim／グリム","Hair & Makeup／ヘアメイク","Hair Designer／ーフデザイナー","Jade／ジェイド","Jamil／ジャミル","Lilia／リリア","Rook／ルーク","Ruggie／ラギー","Shop Clerk／店员","Shop Manager／ョップマネージャ","Shop Staff A／ョップスタッフA","Shop Staff B／ョップスタッフB","Shop Staff C／ョップスタッフC","Shop Staff／ョップスタッフ","Student D／生徒D","Student E／生徒E","Tazio Staff／タジオスタッフ","Vil／ヴィル","Waiter／ウェイター"]},{"key":"2025年祈愿的天灯","label":"2025年祈愿的天灯","note":"活动 EP1 / EP2（完结）","src":"data/a2.json","names":["???／???","Ace／エース","Azul／アズール","Cater／ケイト","Crewel／クルーエル","Crowley／クロウリィ","Deuce／デュース","Diasomnia Student／ィアソムニア寮生","Epel／エペル","Floyd／フロイド","Grim／グリム","Idia／イデア","Ignihyde Student／グニハイド寮生","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Malleus／マレウス","Octavinelle Student／クタヴィネル寮生","Ortho／オルト","Pomefiore Student／ムフィオーレ寮生","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Sam／サム","Savanaclaw Student／バナクロー寮生","Scarabia Students／カラビア寮生たち","Scarabia Student／カラビア寮生","Sebek／セベク","Silver／シルバー","Train／トレイン","Trey／トレイ","Vargas／バルガス","Vil／ヴィル","Vorbal／ヴォーバル号"]},{"key":"2025年珊瑚之海的永恒泛舟","label":"2025年珊瑚之海的永恒泛舟","note":"活动 EP1&2 / EP3 / EP4&5","src":"data/a3.json","names":["???／???","Azul／アズール","Bride／新婦","Coachman／御者","Floyd／フロイド","Giorgina／ジョルジーナ","Grim／グリム","Groom & Bride／新郎·新婦","Groom／新郎","Jade／ジェイド","Malleus／マレウス","Riddle／リドル","Rook／ルーク","Shop Clerk／店员","Shopkeeper／店主","Tourist A／観光客A","Tourist B／観光客B","Townsfolk／街の人","Visitors／見学者たち","Waitress／ウェイトレス","Wedding Venue Staff／婚式場のスタッフ"]},{"key":"2025年活力迸发！快乐爆米花","label":"2025年活力迸发！快乐爆米花","note":"活动 EP1 / EP2","src":"data/a4.json","names":["???／???","Ace／エース","Azul／アズール","Cater／ケイト","Crowley／クロウリィ","Customer A／客A","Customer B／客B","Customer C／客C","Customer D／客D","Customer E／客E","Customer F／客F","Customer G／客G","Customer H／客H","Customers／客A·B","Customer／客1","Deuce／デュース","Grim／グリム","Idia／イデア","Lilia／リリア","Local Resident A／地域住民A","Local Resident B／地域住民B","Riddle／リドル","Squirrel A／リスA","Squirrel B／リスB","Squirrels／リスたち","Student A／生徒A","Student B／生徒B","Student C／学生C","Trey／トレイ"]},{"key":"2026年鼠鼠大冒险","label":"2026年鼠鼠大冒险","note":"活动 EP1 / EP2","src":"data/a5.json","names":["???／???","Bat／コウモリ","Chef／料理長","Epel／エペル","Ghost A／ェフゴーストA","Ghost B／ェフゴーストB","Grim／グリム","Jamil／ジャミル","Rook／ルーク","Scarabia Student／カラビア寮生","Silver／シルバー","Trey／トレイ","Vil／ヴィル"]},{"key":"2026年大白联动","label":"2026年大白联动","note":"大都市机器人乱斗！ EP1&2 / EP3 / EP4","src":"data/a6.json","names":["???／???","Audience A／観客A","Audience B／観客B","Audience C／観客C","Audience／観客たち","Baymax／ベイマックス","Bot Fighter","Cat／ネコ","Champion／チャンピオン","Driver／運転手","Grim／グリム","Host／司会","Jade／ジェイド","Judge／裁判","Kalim／カリム","Passerby A／一般人A","Passerby B／一般人B","Passerby C／通行人C","Passerby D／通行人D","Rook／ルーク","Ruggie／ラギー","Sebek／セベク","Shopkeeper／店主","Silver／シルバー","Three People／三人"]},{"key":"Happy Beans Day·夺回黄金竖琴吧","label":"Happy Beans Day·夺回黄金竖琴吧","note":"活动剧情 · 全 14 节","src":"data/a7.json","names":["???／???","Ace／エース","Azul／アズール","Cater／ケイト","Commoner Team Student","Crewel／クルーエル","Deuce／デュース","Grim／グリム","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Relic Team Student","Rook／ルーク","Ruggie／ラギー","Sebek／セベク","Trey／トレイ","Vargas／バルガス","Vil／ヴィル"]},{"key":"Fairy Gala·呼唤春天的妖精祝祭","label":"Fairy Gala·呼唤春天的妖精祝祭","note":"活动剧情 · 全 17 节","src":"data/a8.json","names":["???／???","Azul／アズール","Crewel／クルーエル","Crowley／クロウリィ","Fairy","Fairy C","Grim／グリム","Idia／イデア","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Malleus／マレウス","Riddle／リドル","Ruggie／ラギー","Sam／サム","Vil／ヴィル"]},{"key":"Ghost Marriage·命运的求婚","label":"Ghost Marriage·命运的求婚","note":"活动剧情 · 全 24 节","src":"data/a9.json","names":["???／???","Ace／エース","Azul／アズール","Butler","Cater／ケイト","Che'nya／チェーニャ","Crowley／クロウリィ","Deuce／デュース","Eliza","Epel／エペル","Ghost A／ェフゴーストA","Ghost B／ェフゴーストB","Ghost C","Grim／グリム","Idia／イデア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Lloyd","Maid","Malleus／マレウス","Ortho／オルト","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Sam／サム","Sebek／セベク","Silver／シルバー","Trey／トレイ","Vil／ヴィル"]}],"main":[{"key":"序章","label":"序章·欢迎来到反派们的世界","note":"欢迎来到反派们的世界 · 第一话～第二十话（全 21 集）","src":"data/m0.json","names":["???／???","Ace · Deuce","Ace／エース","Azul／アズール","Crowley／クロウリィ","Deuce · Ace","Deuce／デュース","Diasomnia寮／ディアソムニア寮","Grim／グリム","Riddle／リドル"]},{"key":"第一章·深红的暴君","label":"第一章·深红的暴君","note":"主线 · 全 28 节","src":"data/m1.json","names":["???／???","Ace／エース","Alice","Cater／ケイト","Che'nya／チェーニャ","Cheshire Cat","Club 3 Card","Crewel／クルーエル","Crowley／クロウリィ","Delinquent A","Delinquent B","Deuce／デュース","Diamond 2 Card","Epel／エペル","Grim／グリム","Heartslabyul寮／ッラビュル","King of Hearts","Leona／レオナ","Lilia／リリア","Playing Cards","Queen of Hearts","Riddle／リドル","Ruggie／ラギー","Sam／サム","Sebek／セベク","Shopkeeper／店主","Spade 2 Card","Spade 3 Card","Spade A Card","Train／トレイン","Trey／トレイ","Vargas／バルガス"]},{"key":"第二章·荒野的反叛者","label":"第二章·荒野的反叛者","note":"主线 · 全 31 节","src":"data/m2.json","names":["???／???","Ace／エース","Audience／観客たち","Azul／アズール","Cater／ケイト","Crowley／クロウリィ","Deuce／デュース","Epel／エペル","Floyd／フロイド","Game Announcement／ームアナウンス","Ghost A／ェフゴーストA","Ghost B／ェフゴーストB","Ghost C","Grim／グリム","Heartslabyul寮／ッラビュル","Horned Man","Idia／イデア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Pomefiore寮／フィオーレ","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Savanaclaw寮生／《ナクロー寮生","Sebek／セベク","Silver／シルバー","Trey／トレイ","Vil／ヴィル"]},{"key":"第三章","label":"第三章·深海的商人","note":"主线 · 全 39 集 / 1800 句","src":"data/m3.json","names":["Ace／エース","Ariel／アリエル","Azul／アズール","Crewel／クルーエル","Deuce／デュース","Eric／エリック","Floyd／フロイド","Grimsby／グリムズビー","Grim／グリム","Jack／ジャック","Jade／ジェイド","Jetsam & Flotsam／ジェッツム＆フロットサム","Leona／レオナ","Malleus／マレウス","Octavinelle Student／クタヴィネル寮生","Pomefiore Student／ムフィオーレ寮生","Ruggie／ラギー","Savanaclaw Student／バナクロー寮生","Scarabia Student／カラビア寮生","Sebastian／セバスチャン","Sebek／セベク","Silver／シルバー","Triton／トリトン","Ursula／ウルスラ","Yuu／ユウ"]},{"key":"第四章","label":"第四章·热砂的谋士","note":"主线 · 全 41 集 / 1885 句","src":"data/m4.json","names":["Ace／エース","Azul／アズール","Cater／ケイト","Crowley／クロウリィ","Crowley／クロウリー","Deuce／デュース","Epel／エペル","Floyd／フロイド","Grim／グリム","Iago／イアーグ","Jack／ジャック","Jade／ジェイド","Jade／ジェイド & Floyd／フロイド","Jafar／ジャファー","Jamil的母亲","Jamil的父亲","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Scarabia寮生","Scarabia寮生A","Scarabia寮生B","Scarabia寮生C","Scarabia寮生D","Scarabia寮生たち","Scarabia寮生们","Trey／トレイ","Vil／ヴィル","Yuu／ユウ","小Jamil","幽灵A","幽灵B","幽灵C","旁白","沙漠寮学生们","火の妖精","苏丹王","贾方","魔法洞窟"]},{"key":"第五章","label":"第五章·美貌的压迫者","note":"主线 · 全 77 集 / 3722 句","src":"data/m5.json","names":["1校内广播","???／???","Ace／エース","Ambrose／アンブローズ63世","Azul／アスール","Azul／アズール","Cater／ケイト","Che'nyanya／チェーニャ","Crowley／クロウリー","DeliveryGhost／宅配ゴースト","Deuce&Epel","Deuce／デュース","Dominic／ドミニク","Epelの母／エペルの母","Epel／エペル","Floyd／フロイド","Gran／グラン","Grim／グリム","Hop／ホップ","Idia／イデア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Malleus／マレウス","Mickey／ミッキー","Mira／ミラ","Mira／ミーラ","Mirror Man／鏡の男","Neige／ネージュ","Ortho／オルト","Pomefiore寮生A","Pomefiore寮生B","Pomefiore寮生C","Pomefiore寮生D","Pomefiore寮生E","Pomefiore寮生F","Pomefiore科学部員A","Pomefiore科学部員A・B","Pomefiore科学部員B","Prince／王子","Queen／女王","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Scarabia寮生A","Scarabia寮生B","Scarabia寮生C","Sebek／セベク","Shelpy／シェルピィ","Silver・Sebek／シルバー・セベク","Silver／シルバー","Snick／スニック","Snow White／白雪姫","TV局スタッフA","TV局スタッフB","Timmy／ティミー","Tobby／トービー","Trey・Riddle／トレイ・リドル","Trey／トレイ","Vil的父亲／ヴィルの父","Vil／ヴィル","Yuu／ユウ","主持人／司会","全員","女性A","女性C","女性D","学生A","学生B","学生C","小孩子A／子どもA","小孩子B／子どもB","小孩子C／子どもC","小柄な男子A","小柄な男子B","小柄な男子C","工作人员／スタッフ","拍摄工作人员A／撮影スタッフA","拍摄工作人员B／撮影スタッフB","摄影工作人员A／撮影スタッフA","撮影スタッフA","撮影スタッフB","撮影スタッフC","撮影スタッフD","旁白／ナレーション","校内放送","电视台工作人员A／TV局スタッフA","电视台工作人员B／TV局スタッフB","男性A／男性A","男性B","男性B／男性B","男性C／男性C","经纪人／マネージャー","观众A／観客A","观众B／観客B","观众C／観客C","音楽プロデューサーA","音楽プロデューサーB"]},{"key":"第六章","label":"第六章·冥府的看守","note":"主线 · 全 166 集 / 5811 句","src":"data/m6.json","names":["???／???","?？？","Ace／エース","Azul&Riddle","Azul／アズール","Cater／ケイト","Crewel／クルーウェル","Crowley／クロゥリー","Crowley／クロウリィ","Crowley／クロウリー","Deuce／デュース","Epel／エペル","Floyd／フロイド","Grim／グリム","Hades／ハーデス","Idia／イデア","Idia／イディア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Malleus／マレウス","Ortho／オルト","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","S.T.Y.X.所员A／S.T.Y.X.所員A","S.T.Y.X.所员B／S.T.Y.X.所員B","S.T.Y.X.所员C／S.T.Y.X.所員C","S.T.Y.X.所员D／S.T.Y.X.所員D","S.T.Y.X.所员操作员A／S.T.Y.X.所員オペレーターA","S.T.Y.X.所员／S.T.Y.X.所員","STYX所员／S.T.Y.X.所員","Sebek·Silver／セベク・シルバー","Sebek／セベク","Silver／シルバー","Silver／シルバー・セベク","Trein／トレイン","Trey／トレイ","Vil／ヴィル","Yuu／ユウ","Zeus／ゼウス","[叹急之岛-S.1","【3.1","ファントム","亡灵","亡灵A／ファントムA","亡灵B／ファントムB","亡灵／ファントム","卡戎班员A／カローン班員A","卡戎队员／カローン班員","卡戎队员／カローン班員A","卡戎队员／カローン班員B","卡戎／カローン","场景／場面","学园长／学園長","导航／ナビ","小时候的Idia／子どもイデア","小时候的Ortho／子どもオルト","少年Idia／少年イデア","幻声／ファントム","幻声／？？？","幽灵／ゴースト","广播／アナウンス","技开部A／技術開発部A","提坦／タイタン","播报／アナウンス","操作员A／オペレーターA","操作员B／オペレーターB","操作员C／オペレーターC","操作员D／オペレーターD","操作员E／オペレーターE","操作员双人／オペレーターB・A","操作员／オペレーター","效果音","旁白","旁白／ナレーター","研究员","研究员A／カローンA","研究员A／研究員A","研究员B／研究員B","研究员C／研究員C","研究员／研究員","米奇／ミッキー","系统播报／??? ","系统／ナビ","语音／ボイス","？？？"]},{"key":"第七章","label":"第七章·深渊的支配者","note":"主线 · 全 362 集 / 19147 句","src":["data/m7_0.json","data/m7_1.json","data/m7_2.json"],"names":["1Grim","???／???","Ace／エース","Announcer／場内アナウンザ","Assistant／アシスタント","Attendant／侍従","Audience A／観客A","Audience B／観客B","Audience C／観客C","Aurora／オーロラ","Azul／アズール","Baul","Baul-Lilia","Baul／バウル","Cater／ケイト","Charon Crew／カローン班員","Charon／カローン","Che'nya／チェーニャ","Chief／主任","Child Fan／子どものフア","Child's Mother／子どもの母親","Citizen A／国民A","Citizen B／国民B","Citizen C／国民C","Citizen D／国民D","Council Member A／議員A","Council Member B／議員B","Council Member C／議員C","Crepe Stall／クレープ屋台の","Crewel／クルーエル","Crowley／クロウリィ","Crowley／クロウリー","Deuce&Ace","Deuce／デュース","Diasomnia寮／ディアソムニア寮","Director／所長","Dominique／ドミニク","Donut Stall／ドーナツ屋台","Drink Stall／ドリンク屋台の","Epel&Rook","Epel／エペル","Fan A／ファンA","Fan B／ファンB","Fan C／ファンC","Fans／ファンたち","Fauna／フォーナ","Floyd／フロイド","Fruit Stall／フルーツ屋台の","GOA妖精的打铁人A","GOA妖精的打铁人B","Goon／グーン","Grim&Sebek","Grim·Silver","Grim／グリム","Guard A／近衛兵A","Guard B／近衛兵B","Guard C／近衛兵C","Heartslabyul寮長","Heartslabyul寮／ッラビュル","Henrick／ヘンリク","Host／司会","Idia／イデア","Ignihyde寮生","Ignihyde寮／イグニハイド寮","Ignihyde新生A","Ignihyde新生B","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Jamil？","Kalim?","Kalim／カリム","Kifaji／キファジ","Leona／レオナ","Liia","Lilia／リリア","Llilia","Maid A／侍女A","Maid B／侍女B","Maleanor（龙形)","Maleficent／マレフィセント","Mallenoa／マレノア","Malleus(幼崽)","Malleus(幼意)","Malleus／マレウス","Mermaid A／人魚A","Mermaid B／人魚B","Mermaid C／人魚C","Mermaid D／人魚D","Mermaid E／人魚E","Muscle红","Neige／ネージュ","Octavinelle Student／クタヴィネル寮生","Octavinelle寮／オクタヴィネル寮","Operator／オペレーター","Ortho／オルト","Otho","Patrol Officer／巡查","Phantom／幻獣","Presenter／プレゼンター","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","S.T.Y.X. Staff A／S.T.Y.X.所員 A","S.T.Y.X. Staff B／S.T.Y.X.所員 B","S.T.Y.X. Staff C／S.T.Y.X.所員C","S.T.Y.X.工作人员","S.T.Y.X.研究员","Sam／サム","Savanaclaw Student／バナクロー寮生","Savanaclaw寮／サバナクロー寮","Scarabia Students／カラビア寮生たち","Scarabia Student／カラビア寮生","Scarabia寮生A","Sebek&Silver","Sebek&silver","Sebek／セベク","Shop Clerk／店员","Silver&Sebek","Silver／シルバー","Student A／生徒A","Student B／生徒B","System Voice／システム音声","Team Fan／ンチームのファン","Train／トレイン","Trey／トレイ","Vargas／バルガス","Vil／ヴィル","Yuu／ユウ","alim","dia","rtho","「「货品名","『覆铁者』们","一覆铁者A","主任","他一定能打倒「暗』","侍从A","侍从A&B","全员","冥寮寮生A","冥寮寮生B","冥寮寮生C","动物们","卡戎","厨师A","厨师B","右大将","商人","夫者B","妖精少年","婴儿","婴儿／赤ん坊","孩子的声音","小个子的妖精","居民们","幼年Sebek／幼少期セベク","幼年Silver／幼少期シルバー","店主","异形战士们","异形的战士","异形的战士A","异形的战士B","当地人","戴头盔的女人","戴头盔的男人","所员们","所长","所长·主任","执铁者D","执铁者E","暗武士","水妖精们","沙寮学生","泰坦","狗","狗(Teddy)","监督生／嵐竹","神谜声音","穿长袍的男性A","穿长袍的男性B","童年时期的Silver／幼少期シルバー","米奇","系统提示音","系统音","红心寮学生","红色妖精","绿色妖精","翡翠鼠们","老人","老妇","脚凳狗","蓝色妖精","覆铁煮A","覆铁者A","覆铁者B","覆铁者C","覆铁者D","覆铁者E","覆铁者们","警卫A","警告","议员A","议员B","议员C","议员D","议员E","议员F","议员G","语音播报","请会会","谜之声","近卫兵","近卫兵A","近卫兵ABC","近卫兵B","近卫兵C","近卫兵们","进其们","通知","镇民A","镇民B","镇民C","阴暗武士","黎明骑士","黎明骑士／夜明けの騎士","）覆铁者B","？?？","？？","？？？"]},{"key":"第7.5章","label":"第7.5章","note":"主线 · 全 1 集 / 1275 句","src":"data/m8.json","names":["Ace／エース","Azul／アズール","Cater／ケイト","Crowley／クロウリィ","Deuce／デュース","Epel／エペル","Floyd／フロイド","Grim／グリム","Idia／イデア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Lock／ロック","Malleus／マレウス","Operator／オペレーター","Ortho／オルト","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Sebek／セベク","Silver／シルバー","Trey／トレイ","Vil／ヴィル"]}],"personal":[{"key":"personal-Ace","label":"Ace","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Ace-第一轮生日卡","label":"第一轮生日卡","src":"data/p0r0.json","note":"第一轮生日卡 · 全 5 节"},{"key":"personal-Ace-第二轮生日卡","label":"第二轮生日卡","src":"data/p0r1.json","note":"第二轮生日卡 · 全 6 节"},{"key":"personal-Ace-第三轮生日卡","label":"第三轮生日卡","src":"data/p0r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Ace-第四轮生日卡","label":"第四轮生日卡","src":"data/p0r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Ace-第六轮生日卡","label":"第六轮生日卡","src":"data/p0r4.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Ace／エース","Duo 搭档","Epel／エペル","Jade／ジェイド","Lilia／リリア","Vil／ヴィル"]},{"key":"personal-Azul","label":"Azul","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Azul-第一轮生日卡","label":"第一轮生日卡","src":"data/p1r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Azul-第二轮生日卡","label":"第二轮生日卡","src":"data/p1r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Azul-第三轮生日卡","label":"第三轮生日卡","src":"data/p1r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Azul-第四轮生日卡","label":"第四轮生日卡","src":"data/p1r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Azul-第五轮生日卡","label":"第五轮生日卡","src":"data/p1r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Azul-第六轮生日卡","label":"第六轮生日卡","src":"data/p1r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Ace／エース","Azul／アズール","Duo 搭档","Epel／エペル","Jack／ジャック","Jamil／ジャミル","Silver／シルバー"]},{"key":"personal-Deuce","label":"Deuce","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Deuce-第一轮生日卡","label":"第一轮生日卡","src":"data/p2r0.json","note":"第一轮生日卡 · 全 5 节"},{"key":"personal-Deuce-第二轮生日卡","label":"第二轮生日卡","src":"data/p2r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Deuce-第三轮生日卡","label":"第三轮生日卡","src":"data/p2r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Deuce-第四轮生日卡","label":"第四轮生日卡","src":"data/p2r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Deuce-第五轮生日卡","label":"第五轮生日卡","src":"data/p2r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Deuce-第六轮生日卡","label":"第六轮生日卡","src":"data/p2r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Deuce／デュース","Duo 搭档","Idia／イデア","Leona／レオナ","Malleus／マレウス","Rook／ルーク","Sebek／セベク"]},{"key":"personal-Epel","label":"Epel","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Epel-第一轮生日卡","label":"第一轮生日卡","src":"data/p3r0.json","note":"第一轮生日卡 · 全 5 节"},{"key":"personal-Epel-第二轮生日卡","label":"第二轮生日卡","src":"data/p3r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Epel-第三轮生日卡","label":"第三轮生日卡","src":"data/p3r2.json","note":"第三轮生日卡 · 全 4 节"},{"key":"personal-Epel-第四轮生日卡","label":"第四轮生日卡","src":"data/p3r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Epel-第五轮生日卡","label":"第五轮生日卡","src":"data/p3r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Epel-第六轮生日卡","label":"第六轮生日卡","src":"data/p3r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Azul／アズール","Cater／ケイト","Duo 搭档","Epel／エペル","Floyd／フロイド","Idia／イデア","Lilia／リリア"]},{"key":"personal-Floyd","label":"Floyd","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Floyd-第一轮生日卡","label":"第一轮生日卡","src":"data/p4r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Floyd-第二轮生日卡","label":"第二轮生日卡","src":"data/p4r1.json","note":"第二轮生日卡 · 全 6 节"},{"key":"personal-Floyd-第三轮生日卡","label":"第三轮生日卡","src":"data/p4r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Floyd-第四轮生日卡","label":"第四轮生日卡","src":"data/p4r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Floyd-第五轮生日卡","label":"第五轮生日卡","src":"data/p4r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Floyd-第六轮生日卡","label":"第六轮生日卡","src":"data/p4r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Deuce／デュース","Duo 搭档","Floyd／フロイド","Jade／ジェイド","Kalim／カリム","Lilia／リリア","Malleus／マレウス","Ortho／オルト"]},{"key":"personal-Idia","label":"Idia","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Idia-第一轮生日卡","label":"第一轮生日卡","src":"data/p5r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Idia-第二轮生日卡","label":"第二轮生日卡","src":"data/p5r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Idia-第三轮生日卡","label":"第三轮生日卡","src":"data/p5r2.json","note":"第三轮生日卡 · 全 4 节"},{"key":"personal-Idia-第四轮生日卡","label":"第四轮生日卡","src":"data/p5r3.json","note":"第四轮生日卡 · 全 4 节"},{"key":"personal-Idia-第六轮生日卡","label":"第六轮生日卡","src":"data/p5r4.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Duo 搭档","Idia／イデア","Leona／レオナ","Riddle／リドル","Sebek／セベク","Silver／シルバー"]},{"key":"personal-Jack","label":"Jack","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Jack-第一轮生日卡","label":"第一轮生日卡","src":"data/p6r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Jack-第二轮生日卡","label":"第二轮生日卡","src":"data/p6r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Jack-第三轮生日卡","label":"第三轮生日卡","src":"data/p6r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Jack-第四轮生日卡","label":"第四轮生日卡","src":"data/p6r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Jack-第六轮生日卡","label":"第六轮生日卡","src":"data/p6r4.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Deuce／デュース","Duo 搭档","Idia／イデア","Jack／ジャック","Malleus／マレウス","Ruggie／ラギー"]},{"key":"personal-Jade","label":"Jade","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Jade-第一轮生日卡","label":"第一轮生日卡","src":"data/p7r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Jade-第二轮生日卡","label":"第二轮生日卡","src":"data/p7r1.json","note":"第二轮生日卡 · 全 6 节"},{"key":"personal-Jade-第三轮生日卡","label":"第三轮生日卡","src":"data/p7r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Jade-第四轮生日卡","label":"第四轮生日卡","src":"data/p7r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Jade-第六轮生日卡","label":"第六轮生日卡","src":"data/p7r4.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Cater／ケイト","Duo 搭档","Floyd／フロイド","Jade／ジェイド","Kalim／カリム","Riddle／リドル","Silver／シルバー"]},{"key":"personal-Jamil","label":"Jamil","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Jamil-第一轮生日卡","label":"第一轮生日卡","src":"data/p8r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Jamil-第二轮生日卡","label":"第二轮生日卡","src":"data/p8r1.json","note":"第二轮生日卡 · 全 6 节"},{"key":"personal-Jamil-第三轮生日卡","label":"第三轮生日卡","src":"data/p8r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Jamil-第四轮生日卡","label":"第四轮生日卡","src":"data/p8r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Jamil-第五轮生日卡","label":"第五轮生日卡","src":"data/p8r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Jamil-第六轮生日卡","label":"第六轮生日卡","src":"data/p8r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Duo 搭档","Idia／イデア","Jamil／ジャミル","Ortho／オルト","Ruggie／ラギー","Sebek／セベク","Silver／シルバー"]},{"key":"personal-Kalim","label":"Kalim","note":"已收录 4 轮生日卡","rounds":[{"key":"personal-Kalim-第一轮生日卡","label":"第一轮生日卡","src":"data/p9r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Kalim-第二轮生日卡","label":"第二轮生日卡","src":"data/p9r1.json","note":"第二轮生日卡 · 全 6 节"},{"key":"personal-Kalim-第三轮生日卡","label":"第三轮生日卡","src":"data/p9r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Kalim-第四轮生日卡","label":"第四轮生日卡","src":"data/p9r3.json","note":"第四轮生日卡 · 全 4 节"}],"names":["Azul／アズール","Duo 搭档","Kalim／カリム","Lilia／リリア","Vil／ヴィル"]},{"key":"personal-Kater","label":"Kater","note":"已收录 4 轮生日卡","rounds":[{"key":"personal-Kater-第一轮生日卡","label":"第一轮生日卡","src":"data/p10r0.json","note":"第一轮生日卡 · 全 5 节"},{"key":"personal-Kater-第二轮生日卡","label":"第二轮生日卡","src":"data/p10r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Kater-第三轮生日卡","label":"第三轮生日卡","src":"data/p10r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Kater-第五轮生日卡","label":"第五轮生日卡","src":"data/p10r3.json","note":"第五轮生日卡 · 全 4 节"}],"names":["Cater／ケイト","Duo 搭档","Floyd／フロイド","Jamil／ジャミル","Leona／レオナ"]},{"key":"personal-Leona","label":"Leona","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Leona-第一轮生日卡","label":"第一轮生日卡","src":"data/p11r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Leona-第二轮生日卡","label":"第二轮生日卡","src":"data/p11r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Leona-第三轮生日卡","label":"第三轮生日卡","src":"data/p11r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Leona-第四轮生日卡","label":"第四轮生日卡","src":"data/p11r3.json","note":"第四轮生日卡 · 全 4 节"},{"key":"personal-Leona-第五轮生日卡","label":"第五轮生日卡","src":"data/p11r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Leona-第六轮生日卡","label":"第六轮生日卡","src":"data/p11r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Ace／エース","Cater／ケイト","Duo 搭档","Floyd／フロイド","Leona／レオナ","Lilia／リリア","Malleus／マレウス"]},{"key":"personal-Lilia","label":"Lilia","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Lilia-第一轮生日卡","label":"第一轮生日卡","src":"data/p12r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Lilia-第二轮生日卡","label":"第二轮生日卡","src":"data/p12r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Lilia-第三轮生日卡","label":"第三轮生日卡","src":"data/p12r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Lilia-第四轮生日卡","label":"第四轮生日卡","src":"data/p12r3.json","note":"第四轮生日卡 · 全 4 节"},{"key":"personal-Lilia-第六轮生日卡","label":"第六轮生日卡","src":"data/p12r4.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Duo 搭档","Epel／エペル","Jamil／ジャミル","Lilia／リリア","Ortho／オルト","Riddle／リドル"]},{"key":"personal-Malleus","label":"Malleus","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Malleus-第一轮生日卡","label":"第一轮生日卡","src":"data/p13r0.json","note":"第一轮生日卡 · 全 5 节"},{"key":"personal-Malleus-第二轮生日卡","label":"第二轮生日卡","src":"data/p13r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Malleus-第三轮生日卡","label":"第三轮生日卡","src":"data/p13r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Malleus-第四轮生日卡","label":"第四轮生日卡","src":"data/p13r3.json","note":"第四轮生日卡 · 全 4 节"},{"key":"personal-Malleus-第五轮生日卡","label":"第五轮生日卡","src":"data/p13r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Malleus-第六轮生日卡","label":"第六轮生日卡","src":"data/p13r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Ace／エース","Deuce／デュース","Duo 搭档","Malleus／マレウス","Riddle／リドル","Rook／ルーク","Vil／ヴィル"]},{"key":"personal-Ortho","label":"Ortho","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Ortho-第一轮生日卡","label":"第一轮生日卡","src":"data/p14r0.json","note":"第一轮生日卡 · 全 5 节"},{"key":"personal-Ortho-第二轮生日卡","label":"第二轮生日卡","src":"data/p14r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Ortho-第三轮生日卡","label":"第三轮生日卡","src":"data/p14r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Ortho-第四轮生日卡","label":"第四轮生日卡","src":"data/p14r3.json","note":"第四轮生日卡 · 全 4 节"},{"key":"personal-Ortho-第六轮生日卡","label":"第六轮生日卡","src":"data/p14r4.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Cater／ケイト","Duo 搭档","Epel／エペル","Jade／ジェイド","Ortho／オルト","Sebek／セベク"]},{"key":"personal-Riddle","label":"Riddle","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Riddle-第一轮生日卡","label":"第一轮生日卡","src":"data/p15r0.json","note":"第一轮生日卡 · 全 5 节"},{"key":"personal-Riddle-第二轮生日卡","label":"第二轮生日卡","src":"data/p15r1.json","note":"第二轮生日卡 · 全 6 节"},{"key":"personal-Riddle-第三轮生日卡","label":"第三轮生日卡","src":"data/p15r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Riddle-第四轮生日卡","label":"第四轮生日卡","src":"data/p15r3.json","note":"第四轮生日卡 · 全 4 节"},{"key":"personal-Riddle-第五轮生日卡","label":"第五轮生日卡","src":"data/p15r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Riddle-第六轮生日卡","label":"第六轮生日卡","src":"data/p15r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Azul／アズール","Duo 搭档","Kalim／カリム","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Vil／ヴィル"]},{"key":"personal-Rook","label":"Rook","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Rook-第一轮生日卡","label":"第一轮生日卡","src":"data/p16r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Rook-第二轮生日卡","label":"第二轮生日卡","src":"data/p16r1.json","note":"第二轮生日卡 · 全 6 节"},{"key":"personal-Rook-第三轮生日卡","label":"第三轮生日卡","src":"data/p16r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Rook-第四轮生日卡","label":"第四轮生日卡","src":"data/p16r3.json","note":"第四轮生日卡 · 全 4 节"},{"key":"personal-Rook-第五轮生日卡","label":"第五轮生日卡","src":"data/p16r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Rook-第六轮生日卡","label":"第六轮生日卡","src":"data/p16r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Cater／ケイト","Duo 搭档","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Ortho／オルト","Rook／ルーク"]},{"key":"personal-Ruggie","label":"Ruggie","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Ruggie-第一轮生日卡","label":"第一轮生日卡","src":"data/p17r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Ruggie-第二轮生日卡","label":"第二轮生日卡","src":"data/p17r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Ruggie-第三轮生日卡","label":"第三轮生日卡","src":"data/p17r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Ruggie-第四轮生日卡","label":"第四轮生日卡","src":"data/p17r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Ruggie-第五轮生日卡","label":"第五轮生日卡","src":"data/p17r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Ruggie-第六轮生日卡","label":"第六轮生日卡","src":"data/p17r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Duo 搭档","Floyd／フロイド","Jade／ジェイド","Ortho／オルト","Rook／ルーク","Ruggie／ラギー","Trey／トレイ"]},{"key":"personal-Sebek","label":"Sebek","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Sebek-第一轮生日卡","label":"第一轮生日卡","src":"data/p18r0.json","note":"第一轮生日卡 · 全 5 节"},{"key":"personal-Sebek-第二轮生日卡","label":"第二轮生日卡","src":"data/p18r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Sebek-第三轮生日卡","label":"第三轮生日卡","src":"data/p18r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Sebek-第四轮生日卡","label":"第四轮生日卡","src":"data/p18r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Sebek-第五轮生日卡","label":"第五轮生日卡","src":"data/p18r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Sebek-第六轮生日卡","label":"第六轮生日卡","src":"data/p18r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Ace／エース","Azul／アズール","Duo 搭档","Floyd／フロイド","Jack／ジャック","Sebek／セベク","Trey／トレイ"]},{"key":"personal-Silver","label":"Silver","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Silver-第一轮生日卡","label":"第一轮生日卡","src":"data/p19r0.json","note":"第一轮生日卡 · 全 5 节"},{"key":"personal-Silver-第二轮生日卡","label":"第二轮生日卡","src":"data/p19r1.json","note":"第二轮生日卡 · 全 6 节"},{"key":"personal-Silver-第三轮生日卡","label":"第三轮生日卡","src":"data/p19r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Silver-第四轮生日卡","label":"第四轮生日卡","src":"data/p19r3.json","note":"第四轮生日卡 · 全 4 节"},{"key":"personal-Silver-第五轮生日卡","label":"第五轮生日卡","src":"data/p19r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Silver-第六轮生日卡","label":"第六轮生日卡","src":"data/p19r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Ace／エース","Azul／アズール","Duo 搭档","Idia／イデア","Jack／ジャック","Rook／ルーク","Silver／シルバー"]},{"key":"personal-Trey","label":"Trey","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Trey-第一轮生日卡","label":"第一轮生日卡","src":"data/p20r0.json","note":"第一轮生日卡 · 全 3 节"},{"key":"personal-Trey-第二轮生日卡","label":"第二轮生日卡","src":"data/p20r1.json","note":"第二轮生日卡 · 全 6 节"},{"key":"personal-Trey-第三轮生日卡","label":"第三轮生日卡","src":"data/p20r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Trey-第四轮生日卡","label":"第四轮生日卡","src":"data/p20r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Trey-第六轮生日卡","label":"第六轮生日卡","src":"data/p20r4.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Deuce／デュース","Duo 搭档","Epel／エペル","Leona／レオナ","Ruggie／ラギー","Trey／トレイ"]},{"key":"personal-Vil","label":"Vil","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Vil-第一轮生日卡","label":"第一轮生日卡","src":"data/p21r0.json","note":"第一轮生日卡 · 全 5 节"},{"key":"personal-Vil-第二轮生日卡","label":"第二轮生日卡","src":"data/p21r1.json","note":"第二轮生日卡 · 全 5 节"},{"key":"personal-Vil-第三轮生日卡","label":"第三轮生日卡","src":"data/p21r2.json","note":"第三轮生日卡 · 全 5 节"},{"key":"personal-Vil-第四轮生日卡","label":"第四轮生日卡","src":"data/p21r3.json","note":"第四轮生日卡 · 全 5 节"},{"key":"personal-Vil-第五轮生日卡","label":"第五轮生日卡","src":"data/p21r4.json","note":"第五轮生日卡 · 全 5 节"},{"key":"personal-Vil-第六轮生日卡","label":"第六轮生日卡","src":"data/p21r5.json","note":"第六轮生日卡 · 全 5 节"}],"names":["Deuce／デュース","Duo 搭档","Jack／ジャック","Jade／ジェイド","Malleus／マレウス","Trey／トレイ","Vil／ヴィル"]},{"key":"personal-MC","label":"MC","note":"已收录 1 轮生日卡","rounds":[{"key":"personal-MC-第一轮生日卡","label":"第一轮生日卡","src":"data/p22r0.json","note":"第一轮生日卡 · 全 2 节"}],"names":["Ace／エース","Azul／アズール","Cater／ケイト","Deuce／デュース","Epel／エペル","Floyd／フロイド","Grim／グリム","Idia／イデア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Malleus／マレウス","Ortho／オルト","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Sebek／セベク","Silver／シルバー","Trey／トレイ","Vil／ヴィル"]}]}}</script>
+<button class="backtop" id="bt" title="回到顶部">↑</button>
+<script type="application/json" id="datablock">{"sections":{"activity":[{"key":"万圣节系列","label":"万圣节系列","note":"6 届万圣活动 · 2020 / 2022 / 2023 / 2024 / 2025 / 2026","rounds":[{"key":"2020年恐怖的怪物~惊魂尖叫万圣秀","label":"2020年恐怖的怪物~惊魂尖叫万圣秀","src":"data/a0r0.json","note":"万圣活动 · 76 集","epCount":76,"lineCount":3353},{"key":"2022年壮丽的假面舞会~红莲与救赎之钟","label":"2022年壮丽的假面舞会~红莲与救赎之钟","src":"data/a0r1.json","note":"万圣活动 · 89 集","epCount":89,"lineCount":3930},{"key":"2023年舞步人偶与梦幻乐园","label":"2023年舞步人偶与梦幻乐园","src":"data/a0r2.json","note":"万圣活动 · 82 集","epCount":82,"lineCount":3668},{"key":"2024年圣诞夜惊魂~初次万圣节","label":"2024年圣诞夜惊魂~初次万圣节","src":"data/a0r3.json","note":"活动 EP1–EP5","epCount":5,"lineCount":4452},{"key":"2025年圣诞夜惊魂~初次圣诞节","label":"2025年圣诞夜惊魂~初次圣诞节","src":"data/a0r4.json","note":"活动 EP1–EP5 · 监督生选项差分合集","epCount":6,"lineCount":4722},{"key":"2026年万圣节","label":"2026年万圣节","src":"data/a0r5.json","note":"万圣活动 EP1–EP5","epCount":5,"lineCount":4659}],"names":["%ヌNouがgat一","1+=;ou[gat-","???","???／???","Ace／エース","Ae","Azul／アズール","Barrel／バレル","Cater／ケイト","Chenya／チェーニャ","Cotton／コットシ","Crewel／クルーウェル","Crowley／クロウリィ","Crowley／クロウリー","Deuce／デュース","Diasomnia寮学生们","Epel／エペル","Fellow／フェロー","Finkelstein／ィンケルスタイン","Floyd／フロイド","Game Announcement／ームアナウンス","Gidel／ギデル","Grim／グリム","Halloween Town","Idia／イデア","Jack Skellington","Jack／ジャック","Jade／ジェイド","Jade／ジェイド&Azul／アズール","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Lock／ロック","Malleus／マレウス","Mayor／町長","Musician A／音楽家A","Musician B／音楽家B","Musician C／音楽家C","NPCの客A","NPCの客B","NPCの客C","NPCの客D","NPCの客E","NPCの客F","Neige／ネージュ","Nougat／又ガー","Oogie Boogie","Ortho／オルト","Passerby A／一般人A","Passerby B／一般人B","Riddle／リドル","Rollo／ロロ","Rook／ルーク","Ruggie／ラギー","Sally／サリー","Sam／サム","Santa Claus／ンタクロース","Sebek／セベク","Shock／ショック","Silver／シルバー","Skully／スカリー","Sweets／お菓子たち","Swing／スウィング","Trein／トレイン","Trey／トレイ","Vargas／バルガス","Vil／ヴィル","Witch A／魔女A","Witch B／魔女B","Wormlガー","Wガ-0&^rm","Zero／ゼロ","dガr-0p","n+=;ou[gat-","null$ガー","n□;ガー","sイガ001ー","□□","ぜロ","つる草","を持ったサンドク","アズール・マレウス","アナウンス","ィル・アズール","イグニハイド寮生A","イグニハイド寮生A・B","イグニハイド寮生B","イグニハイド寮生C","イト・リリア","ウサギ","エイリアン","エハースたち","エペル・デュース","エース・オルト","エース・カリム","オル卜","カラビア寮生","カリム・アズール","カリム・グリム","ガーゴイル","ガーゴイルB","ガーゴイルC","ガー・リリア","ガ鏈↓一","ギー・ジャック","ギー・リリア","クッキー","グyム","グミ","グミたち","ケイトA","ケイトB","ケイトC","ケイトたち","ケイト・ヴィル","コナッッサブレ","コープスババ","ゴースト","サイクロブス","サバナクロー寮生A","サバナクロー寮生A・B","サバナクロー寮生B","サバナクロー寮生C","シュマロたち","シルバー・セベク","ジェイド・アズール","ジャック」r.?","ジャック・レオナ","ジャブ?","ジュイド","ジロウリー","スウィングー","スケットたち","スターハイド","セベク・グリム","ディアソムニア寮生A","ディアソムニア寮生B","ディアソムニア寮生C","デジバグ","デュース・グリム","デューニャ","トレイン・サム","トレイン・ロロ","ドラゴン","ドル・ジャミル","ニキャラメル","ヌpがー","ヌz!ガー","ノーブルベルカレッジの生徒","ハウスメイドA","ハウスメイドB","ハーツラビュル寮生A・B","ハーツラビュル寮生たち","バベット","ビエロ","フェリ-NPC","フェリーNPC","フェーニャ","フォロー・エース","フトクッキー","ヘルラビア寮生A","ヘルラビア寮生B","ヘルラビア寮生C","ベク・ジャミル","ベル・セベク","ポムフィオーレ寮生A","ポムフィオーレ寮生A・B","ポムフィオーレ寮生B","ポムフィオーレ寮生C","ポンタヴィネル寮生A","ポンタヴィネル寮生A・B","ポンタヴィネル寮生B","マシュマロ","マ型クッキーたち","ムネ・チョコクッ","メガー","ャミル・セベク","ャミル・リリア・","ャンディたち","ャンディケーン","ュガー・レース運","ュース・ジャック","ョコクッキー","ョコクッキーたち","ョコケーキ犬","ョコサンド・マフ","ラムネ","ラムネたち","リア・トレイ","リム・エベル","リリア・イデア","リービーンズ","リー・サンタクロ","ルチウス","ルト・リリア","ルバー・デュース","ルーク・エペル","ルーム","レイ・リドル","レウス・レオナ","レオォナ","ロイヤルカードアカデミーの生徒A","ロイヤルカードアカデミーの生徒B","ロイヤルソードアカデミーの生徒","ロロ・マレウス","ントキャンディた","ンドクッキー","ーナッの警官A","ーナッの警官B","ーナッの警官たち","ーナッの警官Ｂ","ーナッ警官たち","ーナツの警官B","ーナツの警官Ｂ","ールケーキたち","ーンスナック","一一","万圣节运营委员","人偶","人形","人形たち","副会長","又$力””-","又=#ガー","又=#ガ一","又drガーp(","又dガr-0p","受付","同级生NPC","吸血鬼","園内アナウンス（フェロー）","圣钟学院学生","大ジャック？","女のゴースト","女性","女性A","女性A·B","女性A・B","女性A・男性B","女性B","女性C","娘","子どもA","子どもたち","子供","実況","審查員NPC","少ィル","幽灵A","幽灵B","幽灵C","店長","張りのシュークリ","性モデルNPC","性モデルNPCた","日コケーキ犬","村人","汉ガー","汉ガ一","父","狼男","男孩子","男性","男性A","男性A・B","男性A・女性B","男性B","男性B・C","男性C","男性たち","男性和女性","画アナゥンス","織越","般ブレイャーA","般ブレイャーC","般ブレイヤーA","般ブレイヤーB","般ブレイヤーたち","般ブレイヤーＢ","般プレイヤーA","街の人","補佐","踊り子","遊園地の客","遊園地の客A","遊園地の客B","遊園地の客たち","運化師","音楽家たち","魔女","魔法士養成学校の生徒A","魔法士養成学校の生徒B","魔術士養成学校の生徒","魔術士養成学校の生徒A","魔術士養成学校の生徒B","魔術士養成学校の生徒C","？??"],"epCount":263,"lineCount":24784},{"key":"2024年辉石之国的红毯","label":"2024年辉石之国的红毯","note":"活动 EP1~2 / EP3 / EP4~5（完结）","src":"data/a1.json","names":["???／???","Ace／エース","Azul／アズール","Cater／ケイト","Designer A／デザイナーA","Designer B／デザイナーB","Designer C／デザイナーC","Designer D／デザイナーD","Designer／デザイナー","Deuce／デュース","Epel／エペル","Eric／エリック","Floyd／フロイド","Grim／グリム","Hair & Makeup／ヘアメイク","Hair Designer／ーフデザイナー","Jade／ジェイド","Jamil／ジャミル","Lilia／リリア","Rook／ルーク","Ruggie／ラギー","Shop Clerk／店员","Shop Manager／ョップマネージャ","Shop Staff A／ョップスタッフA","Shop Staff B／ョップスタッフB","Shop Staff C／ョップスタッフC","Shop Staff／ョップスタッフ","Student D／生徒D","Student E／生徒E","Tazio Staff／タジオスタッフ","Vil／ヴィル","Waiter／ウェイター"],"epCount":3,"lineCount":1940},{"key":"2025年祈愿的天灯","label":"2025年祈愿的天灯","note":"活动 EP1 / EP2（完结）","src":"data/a2.json","names":["???／???","Ace／エース","Azul／アズール","Cater／ケイト","Crewel／クルーエル","Crowley／クロウリィ","Deuce／デュース","Diasomnia Student／ィアソムニア寮生","Epel／エペル","Floyd／フロイド","Grim／グリム","Idia／イデア","Ignihyde Student／グニハイド寮生","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Malleus／マレウス","Octavinelle Student／クタヴィネル寮生","Ortho／オルト","Pomefiore Student／ムフィオーレ寮生","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Sam／サム","Savanaclaw Student／バナクロー寮生","Scarabia Students／カラビア寮生たち","Scarabia Student／カラビア寮生","Sebek／セベク","Silver／シルバー","Train／トレイン","Trey／トレイ","Vargas／バルガス","Vil／ヴィル","Vorbal／ヴォーバル号"],"epCount":2,"lineCount":1584},{"key":"2025年珊瑚之海的永恒泛舟","label":"2025年珊瑚之海的永恒泛舟","note":"活动 EP1&2 / EP3 / EP4&5","src":"data/a3.json","names":["???／???","Azul／アズール","Bride／新婦","Coachman／御者","Floyd／フロイド","Giorgina／ジョルジーナ","Grim／グリム","Groom & Bride／新郎·新婦","Groom／新郎","Jade／ジェイド","Malleus／マレウス","Riddle／リドル","Rook／ルーク","Shop Clerk／店员","Shopkeeper／店主","Tourist A／観光客A","Tourist B／観光客B","Townsfolk／街の人","Visitors／見学者たち","Waitress／ウェイトレス","Wedding Venue Staff／婚式場のスタッフ"],"epCount":3,"lineCount":2016},{"key":"2025年活力迸发！快乐爆米花","label":"2025年活力迸发！快乐爆米花","note":"活动 EP1 / EP2","src":"data/a4.json","names":["???／???","Ace／エース","Azul／アズール","Cater／ケイト","Crowley／クロウリィ","Customer A／客A","Customer B／客B","Customer C／客C","Customer D／客D","Customer E／客E","Customer F／客F","Customer G／客G","Customer H／客H","Customers／客A·B","Customer／客1","Deuce／デュース","Grim／グリム","Idia／イデア","Lilia／リリア","Local Resident A／地域住民A","Local Resident B／地域住民B","Riddle／リドル","Squirrel A／リスA","Squirrel B／リスB","Squirrels／リスたち","Student A／生徒A","Student B／生徒B","Student C／学生C","Trey／トレイ"],"epCount":2,"lineCount":1212},{"key":"2026年鼠鼠大冒险","label":"2026年鼠鼠大冒险","note":"活动 EP1 / EP2","src":"data/a5.json","names":["???／???","Bat／コウモリ","Chef／料理長","Epel／エペル","Ghost A／ェフゴーストA","Ghost B／ェフゴーストB","Grim／グリム","Jamil／ジャミル","Rook／ルーク","Scarabia Student／カラビア寮生","Silver／シルバー","Trey／トレイ","Vil／ヴィル"],"epCount":2,"lineCount":1104},{"key":"2026年大白联动","label":"2026年大白联动","note":"大都市机器人乱斗！ EP1&2 / EP3 / EP4","src":"data/a6.json","names":["???／???","Audience A／観客A","Audience B／観客B","Audience C／観客C","Audience／観客たち","Baymax／ベイマックス","Bot Fighter","Cat／ネコ","Champion／チャンピオン","Driver／運転手","Grim／グリム","Host／司会","Jade／ジェイド","Judge／裁判","Kalim／カリム","Passerby A／一般人A","Passerby B／一般人B","Passerby C／通行人C","Passerby D／通行人D","Rook／ルーク","Ruggie／ラギー","Sebek／セベク","Shopkeeper／店主","Silver／シルバー","Three People／三人"],"epCount":3,"lineCount":2075},{"key":"Happy Beans Day·夺回黄金竖琴吧","label":"Happy Beans Day·夺回黄金竖琴吧","note":"活动剧情 · 全 14 节","src":"data/a7.json","names":["???／???","Ace／エース","Azul／アズール","Cater／ケイト","Commoner Team Student","Crewel／クルーエル","Deuce／デュース","Grim／グリム","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Relic Team Student","Rook／ルーク","Ruggie／ラギー","Sebek／セベク","Trey／トレイ","Vargas／バルガス","Vil／ヴィル"],"epCount":14,"lineCount":592},{"key":"Fairy Gala·呼唤春天的妖精祝祭","label":"Fairy Gala·呼唤春天的妖精祝祭","note":"活动剧情 · 全 17 节","src":"data/a8.json","names":["???／???","Azul／アズール","Crewel／クルーエル","Crowley／クロウリィ","Fairy","Fairy C","Grim／グリム","Idia／イデア","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Malleus／マレウス","Riddle／リドル","Ruggie／ラギー","Sam／サム","Vil／ヴィル"],"epCount":17,"lineCount":723},{"key":"Ghost Marriage·命运的求婚","label":"Ghost Marriage·命运的求婚","note":"活动剧情 · 全 24 节","src":"data/a9.json","names":["???／???","Ace／エース","Azul／アズール","Butler","Cater／ケイト","Che'nya／チェーニャ","Crowley／クロウリィ","Deuce／デュース","Eliza","Epel／エペル","Ghost A／ェフゴーストA","Ghost B／ェフゴーストB","Ghost C","Grim／グリム","Idia／イデア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Lloyd","Maid","Malleus／マレウス","Ortho／オルト","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Sam／サム","Sebek／セベク","Silver／シルバー","Trey／トレイ","Vil／ヴィル"],"epCount":24,"lineCount":1352}],"main":[{"key":"序章","label":"序章·欢迎来到反派们的世界","note":"欢迎来到反派们的世界 · 第一话～第二十话（全 21 集）","src":"data/m0.json","names":["???／???","Ace · Deuce","Ace／エース","Azul／アズール","Crowley／クロウリィ","Deuce · Ace","Deuce／デュース","Diasomnia寮／ディアソムニア寮","Grim／グリム","Riddle／リドル"],"epCount":21,"lineCount":1148},{"key":"第一章·深红的暴君","label":"第一章·深红的暴君","note":"主线 · 全 28 节","src":"data/m1.json","names":["???／???","Ace／エース","Alice","Cater／ケイト","Che'nya／チェーニャ","Cheshire Cat","Club 3 Card","Crewel／クルーエル","Crowley／クロウリィ","Delinquent A","Delinquent B","Deuce／デュース","Diamond 2 Card","Epel／エペル","Grim／グリム","Heartslabyul寮／ッラビュル","King of Hearts","Leona／レオナ","Lilia／リリア","Playing Cards","Queen of Hearts","Riddle／リドル","Ruggie／ラギー","Sam／サム","Sebek／セベク","Shopkeeper／店主","Spade 2 Card","Spade 3 Card","Spade A Card","Train／トレイン","Trey／トレイ","Vargas／バルガス"],"epCount":28,"lineCount":1634},{"key":"第二章·荒野的反叛者","label":"第二章·荒野的反叛者","note":"主线 · 全 31 节","src":"data/m2.json","names":["???／???","Ace／エース","Audience／観客たち","Azul／アズール","Cater／ケイト","Crowley／クロウリィ","Deuce／デュース","Epel／エペル","Floyd／フロイド","Game Announcement／ームアナウンス","Ghost A／ェフゴーストA","Ghost B／ェフゴーストB","Ghost C","Grim／グリム","Heartslabyul寮／ッラビュル","Horned Man","Idia／イデア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Pomefiore寮／フィオーレ","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Savanaclaw寮生／《ナクロー寮生","Sebek／セベク","Silver／シルバー","Trey／トレイ","Vil／ヴィル"],"epCount":31,"lineCount":1631},{"key":"第三章","label":"第三章·深海的商人","note":"主线 · 全 39 集 / 1800 句","src":"data/m3.json","names":["Ace／エース","Ariel／アリエル","Azul／アズール","Crewel／クルーエル","Deuce／デュース","Eric／エリック","Floyd／フロイド","Grimsby／グリムズビー","Grim／グリム","Jack／ジャック","Jade／ジェイド","Jetsam & Flotsam／ジェッツム＆フロットサム","Leona／レオナ","Malleus／マレウス","Octavinelle Student／クタヴィネル寮生","Pomefiore Student／ムフィオーレ寮生","Ruggie／ラギー","Savanaclaw Student／バナクロー寮生","Scarabia Student／カラビア寮生","Sebastian／セバスチャン","Sebek／セベク","Silver／シルバー","Triton／トリトン","Ursula／ウルスラ","Yuu／ユウ"],"epCount":39,"lineCount":1800},{"key":"第四章","label":"第四章·热砂的谋士","note":"主线 · 全 41 集 / 1885 句","src":"data/m4.json","names":["Ace／エース","Azul／アズール","Cater／ケイト","Crowley／クロウリィ","Crowley／クロウリー","Deuce／デュース","Epel／エペル","Floyd／フロイド","Grim／グリム","Iago／イアーグ","Jack／ジャック","Jade／ジェイド","Jade／ジェイド & Floyd／フロイド","Jafar／ジャファー","Jamil的母亲","Jamil的父亲","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Scarabia寮生","Scarabia寮生A","Scarabia寮生B","Scarabia寮生C","Scarabia寮生D","Scarabia寮生たち","Scarabia寮生们","Trey／トレイ","Vil／ヴィル","Yuu／ユウ","小Jamil","幽灵A","幽灵B","幽灵C","旁白","沙漠寮学生们","火の妖精","苏丹王","贾方","魔法洞窟"],"epCount":41,"lineCount":1885},{"key":"第五章","label":"第五章·美貌的压迫者","note":"主线 · 全 77 集 / 3722 句","src":"data/m5.json","names":["1校内广播","???／???","Ace／エース","Ambrose／アンブローズ63世","Azul／アスール","Azul／アズール","Cater／ケイト","Che'nyanya／チェーニャ","Crowley／クロウリー","DeliveryGhost／宅配ゴースト","Deuce&Epel","Deuce／デュース","Dominic／ドミニク","Epelの母／エペルの母","Epel／エペル","Floyd／フロイド","Gran／グラン","Grim／グリム","Hop／ホップ","Idia／イデア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Malleus／マレウス","Mickey／ミッキー","Mira／ミラ","Mira／ミーラ","Mirror Man／鏡の男","Neige／ネージュ","Ortho／オルト","Pomefiore寮生A","Pomefiore寮生B","Pomefiore寮生C","Pomefiore寮生D","Pomefiore寮生E","Pomefiore寮生F","Pomefiore科学部員A","Pomefiore科学部員A・B","Pomefiore科学部員B","Prince／王子","Queen／女王","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Scarabia寮生A","Scarabia寮生B","Scarabia寮生C","Sebek／セベク","Shelpy／シェルピィ","Silver・Sebek／シルバー・セベク","Silver／シルバー","Snick／スニック","Snow White／白雪姫","TV局スタッフA","TV局スタッフB","Timmy／ティミー","Tobby／トービー","Trey・Riddle／トレイ・リドル","Trey／トレイ","Vil的父亲／ヴィルの父","Vil／ヴィル","Yuu／ユウ","主持人／司会","全員","女性A","女性C","女性D","学生A","学生B","学生C","小孩子A／子どもA","小孩子B／子どもB","小孩子C／子どもC","小柄な男子A","小柄な男子B","小柄な男子C","工作人员／スタッフ","拍摄工作人员A／撮影スタッフA","拍摄工作人员B／撮影スタッフB","摄影工作人员A／撮影スタッフA","撮影スタッフA","撮影スタッフB","撮影スタッフC","撮影スタッフD","旁白／ナレーション","校内放送","电视台工作人员A／TV局スタッフA","电视台工作人员B／TV局スタッフB","男性A／男性A","男性B","男性B／男性B","男性C／男性C","经纪人／マネージャー","观众A／観客A","观众B／観客B","观众C／観客C","音楽プロデューサーA","音楽プロデューサーB"],"epCount":77,"lineCount":3722},{"key":"第六章","label":"第六章·冥府的看守","note":"主线 · 全 166 集 / 5811 句","src":"data/m6.json","names":["???／???","?？？","Ace／エース","Azul&Riddle","Azul／アズール","Cater／ケイト","Crewel／クルーウェル","Crowley／クロゥリー","Crowley／クロウリィ","Crowley／クロウリー","Deuce／デュース","Epel／エペル","Floyd／フロイド","Grim／グリム","Hades／ハーデス","Idia／イデア","Idia／イディア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Malleus／マレウス","Ortho／オルト","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","S.T.Y.X.所员A／S.T.Y.X.所員A","S.T.Y.X.所员B／S.T.Y.X.所員B","S.T.Y.X.所员C／S.T.Y.X.所員C","S.T.Y.X.所员D／S.T.Y.X.所員D","S.T.Y.X.所员操作员A／S.T.Y.X.所員オペレーターA","S.T.Y.X.所员／S.T.Y.X.所員","STYX所员／S.T.Y.X.所員","Sebek·Silver／セベク・シルバー","Sebek／セベク","Silver／シルバー","Silver／シルバー・セベク","Trein／トレイン","Trey／トレイ","Vil／ヴィル","Yuu／ユウ","Zeus／ゼウス","[叹急之岛-S.1","【3.1","ファントム","亡灵","亡灵A／ファントムA","亡灵B／ファントムB","亡灵／ファントム","卡戎班员A／カローン班員A","卡戎队员／カローン班員","卡戎队员／カローン班員A","卡戎队员／カローン班員B","卡戎／カローン","场景／場面","学园长／学園長","导航／ナビ","小时候的Idia／子どもイデア","小时候的Ortho／子どもオルト","少年Idia／少年イデア","幻声／ファントム","幻声／？？？","幽灵／ゴースト","广播／アナウンス","技开部A／技術開発部A","提坦／タイタン","播报／アナウンス","操作员A／オペレーターA","操作员B／オペレーターB","操作员C／オペレーターC","操作员D／オペレーターD","操作员E／オペレーターE","操作员双人／オペレーターB・A","操作员／オペレーター","效果音","旁白","旁白／ナレーター","研究员","研究员A／カローンA","研究员A／研究員A","研究员B／研究員B","研究员C／研究員C","研究员／研究員","米奇／ミッキー","系统播报／??? ","系统／ナビ","语音／ボイス","？？？"],"epCount":166,"lineCount":5811},{"key":"第七章","label":"第七章·深渊的支配者","note":"主线 · 全 362 集 / 19147 句","src":["data/m7_0.json","data/m7_1.json","data/m7_2.json"],"names":["1Grim","???／???","Ace／エース","Announcer／場内アナウンザ","Assistant／アシスタント","Attendant／侍従","Audience A／観客A","Audience B／観客B","Audience C／観客C","Aurora／オーロラ","Azul／アズール","Baul","Baul-Lilia","Baul／バウル","Cater／ケイト","Charon Crew／カローン班員","Charon／カローン","Che'nya／チェーニャ","Chief／主任","Child Fan／子どものフア","Child's Mother／子どもの母親","Citizen A／国民A","Citizen B／国民B","Citizen C／国民C","Citizen D／国民D","Council Member A／議員A","Council Member B／議員B","Council Member C／議員C","Crepe Stall／クレープ屋台の","Crewel／クルーエル","Crowley／クロウリィ","Crowley／クロウリー","Deuce&Ace","Deuce／デュース","Diasomnia寮／ディアソムニア寮","Director／所長","Dominique／ドミニク","Donut Stall／ドーナツ屋台","Drink Stall／ドリンク屋台の","Epel&Rook","Epel／エペル","Fan A／ファンA","Fan B／ファンB","Fan C／ファンC","Fans／ファンたち","Fauna／フォーナ","Floyd／フロイド","Fruit Stall／フルーツ屋台の","GOA妖精的打铁人A","GOA妖精的打铁人B","Goon／グーン","Grim&Sebek","Grim·Silver","Grim／グリム","Guard A／近衛兵A","Guard B／近衛兵B","Guard C／近衛兵C","Heartslabyul寮長","Heartslabyul寮／ッラビュル","Henrick／ヘンリク","Host／司会","Idia／イデア","Ignihyde寮生","Ignihyde寮／イグニハイド寮","Ignihyde新生A","Ignihyde新生B","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Jamil？","Kalim?","Kalim／カリム","Kifaji／キファジ","Leona／レオナ","Liia","Lilia／リリア","Llilia","Maid A／侍女A","Maid B／侍女B","Maleanor（龙形)","Maleficent／マレフィセント","Mallenoa／マレノア","Malleus(幼崽)","Malleus(幼意)","Malleus／マレウス","Mermaid A／人魚A","Mermaid B／人魚B","Mermaid C／人魚C","Mermaid D／人魚D","Mermaid E／人魚E","Muscle红","Neige／ネージュ","Octavinelle Student／クタヴィネル寮生","Octavinelle寮／オクタヴィネル寮","Operator／オペレーター","Ortho／オルト","Otho","Patrol Officer／巡查","Phantom／幻獣","Presenter／プレゼンター","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","S.T.Y.X. Staff A／S.T.Y.X.所員 A","S.T.Y.X. Staff B／S.T.Y.X.所員 B","S.T.Y.X. Staff C／S.T.Y.X.所員C","S.T.Y.X.工作人员","S.T.Y.X.研究员","Sam／サム","Savanaclaw Student／バナクロー寮生","Savanaclaw寮／サバナクロー寮","Scarabia Students／カラビア寮生たち","Scarabia Student／カラビア寮生","Scarabia寮生A","Sebek&Silver","Sebek&silver","Sebek／セベク","Shop Clerk／店员","Silver&Sebek","Silver／シルバー","Student A／生徒A","Student B／生徒B","System Voice／システム音声","Team Fan／ンチームのファン","Train／トレイン","Trey／トレイ","Vargas／バルガス","Vil／ヴィル","Yuu／ユウ","alim","dia","rtho","「「货品名","『覆铁者』们","一覆铁者A","主任","他一定能打倒「暗』","侍从A","侍从A&B","全员","冥寮寮生A","冥寮寮生B","冥寮寮生C","动物们","卡戎","厨师A","厨师B","右大将","商人","夫者B","妖精少年","婴儿","婴儿／赤ん坊","孩子的声音","小个子的妖精","居民们","幼年Sebek／幼少期セベク","幼年Silver／幼少期シルバー","店主","异形战士们","异形的战士","异形的战士A","异形的战士B","当地人","戴头盔的女人","戴头盔的男人","所员们","所长","所长·主任","执铁者D","执铁者E","暗武士","水妖精们","沙寮学生","泰坦","狗","狗(Teddy)","监督生／嵐竹","神谜声音","穿长袍的男性A","穿长袍的男性B","童年时期的Silver／幼少期シルバー","米奇","系统提示音","系统音","红心寮学生","红色妖精","绿色妖精","翡翠鼠们","老人","老妇","脚凳狗","蓝色妖精","覆铁煮A","覆铁者A","覆铁者B","覆铁者C","覆铁者D","覆铁者E","覆铁者们","警卫A","警告","议员A","议员B","议员C","议员D","议员E","议员F","议员G","语音播报","请会会","谜之声","近卫兵","近卫兵A","近卫兵ABC","近卫兵B","近卫兵C","近卫兵们","进其们","通知","镇民A","镇民B","镇民C","阴暗武士","黎明骑士","黎明骑士／夜明けの騎士","）覆铁者B","？?？","？？","？？？"],"epCount":362,"lineCount":19147},{"key":"第7.5章","label":"第7.5章","note":"主线 · 全 1 集 / 1275 句","src":"data/m8.json","names":["Ace／エース","Azul／アズール","Cater／ケイト","Crowley／クロウリィ","Deuce／デュース","Epel／エペル","Floyd／フロイド","Grim／グリム","Idia／イデア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Lock／ロック","Malleus／マレウス","Operator／オペレーター","Ortho／オルト","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Sebek／セベク","Silver／シルバー","Trey／トレイ","Vil／ヴィル"],"epCount":1,"lineCount":1275}],"personal":[{"key":"personal-Ace","label":"Ace","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Ace-第一轮生日卡","label":"第一轮生日卡","src":"data/p0r0.json","note":"第一轮生日卡 · 全 5 节","epCount":5,"lineCount":82},{"key":"personal-Ace-第二轮生日卡","label":"第二轮生日卡","src":"data/p0r1.json","note":"第二轮生日卡 · 全 6 节","epCount":6,"lineCount":136},{"key":"personal-Ace-第三轮生日卡","label":"第三轮生日卡","src":"data/p0r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":135},{"key":"personal-Ace-第四轮生日卡","label":"第四轮生日卡","src":"data/p0r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":118},{"key":"personal-Ace-第六轮生日卡","label":"第六轮生日卡","src":"data/p0r4.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":130}],"names":["Ace／エース","Duo 搭档","Epel／エペル","Jade／ジェイド","Lilia／リリア","Vil／ヴィル"],"epCount":26,"lineCount":601},{"key":"personal-Azul","label":"Azul","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Azul-第一轮生日卡","label":"第一轮生日卡","src":"data/p1r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":111},{"key":"personal-Azul-第二轮生日卡","label":"第二轮生日卡","src":"data/p1r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":139},{"key":"personal-Azul-第三轮生日卡","label":"第三轮生日卡","src":"data/p1r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":149},{"key":"personal-Azul-第四轮生日卡","label":"第四轮生日卡","src":"data/p1r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":119},{"key":"personal-Azul-第五轮生日卡","label":"第五轮生日卡","src":"data/p1r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":124},{"key":"personal-Azul-第六轮生日卡","label":"第六轮生日卡","src":"data/p1r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":119}],"names":["Ace／エース","Azul／アズール","Duo 搭档","Epel／エペル","Jack／ジャック","Jamil／ジャミル","Silver／シルバー"],"epCount":28,"lineCount":761},{"key":"personal-Deuce","label":"Deuce","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Deuce-第一轮生日卡","label":"第一轮生日卡","src":"data/p2r0.json","note":"第一轮生日卡 · 全 5 节","epCount":5,"lineCount":97},{"key":"personal-Deuce-第二轮生日卡","label":"第二轮生日卡","src":"data/p2r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":137},{"key":"personal-Deuce-第三轮生日卡","label":"第三轮生日卡","src":"data/p2r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":114},{"key":"personal-Deuce-第四轮生日卡","label":"第四轮生日卡","src":"data/p2r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":130},{"key":"personal-Deuce-第五轮生日卡","label":"第五轮生日卡","src":"data/p2r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":112},{"key":"personal-Deuce-第六轮生日卡","label":"第六轮生日卡","src":"data/p2r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":120}],"names":["Deuce／デュース","Duo 搭档","Idia／イデア","Leona／レオナ","Malleus／マレウス","Rook／ルーク","Sebek／セベク"],"epCount":30,"lineCount":710},{"key":"personal-Epel","label":"Epel","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Epel-第一轮生日卡","label":"第一轮生日卡","src":"data/p3r0.json","note":"第一轮生日卡 · 全 5 节","epCount":5,"lineCount":82},{"key":"personal-Epel-第二轮生日卡","label":"第二轮生日卡","src":"data/p3r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":120},{"key":"personal-Epel-第三轮生日卡","label":"第三轮生日卡","src":"data/p3r2.json","note":"第三轮生日卡 · 全 4 节","epCount":4,"lineCount":110},{"key":"personal-Epel-第四轮生日卡","label":"第四轮生日卡","src":"data/p3r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":116},{"key":"personal-Epel-第五轮生日卡","label":"第五轮生日卡","src":"data/p3r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":99},{"key":"personal-Epel-第六轮生日卡","label":"第六轮生日卡","src":"data/p3r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":114}],"names":["Azul／アズール","Cater／ケイト","Duo 搭档","Epel／エペル","Floyd／フロイド","Idia／イデア","Lilia／リリア"],"epCount":29,"lineCount":641},{"key":"personal-Floyd","label":"Floyd","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Floyd-第一轮生日卡","label":"第一轮生日卡","src":"data/p4r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":111},{"key":"personal-Floyd-第二轮生日卡","label":"第二轮生日卡","src":"data/p4r1.json","note":"第二轮生日卡 · 全 6 节","epCount":6,"lineCount":142},{"key":"personal-Floyd-第三轮生日卡","label":"第三轮生日卡","src":"data/p4r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":131},{"key":"personal-Floyd-第四轮生日卡","label":"第四轮生日卡","src":"data/p4r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":121},{"key":"personal-Floyd-第五轮生日卡","label":"第五轮生日卡","src":"data/p4r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":140},{"key":"personal-Floyd-第六轮生日卡","label":"第六轮生日卡","src":"data/p4r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":107}],"names":["Deuce／デュース","Duo 搭档","Floyd／フロイド","Jade／ジェイド","Kalim／カリム","Lilia／リリア","Malleus／マレウス","Ortho／オルト"],"epCount":29,"lineCount":752},{"key":"personal-Idia","label":"Idia","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Idia-第一轮生日卡","label":"第一轮生日卡","src":"data/p5r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":111},{"key":"personal-Idia-第二轮生日卡","label":"第二轮生日卡","src":"data/p5r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":148},{"key":"personal-Idia-第三轮生日卡","label":"第三轮生日卡","src":"data/p5r2.json","note":"第三轮生日卡 · 全 4 节","epCount":4,"lineCount":149},{"key":"personal-Idia-第四轮生日卡","label":"第四轮生日卡","src":"data/p5r3.json","note":"第四轮生日卡 · 全 4 节","epCount":4,"lineCount":124},{"key":"personal-Idia-第六轮生日卡","label":"第六轮生日卡","src":"data/p5r4.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":153}],"names":["Duo 搭档","Idia／イデア","Leona／レオナ","Riddle／リドル","Sebek／セベク","Silver／シルバー"],"epCount":21,"lineCount":685},{"key":"personal-Jack","label":"Jack","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Jack-第一轮生日卡","label":"第一轮生日卡","src":"data/p6r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":90},{"key":"personal-Jack-第二轮生日卡","label":"第二轮生日卡","src":"data/p6r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":140},{"key":"personal-Jack-第三轮生日卡","label":"第三轮生日卡","src":"data/p6r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":126},{"key":"personal-Jack-第四轮生日卡","label":"第四轮生日卡","src":"data/p6r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":134},{"key":"personal-Jack-第六轮生日卡","label":"第六轮生日卡","src":"data/p6r4.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":143}],"names":["Deuce／デュース","Duo 搭档","Idia／イデア","Jack／ジャック","Malleus／マレウス","Ruggie／ラギー"],"epCount":23,"lineCount":633},{"key":"personal-Jade","label":"Jade","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Jade-第一轮生日卡","label":"第一轮生日卡","src":"data/p7r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":101},{"key":"personal-Jade-第二轮生日卡","label":"第二轮生日卡","src":"data/p7r1.json","note":"第二轮生日卡 · 全 6 节","epCount":6,"lineCount":130},{"key":"personal-Jade-第三轮生日卡","label":"第三轮生日卡","src":"data/p7r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":133},{"key":"personal-Jade-第四轮生日卡","label":"第四轮生日卡","src":"data/p7r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":113},{"key":"personal-Jade-第六轮生日卡","label":"第六轮生日卡","src":"data/p7r4.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":121}],"names":["Cater／ケイト","Duo 搭档","Floyd／フロイド","Jade／ジェイド","Kalim／カリム","Riddle／リドル","Silver／シルバー"],"epCount":24,"lineCount":598},{"key":"personal-Jamil","label":"Jamil","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Jamil-第一轮生日卡","label":"第一轮生日卡","src":"data/p8r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":62},{"key":"personal-Jamil-第二轮生日卡","label":"第二轮生日卡","src":"data/p8r1.json","note":"第二轮生日卡 · 全 6 节","epCount":6,"lineCount":145},{"key":"personal-Jamil-第三轮生日卡","label":"第三轮生日卡","src":"data/p8r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":136},{"key":"personal-Jamil-第四轮生日卡","label":"第四轮生日卡","src":"data/p8r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":116},{"key":"personal-Jamil-第五轮生日卡","label":"第五轮生日卡","src":"data/p8r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":115},{"key":"personal-Jamil-第六轮生日卡","label":"第六轮生日卡","src":"data/p8r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":139}],"names":["Duo 搭档","Idia／イデア","Jamil／ジャミル","Ortho／オルト","Ruggie／ラギー","Sebek／セベク","Silver／シルバー"],"epCount":29,"lineCount":713},{"key":"personal-Kalim","label":"Kalim","note":"已收录 4 轮生日卡","rounds":[{"key":"personal-Kalim-第一轮生日卡","label":"第一轮生日卡","src":"data/p9r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":96},{"key":"personal-Kalim-第二轮生日卡","label":"第二轮生日卡","src":"data/p9r1.json","note":"第二轮生日卡 · 全 6 节","epCount":6,"lineCount":146},{"key":"personal-Kalim-第三轮生日卡","label":"第三轮生日卡","src":"data/p9r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":137},{"key":"personal-Kalim-第四轮生日卡","label":"第四轮生日卡","src":"data/p9r3.json","note":"第四轮生日卡 · 全 4 节","epCount":4,"lineCount":134}],"names":["Azul／アズール","Duo 搭档","Kalim／カリム","Lilia／リリア","Vil／ヴィル"],"epCount":18,"lineCount":513},{"key":"personal-Kater","label":"Kater","note":"已收录 4 轮生日卡","rounds":[{"key":"personal-Kater-第一轮生日卡","label":"第一轮生日卡","src":"data/p10r0.json","note":"第一轮生日卡 · 全 5 节","epCount":5,"lineCount":91},{"key":"personal-Kater-第二轮生日卡","label":"第二轮生日卡","src":"data/p10r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":126},{"key":"personal-Kater-第三轮生日卡","label":"第三轮生日卡","src":"data/p10r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":125},{"key":"personal-Kater-第五轮生日卡","label":"第五轮生日卡","src":"data/p10r3.json","note":"第五轮生日卡 · 全 4 节","epCount":4,"lineCount":118}],"names":["Cater／ケイト","Duo 搭档","Floyd／フロイド","Jamil／ジャミル","Leona／レオナ"],"epCount":19,"lineCount":460},{"key":"personal-Leona","label":"Leona","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Leona-第一轮生日卡","label":"第一轮生日卡","src":"data/p11r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":94},{"key":"personal-Leona-第二轮生日卡","label":"第二轮生日卡","src":"data/p11r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":133},{"key":"personal-Leona-第三轮生日卡","label":"第三轮生日卡","src":"data/p11r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":115},{"key":"personal-Leona-第四轮生日卡","label":"第四轮生日卡","src":"data/p11r3.json","note":"第四轮生日卡 · 全 4 节","epCount":4,"lineCount":113},{"key":"personal-Leona-第五轮生日卡","label":"第五轮生日卡","src":"data/p11r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":121},{"key":"personal-Leona-第六轮生日卡","label":"第六轮生日卡","src":"data/p11r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":116}],"names":["Ace／エース","Cater／ケイト","Duo 搭档","Floyd／フロイド","Leona／レオナ","Lilia／リリア","Malleus／マレウス"],"epCount":27,"lineCount":692},{"key":"personal-Lilia","label":"Lilia","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Lilia-第一轮生日卡","label":"第一轮生日卡","src":"data/p12r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":101},{"key":"personal-Lilia-第二轮生日卡","label":"第二轮生日卡","src":"data/p12r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":146},{"key":"personal-Lilia-第三轮生日卡","label":"第三轮生日卡","src":"data/p12r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":143},{"key":"personal-Lilia-第四轮生日卡","label":"第四轮生日卡","src":"data/p12r3.json","note":"第四轮生日卡 · 全 4 节","epCount":4,"lineCount":128},{"key":"personal-Lilia-第六轮生日卡","label":"第六轮生日卡","src":"data/p12r4.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":118}],"names":["Duo 搭档","Epel／エペル","Jamil／ジャミル","Lilia／リリア","Ortho／オルト","Riddle／リドル"],"epCount":22,"lineCount":636},{"key":"personal-Malleus","label":"Malleus","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Malleus-第一轮生日卡","label":"第一轮生日卡","src":"data/p13r0.json","note":"第一轮生日卡 · 全 5 节","epCount":5,"lineCount":90},{"key":"personal-Malleus-第二轮生日卡","label":"第二轮生日卡","src":"data/p13r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":148},{"key":"personal-Malleus-第三轮生日卡","label":"第三轮生日卡","src":"data/p13r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":130},{"key":"personal-Malleus-第四轮生日卡","label":"第四轮生日卡","src":"data/p13r3.json","note":"第四轮生日卡 · 全 4 节","epCount":4,"lineCount":124},{"key":"personal-Malleus-第五轮生日卡","label":"第五轮生日卡","src":"data/p13r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":129},{"key":"personal-Malleus-第六轮生日卡","label":"第六轮生日卡","src":"data/p13r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":126}],"names":["Ace／エース","Deuce／デュース","Duo 搭档","Malleus／マレウス","Riddle／リドル","Rook／ルーク","Vil／ヴィル"],"epCount":29,"lineCount":747},{"key":"personal-Ortho","label":"Ortho","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Ortho-第一轮生日卡","label":"第一轮生日卡","src":"data/p14r0.json","note":"第一轮生日卡 · 全 5 节","epCount":5,"lineCount":100},{"key":"personal-Ortho-第二轮生日卡","label":"第二轮生日卡","src":"data/p14r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":147},{"key":"personal-Ortho-第三轮生日卡","label":"第三轮生日卡","src":"data/p14r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":107},{"key":"personal-Ortho-第四轮生日卡","label":"第四轮生日卡","src":"data/p14r3.json","note":"第四轮生日卡 · 全 4 节","epCount":4,"lineCount":121},{"key":"personal-Ortho-第六轮生日卡","label":"第六轮生日卡","src":"data/p14r4.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":122}],"names":["Cater／ケイト","Duo 搭档","Epel／エペル","Jade／ジェイド","Ortho／オルト","Sebek／セベク"],"epCount":24,"lineCount":597},{"key":"personal-Riddle","label":"Riddle","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Riddle-第一轮生日卡","label":"第一轮生日卡","src":"data/p15r0.json","note":"第一轮生日卡 · 全 5 节","epCount":5,"lineCount":87},{"key":"personal-Riddle-第二轮生日卡","label":"第二轮生日卡","src":"data/p15r1.json","note":"第二轮生日卡 · 全 6 节","epCount":6,"lineCount":147},{"key":"personal-Riddle-第三轮生日卡","label":"第三轮生日卡","src":"data/p15r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":106},{"key":"personal-Riddle-第四轮生日卡","label":"第四轮生日卡","src":"data/p15r3.json","note":"第四轮生日卡 · 全 4 节","epCount":4,"lineCount":117},{"key":"personal-Riddle-第五轮生日卡","label":"第五轮生日卡","src":"data/p15r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":143},{"key":"personal-Riddle-第六轮生日卡","label":"第六轮生日卡","src":"data/p15r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":156}],"names":["Azul／アズール","Duo 搭档","Kalim／カリム","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Vil／ヴィル"],"epCount":30,"lineCount":756},{"key":"personal-Rook","label":"Rook","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Rook-第一轮生日卡","label":"第一轮生日卡","src":"data/p16r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":86},{"key":"personal-Rook-第二轮生日卡","label":"第二轮生日卡","src":"data/p16r1.json","note":"第二轮生日卡 · 全 6 节","epCount":6,"lineCount":171},{"key":"personal-Rook-第三轮生日卡","label":"第三轮生日卡","src":"data/p16r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":154},{"key":"personal-Rook-第四轮生日卡","label":"第四轮生日卡","src":"data/p16r3.json","note":"第四轮生日卡 · 全 4 节","epCount":4,"lineCount":123},{"key":"personal-Rook-第五轮生日卡","label":"第五轮生日卡","src":"data/p16r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":120},{"key":"personal-Rook-第六轮生日卡","label":"第六轮生日卡","src":"data/p16r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":146}],"names":["Cater／ケイト","Duo 搭档","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Ortho／オルト","Rook／ルーク"],"epCount":28,"lineCount":800},{"key":"personal-Ruggie","label":"Ruggie","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Ruggie-第一轮生日卡","label":"第一轮生日卡","src":"data/p17r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":89},{"key":"personal-Ruggie-第二轮生日卡","label":"第二轮生日卡","src":"data/p17r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":128},{"key":"personal-Ruggie-第三轮生日卡","label":"第三轮生日卡","src":"data/p17r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":136},{"key":"personal-Ruggie-第四轮生日卡","label":"第四轮生日卡","src":"data/p17r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":126},{"key":"personal-Ruggie-第五轮生日卡","label":"第五轮生日卡","src":"data/p17r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":140},{"key":"personal-Ruggie-第六轮生日卡","label":"第六轮生日卡","src":"data/p17r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":133}],"names":["Duo 搭档","Floyd／フロイド","Jade／ジェイド","Ortho／オルト","Rook／ルーク","Ruggie／ラギー","Trey／トレイ"],"epCount":28,"lineCount":752},{"key":"personal-Sebek","label":"Sebek","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Sebek-第一轮生日卡","label":"第一轮生日卡","src":"data/p18r0.json","note":"第一轮生日卡 · 全 5 节","epCount":5,"lineCount":94},{"key":"personal-Sebek-第二轮生日卡","label":"第二轮生日卡","src":"data/p18r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":122},{"key":"personal-Sebek-第三轮生日卡","label":"第三轮生日卡","src":"data/p18r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":115},{"key":"personal-Sebek-第四轮生日卡","label":"第四轮生日卡","src":"data/p18r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":112},{"key":"personal-Sebek-第五轮生日卡","label":"第五轮生日卡","src":"data/p18r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":134},{"key":"personal-Sebek-第六轮生日卡","label":"第六轮生日卡","src":"data/p18r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":122}],"names":["Ace／エース","Azul／アズール","Duo 搭档","Floyd／フロイド","Jack／ジャック","Sebek／セベク","Trey／トレイ"],"epCount":30,"lineCount":699},{"key":"personal-Silver","label":"Silver","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Silver-第一轮生日卡","label":"第一轮生日卡","src":"data/p19r0.json","note":"第一轮生日卡 · 全 5 节","epCount":5,"lineCount":102},{"key":"personal-Silver-第二轮生日卡","label":"第二轮生日卡","src":"data/p19r1.json","note":"第二轮生日卡 · 全 6 节","epCount":6,"lineCount":146},{"key":"personal-Silver-第三轮生日卡","label":"第三轮生日卡","src":"data/p19r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":120},{"key":"personal-Silver-第四轮生日卡","label":"第四轮生日卡","src":"data/p19r3.json","note":"第四轮生日卡 · 全 4 节","epCount":4,"lineCount":110},{"key":"personal-Silver-第五轮生日卡","label":"第五轮生日卡","src":"data/p19r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":138},{"key":"personal-Silver-第六轮生日卡","label":"第六轮生日卡","src":"data/p19r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":119}],"names":["Ace／エース","Azul／アズール","Duo 搭档","Idia／イデア","Jack／ジャック","Rook／ルーク","Silver／シルバー"],"epCount":30,"lineCount":735},{"key":"personal-Trey","label":"Trey","note":"已收录 5 轮生日卡","rounds":[{"key":"personal-Trey-第一轮生日卡","label":"第一轮生日卡","src":"data/p20r0.json","note":"第一轮生日卡 · 全 3 节","epCount":3,"lineCount":91},{"key":"personal-Trey-第二轮生日卡","label":"第二轮生日卡","src":"data/p20r1.json","note":"第二轮生日卡 · 全 6 节","epCount":6,"lineCount":136},{"key":"personal-Trey-第三轮生日卡","label":"第三轮生日卡","src":"data/p20r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":126},{"key":"personal-Trey-第四轮生日卡","label":"第四轮生日卡","src":"data/p20r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":125},{"key":"personal-Trey-第六轮生日卡","label":"第六轮生日卡","src":"data/p20r4.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":120}],"names":["Deuce／デュース","Duo 搭档","Epel／エペル","Leona／レオナ","Ruggie／ラギー","Trey／トレイ"],"epCount":24,"lineCount":598},{"key":"personal-Vil","label":"Vil","note":"已收录 6 轮生日卡","rounds":[{"key":"personal-Vil-第一轮生日卡","label":"第一轮生日卡","src":"data/p21r0.json","note":"第一轮生日卡 · 全 5 节","epCount":5,"lineCount":88},{"key":"personal-Vil-第二轮生日卡","label":"第二轮生日卡","src":"data/p21r1.json","note":"第二轮生日卡 · 全 5 节","epCount":5,"lineCount":132},{"key":"personal-Vil-第三轮生日卡","label":"第三轮生日卡","src":"data/p21r2.json","note":"第三轮生日卡 · 全 5 节","epCount":5,"lineCount":121},{"key":"personal-Vil-第四轮生日卡","label":"第四轮生日卡","src":"data/p21r3.json","note":"第四轮生日卡 · 全 5 节","epCount":5,"lineCount":128},{"key":"personal-Vil-第五轮生日卡","label":"第五轮生日卡","src":"data/p21r4.json","note":"第五轮生日卡 · 全 5 节","epCount":5,"lineCount":125},{"key":"personal-Vil-第六轮生日卡","label":"第六轮生日卡","src":"data/p21r5.json","note":"第六轮生日卡 · 全 5 节","epCount":5,"lineCount":123}],"names":["Deuce／デュース","Duo 搭档","Jack／ジャック","Jade／ジェイド","Malleus／マレウス","Trey／トレイ","Vil／ヴィル"],"epCount":30,"lineCount":717},{"key":"personal-MC","label":"MC","note":"已收录 1 轮生日卡","rounds":[{"key":"personal-MC-第一轮生日卡","label":"第一轮生日卡","src":"data/p22r0.json","note":"第一轮生日卡 · 全 2 节","epCount":2,"lineCount":188}],"names":["Ace／エース","Azul／アズール","Cater／ケイト","Deuce／デュース","Epel／エペル","Floyd／フロイド","Grim／グリム","Idia／イデア","Jack／ジャック","Jade／ジェイド","Jamil／ジャミル","Kalim／カリム","Leona／レオナ","Lilia／リリア","Malleus／マレウス","Ortho／オルト","Riddle／リドル","Rook／ルーク","Ruggie／ラギー","Sebek／セベク","Silver／シルバー","Trey／トレイ","Vil／ヴィル"],"epCount":2,"lineCount":188}]}}</script>
 <script>
 const DATA=JSON.parse(document.getElementById('datablock').textContent);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -74,7 +212,8 @@ const q=$('q'),who=$('who'),nav=$('nav'),content=$('content'),count=$('count'),t
 let section='activity';
 let active=DATA.sections[section][0].key;
 let actRound=null;  // 当前轮次（仅个人剧情用）
-const CACHE={};  // 章节数据缓存：键为 src 路径
+const CACHE={};  // src -> 已加载剧集数组
+let ALL_LOADING=null, ALL_LOADED=false;
 const SECTIONS=[{key:'activity',label:'活动剧情'},{key:'main',label:'主线剧情'},{key:'personal',label:'个人剧情'}];
 toptabs.innerHTML=SECTIONS.map(s=>`<button type="button" data-section="${s.key}" class="${s.key===section?'on':''}">${s.label}</button>`).join('');
 
@@ -97,11 +236,30 @@ function currentSrc(){
   return r?r.src||null:null;
 }
 
+const MAIN_STUDENTS=[
+  'Yuu','Grim',
+  'Riddle','Ace','Deuce','Cater','Trey',
+  'Leona','Jack','Ruggie',
+  'Azul','Jade','Floyd',
+  'Kalim','Jamil',
+  'Vil','Rook','Epel',
+  'Idia','Ortho',
+  'Malleus','Lilia','Silver','Sebek'
+];
+const MAIN_RANK=Object.fromEntries(MAIN_STUDENTS.map((n,i)=>[n,i]));
+const enPart=full=>String(full||'').replace(/／/g,'/').split('/')[0].trim();
 function renderWho(){
   const names=new Set();
-  groups().forEach(g=>{(g.names||[]).forEach(n=>names.add(n))});
-  who.innerHTML='<option value="">全部角色</option>';
-  [...names].sort().forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;who.appendChild(o)});
+  for(const s of Object.values(DATA.sections)){
+    for(const g of s){(g.names||[]).forEach(n=>names.add(n))}
+  }
+  const arr=[...names];
+  const main=arr.filter(n=>MAIN_RANK[enPart(n)]!=null).sort((a,b)=>MAIN_RANK[enPart(a)]-MAIN_RANK[enPart(b)]);
+  const rest=arr.filter(n=>MAIN_RANK[enPart(n)]==null).sort((a,b)=>a.localeCompare(b));
+  let html='<option value="">全部角色</option>';
+  if(main.length)html+='<optgroup label="★ 夜鸦学院主要学生">'+main.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'</optgroup>';
+  html+='<optgroup label="其他角色">'+rest.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'</optgroup>';
+  who.innerHTML=html;
 }
 function renderTabs(){
   tabs.innerHTML=groups().map(g=>`<button type="button" data-key="${g.key}" class="${g.key===active?'on':''}">${esc(g.label)}</button>`).join('');
@@ -119,18 +277,24 @@ function renderNav(){
   const r=rs.find(x=>x.key===actRound);
   const title=g.label+(r?' · '+r.label:'');
   const note=r?(r.note||g.note):g.note;
-  const list=filtered.length?filtered.map(x=>x.ep):curEpisodes();
-  nav.innerHTML=`<div class="navtitle">${esc(title)}</div><div class="navnote">${esc(note)}</div>`+
-    list.map(e=>`<a href="javascript:;" data-ep="${e.index}">${e.source==='精翻字幕'?'● ':''}${esc(e.title)}</a>`).join('');
+  const globalMode=!!(q.value.trim()||who.value);
+  const head=globalMode
+    ? `<div class="navtitle">全站筛选结果</div><div class="navnote">覆盖活动 / 主线 / 个人剧情 · 匹配 ${filtered.length} 集 ${totalLines} 句</div>`
+    : `<div class="navtitle">${esc(title)}</div><div class="navnote">${esc(note)}</div>`;
+  const empty=filtered.length?'':'<div class="navnote">没有匹配的剧集</div>';
+  nav.innerHTML=head+empty+filtered.map((x,i)=>{
+    const prefix=x.sec?`[${x.sec.slice(0,2)}] `:'';
+    return `<a href="javascript:;" data-fi="${i}">${x.ep.source==='精翻字幕'?'● ':''}${prefix}${esc(x.ep.title)}</a>`;
+  }).join('');
 }
 nav.onclick=ev=>{
-  const a=ev.target.closest('a[data-ep]');
+  const a=ev.target.closest('a[data-fi]');
   if(!a)return;
-  const idx=Number(a.dataset.ep);
-  const fi=filtered.findIndex(x=>x.ep.index===idx);
-  if(fi<0)return;
+  const fi=Number(a.dataset.fi);
+  if(fi<0||fi>=filtered.length)return;
   curEp=fi;curRow=0;renderMore(true);   // 从目标集开始渲染一批
-  const el=$('ep'+idx);
+  if(isMobile())syncSide(true);
+  const el=$('ep'+fi);
   if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
 };
 
@@ -149,12 +313,28 @@ function lineMatch(l,needle,selected){
   if(needle&&!((String(l.zh||'')+' '+(l.ja||'')+' '+nm).toLowerCase().includes(needle)))return false;
   return true;
 }
+function allEpisodes(){
+  const out=[];
+  for(const s of SECTIONS){
+    for(const g of (DATA.sections[s.key]||[])){
+      const rs=(g.rounds&&g.rounds.length)?g.rounds:[{label:'',_episodes:g._episodes||[]}];
+      for(const r of rs){
+        for(const e of (r._episodes||[])){
+          out.push({ep:e,sec:s.label,grp:g.label,round:r.label||''});
+        }
+      }
+    }
+  }
+  return out;
+}
 function buildFiltered(){
   const needle=q.value.trim().toLowerCase(),selected=who.value;
+  const globalMode=!!(needle||selected);
   filtered=[];totalLines=0;
-  for(const e of curEpisodes()){
-    const ls=e.lines.filter(l=>lineMatch(l,needle,selected));
-    if(ls.length){filtered.push({ep:e,lines:ls});totalLines+=ls.length;}
+  const pool=globalMode?allEpisodes():curEpisodes().map(e=>({ep:e,sec:'',grp:'',round:''}));
+  for(const it of pool){
+    const ls=it.ep.lines.filter(l=>lineMatch(l,needle,selected));
+    if(ls.length){filtered.push({...it,lines:ls});totalLines+=ls.length;}
   }
 }
 // 按行分批渲染：每批最多 MAX_LINES 行，DOM 节点数恒定，避免单集上千行卡死
@@ -163,10 +343,13 @@ function renderMore(reset){
   let html='',used=0;
   while(curEp<filtered.length && used<MAX_LINES){
     const item=filtered[curEp],e=item.ep;
-    if(curRow===0)html+=`<section class="episode" id="ep${e.index}"><h2>${esc(e.title)}</h2><div class="meta">${item.lines.length} 句</div>`;
+    if(curRow===0){
+      const crumb=item.sec?`<div class="crumb">${esc(item.sec)}${item.grp?' · '+esc(item.grp):''}${item.round?' · '+esc(item.round):''}</div>`:'';
+      html+=`<section class="episode" id="ep${curEp}">${crumb}<h2>${esc(e.title)}</h2><div class="meta">${item.lines.length} 句</div>`;
+    }
     while(curRow<item.lines.length && used<MAX_LINES){
       const l=item.lines[curRow],nm=fullName(l);
-      html+=`<div class="line"><span class="name">${escHl(nm,needle)}</span><span class="zh">${escHl(l.zh,needle)}</span><span class="ja">${escHl(l.ja,needle)}</span></div>`;
+      html+=`<div class="line${nm?'':' narration'}">${nm?`<div class="name">${escHl(nm,needle)}</div>`:''}<div class="bubble"><div class="zh">${escHl(l.zh,needle)}</div>${l.ja?`<div class="ja">${escHl(l.ja,needle)}</div>`:''}</div></div>`;
       curRow++;used++;
     }
     if(curRow>=item.lines.length){html+=`</section>`;curEp++;curRow=0;}
@@ -175,39 +358,71 @@ function renderMore(reset){
   $('moreWrap').style.display=curEp<filtered.length?'':'none';
 }
 function reload(){
+  if((q.value.trim()||who.value)&&!ALL_LOADED){ensureAll();return}
   buildFiltered();
   const needle=q.value.trim().toLowerCase(),selected=who.value;
-  count.textContent=(needle||selected)?`匹配 ${totalLines} 句 / ${filtered.length} 集`:'';
+  count.textContent=(needle||selected)?`全站匹配 ${totalLines} 句 / ${filtered.length} 集`:'';
+  updateStats();
   renderNav();
   curEp=0;curRow=0;renderMore(true);
+}
+async function fetchSrc(src){
+  const paths=Array.isArray(src)?src:[src];
+  const token=paths.join('|');
+  if(CACHE[token])return CACHE[token];
+  const arrays=await Promise.all(paths.map(p=>fetch(p).then(r=>{
+    if(!r.ok)throw new Error('HTTP '+r.status+' '+p);return r.json();
+  })));
+  const eps=arrays.flat();CACHE[token]=eps;return eps;
 }
 async function loadCurrent(force){
   const src=currentSrc();
   if(!src){reload();return}
-  const paths=Array.isArray(src)?src:[src];
-  const token=paths.join('|');
-  if(!force&&CACHE[token]){reload();return}
+  const g=cur(),rs=rounds(),r=rs.find(x=>x.key===actRound)||rs[0];
+  const key=Array.isArray(src)?src.join('|'):src;
+  if(!force&&(r?r._episodes:g._episodes)){reload();return}
   content.innerHTML='<div class="loading">正在加载本章节台词…</div>';
   count.textContent='加载中…';
   nav.innerHTML='<div class="navnote">加载中…</div>';
   try{
-    const arrays=await Promise.all(paths.map(p=>fetch(p).then(r=>{
-      if(!r.ok)throw new Error('HTTP '+r.status+' '+p);return r.json();
-    })));
-    const eps=arrays.flat();
-    paths.forEach(p=>CACHE[p]=true);
-    let pos=0;
-    // 写回当前 group / round
-    const g=cur(),rs=rounds();
-    if(!rs.length){g._episodes=eps}
-    else{
-      const r=rs.find(x=>x.key===actRound)||rs[0];
-      if(r)r._episodes=eps;
-    }
+    const eps=await fetchSrc(src);
+    if(r)r._episodes=eps;else g._episodes=eps;
     reload();
   }catch(err){
     content.innerHTML='<div class="loading">加载失败：'+esc(err.message)+'　<a href="javascript:;" id="retryBtn">重试</a></div>';
     $('retryBtn').onclick=()=>loadCurrent(true);
+  }
+}
+async function ensureAll(){
+  if(ALL_LOADED)return;
+  if(ALL_LOADING)return ALL_LOADING;
+  content.innerHTML='<div class="loading">正在加载全站剧情数据，首次全站搜索需要几秒…</div>';
+  count.textContent='加载中…';
+  nav.innerHTML='<div class="navnote">正在加载全站剧情数据…</div>';
+  ALL_LOADING=(async()=>{
+    const jobs=[];
+    for(const s of SECTIONS){
+      for(const g of (DATA.sections[s.key]||[])){
+        if(g.rounds&&g.rounds.length){
+          for(const r of g.rounds)if(r.src)jobs.push({g,r,src:r.src});
+        }else if(g.src)jobs.push({g,r:null,src:g.src});
+      }
+    }
+    const pending=[];
+    for(const j of jobs){
+      pending.push(fetchSrc(j.src).then(eps=>{
+        if(j.r)j.r._episodes=eps;else j.g._episodes=eps;
+      }));
+      if(pending.length>=8){await Promise.all(pending.splice(0));}
+    }
+    if(pending.length)await Promise.all(pending);
+    ALL_LOADED=true;
+  })();
+  try{await ALL_LOADING;reload();}
+  catch(err){
+    ALL_LOADING=null;
+    content.innerHTML='<div class="loading">全站数据加载失败：'+esc(err.message)+'　<a href="javascript:;" id="allRetryBtn">重试</a></div>';
+    $('allRetryBtn').onclick=()=>{ALL_LOADING=null;ensureAll()};
   }
 }
 function apply(){reload();}
@@ -219,7 +434,7 @@ toptabs.onclick=ev=>{
   section=b.dataset.section;
   active=groups()[0].key;
   actRound=null;
-  q.value='';
+  q.value='';who.value='';
   [...toptabs.children].forEach(x=>x.classList.toggle('on',x===b));
   renderWho();who.value='';renderTabs();renderSubTabs();loadCurrent();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -229,6 +444,7 @@ tabs.onclick=ev=>{
   if(!b||b.dataset.key===active)return;
   active=b.dataset.key;
   actRound=null;
+  q.value='';who.value='';
   [...tabs.children].forEach(x=>x.classList.toggle('on',x===b));
   renderSubTabs();who.value='';loadCurrent();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -237,6 +453,7 @@ subtabs.onclick=ev=>{
   const b=ev.target.closest('button[data-round]');
   if(!b||b.dataset.round===actRound)return;
   actRound=b.dataset.round;
+  q.value='';who.value='';
   [...subtabs.children].forEach(x=>x.classList.toggle('on',x===b));
   loadCurrent();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -246,11 +463,30 @@ q.oninput=()=>{clearTimeout(qtmr);qtmr=setTimeout(apply,180);};
 who.onchange=apply;
 
 document.body.classList.add('hidden-ja');
-$('toggleJa').onclick=function(){
-  document.body.classList.toggle('hidden-ja');
-  this.classList.toggle('on');
-  this.textContent=document.body.classList.contains('hidden-ja')?'显示日文原文':'隐藏日文原文';
+$('jaChk').onchange=function(){
+  document.body.classList.toggle('hidden-ja',!this.checked);
 };
+
+function updateStats(){
+  let eps=0,lines=0;
+  groups().forEach(g=>{
+    const list=(g.rounds&&g.rounds.length)?g.rounds:[g];
+    list.forEach(x=>{eps+=x.epCount||0;lines+=x.lineCount||0});
+  });
+}
+const sideToggle=$('sideToggle'),sideEl=document.querySelector('.side');
+const isMobile=()=>matchMedia('(max-width:860px)').matches;
+function syncSide(collapsed){
+  sideEl.classList.toggle('mobile-collapsed',collapsed);
+  sideToggle.textContent=collapsed?'☰ 展开剧集目录':'✕ 收起剧集目录';
+}
+if(isMobile())syncSide(true);
+sideToggle.onclick=()=>syncSide(!sideEl.classList.contains('mobile-collapsed'));
+addEventListener('resize',()=>{if(!isMobile())sideEl.classList.remove('mobile-collapsed')});
+
+const bt=$('bt');
+addEventListener('scroll',()=>bt.classList.toggle('show',scrollY>500),{passive:true});
+bt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
 renderWho();renderTabs();renderSubTabs();loadCurrent();
 </script>
